@@ -21,18 +21,6 @@
 .db{
     display: block;
 }
-body{
-    padding: 40px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content:start;
-    text-align: center;
-    align-items:center;
-    width: 100vw;
-    height: 100vh;
-    
-}
 .text_wrapper{
     margin-bottom: 50px;
 
