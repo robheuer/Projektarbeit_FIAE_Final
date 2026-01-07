@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default;
+    
+    -user-select: none;
+    -webkit-user-select: none;      
+    -moz-user-select: none; 
+    -ms-user-select: none; 
+      
+    /* font-family: "BBH Bogle", sans-serif; */
+    font-weight: 400;
+    font-style: normal;
+}
+.dn{
+    display: none;
+}
+.db{
+    display: block;
+}
+body{
+    padding: 40px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content:start;
+    text-align: center;
+    align-items:center;
+    width: 100vw;
+    height: 100vh;
+    
+}
+.text_wrapper{
+    margin-bottom: 50px;
+
+    h1{
+        font-weight: bold;
+    }
+    p{
+        font-size: 25px;
+    }
+    h1, p{
+        margin-bottom: 10px;
+        font-family: serif;
+    }
+    
+}
+
+svg{
+    height: 35vh;
+    width: 35vw;
+}
+button, input{
+    padding: 5px 10px;
+    background-color: #34D0B6;
+    border: 0;
+    border-radius: 25px;
+    color: #fff;
+    cursor: pointer;
+    width: 17vw;
+    height: 4vh;
+    font-size: 20px;
+}
+input{
+    background-color: #fff;
+    border: 0.5px solid #34D0B6;
+    color: #000;
+    margin-bottom: 10px;
+    text-align: center;
+}
+button:active{
+    background-color: #00A287;
+}
+button:disabled{
+    background-color: #006957;
+    cursor: not-allowed;
+}
+
+#word{
+    display: flex;
+    margin-bottom: 30px;
+    span{
+
+        border-bottom: 1px solid black;
+        margin-right: 10px;
+        width: 25px;
+        height: 36px;
+        text-align: center;
+        font-size: 34px;
+    }
+}
+.wortEingabe_wrapper, .letter-guess_wrapper{
+    position: relative;
+}
+.game_wrapper{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.word{
+    font-size: 20px;
+}
+.messege{
+
+    position: absolute;
+    top: -40px;
+    left: 15px;
+
+    padding: 5px;
+    font-size: 20px;
+    max-width: 300px;
+    text-align: center;
+    background-color: #FFAB73;
+    border: 1px solid #F5001D;
+    border-radius: 25px 25px 25px 0;
+
+}
+.letter-guess_wrapper{
+    display: flex;
+    flex-direction: column;
+}
+.alphabet{
+    /* position: absolute;
+    left: calc(50% - 7vw);
+    bottom: 10vh; */
+    
+
+    width: 14vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    font-size: 30px;
+    span{
+        padding: 5px;
+        p{
+            transition: all 0.3s ease-in-out;
+            border-radius: 25%;
+            padding: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        p:hover{
+            background-color: #00695256;
+        }
+    }
+}
+.cross{
+    color: #F5001D;
+    text-decoration: line-through;
+    transition: 0.3s ease-in;
+}
