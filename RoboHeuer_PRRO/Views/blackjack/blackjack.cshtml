@@ -1,0 +1,66 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" 
+            content="width=device-width, initial-scale=1.0">
+        <title>BlackJack</title>
+        <style>
+            .karten {
+                display: grid;
+                grid-template-areas: 
+                "karte karte";
+                grid-template-columns: auto auto auto auto auto auto auto;
+                grid-template-rows: auto;
+                gap: 20px;
+                height: 250px;
+                width: 125px;
+                padding: 20px;
+                }
+            
+            .karte{
+                background-color: beige;
+                height: 120px;
+                width: 80px;
+                text-align: center;
+                font-size: x-large;
+                line-height: 110px;
+                color: red;
+                border-radius: 8px;
+                box-shadow: inset 4px 4px 15px 0px #000000;
+                box-shadow: 5px 5px 5px 0px #000000;
+            }
+            .karte1{
+                background-color: beige;
+                height: 120px;
+                width: 80px;
+                text-align: center;
+                font-size: x-large;
+                line-height: 110px;
+                color: blue;
+                border-radius: 8px;
+                box-shadow: inset 4px 4px 15px 0px #000000;
+                box-shadow: 5px 5px 5px 0px #000000;
+                
+            }
+            input:disabled {
+                background-color: #ccc;
+                cursor: not-allowed;
+            }
+
+        </style>
+    </head>
+    <body>
+        <input type="submit" value="Spiel Starten" id="start">
+        <p></p>
+        <div class="karten" id="grid1">
+            
+        </div>
+        <div class="Karten" id="grid">
+            
+        </div>
+        <input type="submit" value="Karte Anfordern" id="ziehen" disabled> <input type="submit" value="Hand Halten" id="halten" disabled>
+    </body>
+    @section Scripts{
+        <script src="~/js/blackjack.js"></script>
+    }
+</html>
