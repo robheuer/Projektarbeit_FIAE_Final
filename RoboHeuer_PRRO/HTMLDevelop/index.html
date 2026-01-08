@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>HTMLDewelop</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <!-- <img src="../wwwroot/img/logo.png" alt=""> -->
+            <!--<img src="~/img/logo.png" alt="">-->
+            <a asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="../wwwroot/img/logo.png" alt="">
+            </a>
+            <div class="navbar">
+                <ul>
+                    <li>
+                        <a asp-area="" asp-controller="Home" asp-action="Index">BlackJack</a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-controller="Hangman" asp-action="Index">Hangman</a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-controller="Diece" asp-action="Index">Diece</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+    </main>
+    <footer>
+        <p>IT-Akademie Dr. Heuer GmbH</p>
+    </footer>
+</body>
+</html>
