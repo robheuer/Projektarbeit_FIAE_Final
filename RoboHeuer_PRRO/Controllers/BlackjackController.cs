@@ -52,7 +52,7 @@ namespace RoboHeuer_PRRO.Controllers
 
             }
             //Console.WriteLine(summe);
-             List<object> liste= new List<object> {id , wert, bild };
+             List<object> liste= new List<object> {id , wert, Url.Content(bild) };
 
             return Json(liste);
         }
