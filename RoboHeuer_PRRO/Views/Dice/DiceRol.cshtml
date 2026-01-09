@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "Dice Game ";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Game </title>
+</head>
+
+<style>
+    body {
+        /*background-image: url('/img/areia.jpeg ');*/
+        background-color: black;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        color: green;
+    }
+
+    .geral {
+        display: flex;
+        justify-content: space-between;
+        gap: 30%;
+        color: rgb(128, 128, 6);
+    }
+
+    .firstDice {
+        text-align: center; /* centraliza o conteúdo */
+        display: flex;
+        flex-direction: column; /* coloca os elementos em coluna */
+        align-items: flex-start; /* centraliza horizontalmente */
+        gap: 10px; /* espaço entre imagem e botão */
+        color: inherit;
+    }
+
+
+    .secDice {
+        text-align: center; /* centraliza o conteúdo */
+        display: flex;
+        flex-direction: column; /* coloca os elementos em coluna */
+        align-items: flex-start; /* centraliza horizontalmente */
+        gap: 10px; /* espaço entre imagem e botão */
+        color: inherit;
+    }
+
+    body.h1 {
+        color: green;
+        font-size: large;
+        font-family: inherit;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+    }
+</style>
+
+
+
+<body>
+    <h1>  Let  The game Begin</h1>
+
+    <div class="geral">
+
+
+        <div class="firstDice">
+            <img src="~/lib/dados-4.gif" <!--this needed to be changed to the correct image-->title="dice" alt="is a dice">
+
+            <br>
+            <button id="b1" style="color: inherit;"> Let's roll the dice </button>
+
+
+            <div id="ausgabe"> </div>
+        </div>
+
+        <div class="secDice">
+
+
+            <img src="~/lib/dados-4.gif" <!--this needed to be changed to the correct image--> title="dice" alt="is a dice">
+
+            <br>
+            <button id="b2" style="color: inherit;"> Let's roll the dice </button>
+
+
+            <div id="ausgabe2"></div>
+
+        </div>
+
+    </div>
+    <script src="~/js/Dice.js"></script>
+
+
+
+</body>
+</html>

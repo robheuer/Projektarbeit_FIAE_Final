@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Dice Game ";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Dados</title>
+</head>
+
+<style>
+
+    body {
+        /*background-image: url('/img/areia.jpeg ');*/
+        background-color: black;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        width: auto;
+        height: auto;
+    }
+
+    .Titulo {
+        font-size: 150%;
+        text-align: center;
+        color: darkolivegreen;
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    }
+
+    .butao {
+        border: 0px;
+        border-radius: 50%;
+        border-color: green;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+</style>
+
+
+
+<body>
+
+    <div class="Titulo">
+        <h1> Welcome to the Game </h1>
+        <h2> Are you ready to rumble</h2>
+    </div>
+
+
+    <div class="butao">
+        <!-- creation of the button to stay on the same page  and insertion of a smile
+        that will work as a button
+        -->
+
+        <div class="happy">
+            <a href="https://localhost:7140/Dice/dice2" target="_parent" alt="Click on me">
+                <img src="~/lib/happy.png" alt="Play" width="48" height="48">
+            </a>
+        </div>
+
+        <div class="sad">
+
+            <a href="/javaScript/03_errorpage.html" target="_blank" alt="Click on me">
+                <img src="~/lib/sad.png" alt="Ir para página" width="48" height="48">
+            </a>
+        </div>
+
+    </div>
+
+    <br>
+
+    <script scr="~/js/dadosBotao.js"></script>
+
+
+</body>
+</html>
