@@ -95,8 +95,8 @@ button.addEventListener('click', async () => {
     await fetch("/Blackjack/GetData")
         .then(r => r.json())
         .then(data => {
-            //console.log(data);
             count = data[1]
+            bild = data[2];
         });
     //alert("this first");
 
@@ -105,8 +105,10 @@ button.addEventListener('click', async () => {
     grid.appendChild(wrapper);
     let item = document.createElement('div');
     item.className = 'karte1';
-    item.textContent = count;
-    wrapper.appendChild(item);
+    let img = document.createElement('img');
+    img.src = bild;
+    wrapper.appendChild(item1);
+    item.appendChild(img);
 
     sum += count;
     let p = document.querySelectorAll('div#grid p');
@@ -127,13 +129,15 @@ button3.addEventListener('click', async () => {
         await fetch("/Blackjack/GetData")
             .then(r => r.json())
             .then(data => {
-                //console.log(data);
                 count = data[1]
+                bild = data[2];
             });
         let item = document.createElement('div');
         item.className = 'karte';
-        item.textContent = count;
-        wrapper.appendChild(item);
+        let img = document.createElement('img');
+        img.src = bild;
+        wrapper.appendChild(item1);
+        item.appendChild(img);
         sum1 += count;
         for (let ass in asse) {
             if (asse[ass].textContent == 1 && sum1 + 10 < 21) {
