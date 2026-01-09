@@ -40,18 +40,17 @@ const words = [
   "diskussion","argument","beweis","fazit","schluss","entscheidungshilfe"
 ];
 
-const randomWord = words[Math.floor(Math.random() * words.length)];
+let randomWord = words[Math.floor(Math.random() * words.length)];
 
 const wordBlock = document.getElementById('word');
-// const guessMessege = document.getElementById('guess-massege');
-// const guessEingabe = document.getElementById('guess-eingabe');
-// const guessButton = document.getElementById('guess-eingabe_ready');
-// const eingabe = document.getElementById('eingabe');
-// const eingabeReady = document.getElementById('eingabeReady');
-// const eingabeMessege = document.getElementById('eingabe-messege');
+let letters;
 const hanger = document.getElementById('hanger');
 const alphabet = document.getElementById('alphabet');
 const lettersPeak = alphabet.querySelectorAll('span');
+const newGamebtn = document.getElementById('newGame');
+const userTryOutCount = document.getElementById('tryCount');
+const messegeWindowBtn = document.getElementById('messegeWindowBtn');
+const main = document.getElementById('main');
 
 let isWin = false;
 
@@ -63,16 +62,61 @@ let isGuess = false;
 
 let versuche = 0;
 
-wordBlock.innerHTML = "";
-console.log(randomWord);
+function newGame(){
 
-for(let i in randomWord){ 
+    closeMassageBlock();
 
-    let spanblock = document.createElement('span');
+    randomWord = words[Math.floor(Math.random() * words.length)];
 
-    spanblock.innerHTML = '<p class="dn">' + randomWord[i] + '</p>';
+    isWin = false;
 
-    wordBlock.appendChild(spanblock);
+    word = "";
+    letter = "";
+
+    counter = 1;
+    isGuess = false;
+
+    versuche = 0;
+
+    wordBlock.innerHTML = "";
+    console.log(randomWord);
+    userTryOutCount.innerText = "Anzahl der Versuche: 0";
+
+    for(let i in randomWord){ 
+
+        let spanblock = document.createElement('span');
+
+        spanblock.innerHTML = '<p class="dn">' + randomWord[i] + '</p>';
+
+        wordBlock.appendChild(spanblock);
+    }
+    for(let i = 1; i < hanger.childElementCount; i++){
+        hanger.children[i].classList.add('dn');
+    }
+    
+    for(let i = 0; i < alphabet.childElementCount; i++){
+        alphabet.children[i].firstChild.classList.remove('cross');
+    }
+
+    existsLetterOpen();
+
+    letters = wordBlock.querySelectorAll('span')
+
+    const howMany = Math.floor(Math.random() * 2);
+    console.log(howMany + 1);
+    for(let i = 0; i < howMany + 1; i++){
+        const randomLetterToOpen = Math.floor(Math.random() * randomWord.length);
+        letters[randomLetterToOpen].firstChild.classList.remove('dn');
+
+        existsLetterOpen(letters[randomLetterToOpen].firstChild.textContent);
+
+        for(let i in randomWord){
+            if(letters[randomLetterToOpen].firstChild.textContent == randomWord[i]){
+                letters[i].firstChild.classList.remove('dn');
+            }
+        }
+
+    }
 }
 
 /**
@@ -80,38 +124,25 @@ for(let i in randomWord){
  * @param {char} letter - letter as text.
  */
 function existsLetterOpen(letter){
-    for(let i = 0; i < alphabet.childElementCount; i++)
-        if (alphabet.children[i].firstChild.textContent === letter)
+    for(let i = 0; i < alphabet.childElementCount; i++){
+        if (alphabet.children[i].firstChild.textContent === letter){
             alphabet.children[i].firstChild.classList.add('cross');
-}
 
-const letters = document.querySelectorAll('span')
-
-const howMany = Math.floor(Math.random() * 2);
-console.log(howMany + 1);
-for(let i = 0; i < howMany + 1; i++){
-    const randomLetterToOpen = Math.floor(Math.random() * randomWord.length);
-    letters[randomLetterToOpen].firstChild.classList.remove('dn');
-
-    existsLetterOpen(letters[randomLetterToOpen].firstChild.textContent);
-
-    for(let i in randomWord)
-        if(letters[randomLetterToOpen].firstChild.textContent == randomWord[i])
-            letters[i].firstChild.classList.remove('dn');
+        }
+    }
 
 }
-
-
 /**
  * Mallt ein teil fon Hangman wenn eingegebene Buchstabe nicht im Wort gibt.
  * Uberprüft ob die Anzahl der versuche nicht mehr als 6. Wenn nicht - GameOver.
  */
 const hangmanDraw = function(){
     if(counter > 6){
-        alert("GameOver\nDas Wort war: " + randomWord + ".\nGl next time.");
-        setTimeout(() => {
-            window.location.reload();
-        }, 2000);
+        // alert("GameOver\nDas Wort war: " + randomWord + ".\nGl next time.");
+        // setTimeout(() => {
+        //     window.location.reload();
+        // }, 2000);
+        drawEndgameMsg();
     }
 
     hanger.children[counter].classList.remove("dn");
@@ -130,23 +161,28 @@ const winCheck = function(){
         }
     }
 
-    setTimeout(() => {
-        alert("Grats\nAnzahl der Versuchen: " + versuche + ".");
-    }, 20);    
+    isWin = true;
 
-    setTimeout(() => {
-        window.location.reload();
-    }, 1000);
+    drawEndgameMsg();
 }
 const guessButtonEvent = (letter) =>{
 
     existsLetterOpen(letter);
+
+    for(let i in randomWord){
+        if(randomWord[i] === letter){
+            letters[i].firstChild.classList.remove('dn');
+            isGuess = true;
+        }
+    }
 
     for(let i = 0; i < alphabet.childElementCount; i++){
         if (alphabet.children[i].firstChild.textContent === letter){
             alphabet.children[i].firstChild.classList.add('cross');
         }
     }
+
+
 
     ++versuche;
 
@@ -158,6 +194,9 @@ const guessButtonEvent = (letter) =>{
 
     isGuess = false;
 };
+newGamebtn.addEventListener('click', () =>{
+    newGame();
+});
 
 alphabet.addEventListener("click", (e) => {
     const letter = e.target.closest("p");
@@ -169,4 +208,47 @@ alphabet.addEventListener("click", (e) => {
     }
 
     letter.classList.add('cross');
+
+    userTryOutCount.textContent = "Anzahl der Versuche: " + versuche;
 });
+
+function closeMassageBlock(){
+    const messegeWindow = document.getElementsByClassName('messegeWindow');
+
+    for(let i = 0; i < messegeWindow.length; i++){
+        messegeWindow[i].classList.add('dn');
+    }
+}
+function drawEndgameMsg(){
+    let msgWindow = document.createElement('div');
+        msgWindow.classList.add('messegeWindow');
+
+    let mask = document.createElement('div');
+        mask.classList.add('mask');
+
+    let textWrapper = document.createElement('div');
+        textWrapper.classList.add('text_wrapper');
+
+    let h = document.createElement('h');
+    let p = document.createElement('p');
+    let btn = document.createElement('button');
+        btn.textContent = "New game"
+        btn.setAttribute("onclick", "newGame()");
+
+    if(isWin){
+        h.textContent = "Glückwunsch!";
+    }
+    else{
+        h.textContent = "GameOver!";
+    }
+    
+    p.textContent = "Anzahl der Versuche: " + versuche + "\n\n" + "Gesuchtes Wort war: " + randomWord; 
+
+    textWrapper.appendChild(h);
+    textWrapper.appendChild(p);
+    textWrapper.appendChild(btn);
+    msgWindow.appendChild(textWrapper);
+    msgWindow.appendChild(mask);
+    main.appendChild(msgWindow);
+
+}
