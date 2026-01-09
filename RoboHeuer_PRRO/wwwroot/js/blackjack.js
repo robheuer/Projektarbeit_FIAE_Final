@@ -1,6 +1,8 @@
 ﻿let grid = document.getElementById('grid');
+let km = document.getElementById('km');
 let button = document.getElementById('ziehen');
 let grid1 = document.getElementById('grid1');
+let km1 = document.getElementById('km1');
 let button2 = document.getElementById('start');
 let button3 = document.getElementById('halten');
 let dis_buttons = document.querySelectorAll('#ziehen, #halten');
@@ -17,7 +19,7 @@ button2.addEventListener('click', async () => {
     for (let i = 0; i < 2; i++) {
         let wrapper = document.createElement('div');
         wrapper.className = 'wrapper';
-        grid.appendChild(wrapper);
+        km.appendChild(wrapper);
 
         await fetch("/Blackjack/GetData")
         .then(r => r.json())
@@ -44,7 +46,7 @@ button2.addEventListener('click', async () => {
     for (let i = 0; i < 2; i++) {
     let wrapper = document.createElement('div');
     wrapper.className = 'wrapper';
-    grid1.appendChild(wrapper);
+    km1.appendChild(wrapper);
 
     await fetch("/Blackjack/GetData")
     .then(r => r.json())
@@ -107,7 +109,7 @@ button.addEventListener('click', async () => {
 
     let wrapper = document.createElement('div');
     wrapper.className = 'wrapper';
-    grid.appendChild(wrapper);
+    km.appendChild(wrapper);
     let item = document.createElement('div');
     item.className = 'karte1';
     let img = document.createElement('img');
@@ -131,7 +133,7 @@ button3.addEventListener('click', async () => {
         let asse = document.querySelectorAll('div#grid1 img')
         let wrapper = document.createElement('div');
         wrapper.className = 'wrapper';
-        grid1.appendChild(wrapper);
+        km1.appendChild(wrapper);
         await fetch("/Blackjack/GetData")
             .then(r => r.json())
             .then(data => {

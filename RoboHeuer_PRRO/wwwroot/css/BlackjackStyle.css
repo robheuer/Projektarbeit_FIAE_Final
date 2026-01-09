@@ -20,9 +20,23 @@
     background-color: var(--mainColorLighter) !important;
 }
 .wrapper {
-    height: 120px;
+    height: 250px;
+    
 }
-
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content:space-between;
+    justify-items: center;
+    align-items: center;
+    padding:30px ;
+}
+.kartenmaenge {
+    display: flex;
+    margin-bottom: 5px;
+    gap: 10px;
+}
+/*
 .karten {
     display: grid;
     grid-template-areas:
@@ -33,29 +47,41 @@
     height: 250px;
     width: 125px;
     padding: 20px;
+    position: relative
+}*/
+.karten {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    text-align: center;
+    p{
+        font-size: 44px;
+    }
+    
 }
 
 .karte {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 120px;
-    width: 80px;
+    height: 250px;
+    width: 180px;
     text-align: center;
     font-size: x-large;
     line-height: 110px;
     border-radius: 8px;
     box-shadow: inset 4px 4px 15px 0px #000000;
     box-shadow: 5px 5px 5px 0px #000000;
-    overflow: hidden;
+    overflow: hidden;  
 }
 
 .karte1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 120px;
-    width: 80px;
+    height: 250px;
+    width: 180px;
     overflow: hidden;
     text-align: center;
     font-size: x-large;
@@ -71,12 +97,26 @@ input:disabled {
 }
 
 .karten img {
-    height: 120px;
+    height: 250px;
 }
 
 .u_input {
     display: flex;
     justify-content: center;
+
     gap: 10px;
 }
 
+#ziehen, #halten, #start {
+    background-color: #BA2B2A;
+    color: #FFFFFF;
+    border-radius: 50px;
+    padding: 15px 20px;
+    font-size: 16px;
+    width: 180px;
+    height: 56px;
+    border: 0px
+}
+#start{
+    align-self: start;
+}
