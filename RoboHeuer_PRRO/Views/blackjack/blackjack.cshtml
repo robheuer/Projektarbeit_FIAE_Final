@@ -1,77 +1,19 @@
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" 
-            content="width=device-width, initial-scale=1.0">
-        <title>BlackJack</title>
-        <style>
-            .wrapper{
-                height: 120px;
-            }
-            .karten {
-                display: grid;
-                grid-template-areas: 
-                "karte karte";
-                grid-template-columns: auto auto auto auto auto auto auto;
-                grid-template-rows: auto;
-                gap: 20px;
-                height: 250px;
-                width: 125px;
-                padding: 20px;
-                }
+@{
+    ViewData["Title"] = "Blackjack";
+}
+@section Styles{
+    <link rel="stylesheet" href="~/css/BlackjackStyle.css" />
+} 
+<input type="submit" value="Spiel Starten" id="start">
+<p></p>
+<div class="karten" id="grid1">
             
-            .karte{
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                
-                height: 120px;
-                width: 80px;
-                text-align: center;
-                font-size: x-large;
-                line-height: 110px;
-              
-                border-radius: 8px;
-                box-shadow: inset 4px 4px 15px 0px #000000;
-                box-shadow: 5px 5px 5px 0px #000000;
-                overflow: hidden;
-            }
-            .karte1{
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                height: 120px;
-                width: 80px;
-                overflow: hidden;
-                text-align: center;
-                font-size: x-large;
-                line-height: 110px;
-                
-                border-radius: 8px;
-                box-shadow: inset 4px 4px 15px 0px #000000;
-                box-shadow: 5px 5px 5px 0px #000000;
-            }
-            input:disabled {
-                background-color: #ccc;
-                cursor: not-allowed;
-            }
-            .karten img {
-            height: 120px;
-            }
-        </style>
-    </head>
-    <body>
-        <input type="submit" value="Spiel Starten" id="start">
-        <p></p>
-        <div class="karten" id="grid1">
+</div>
+<div class="karten" id="grid">
             
-        </div>
-        <div class="karten" id="grid">
-            
-        </div>
-        <input type="submit" value="karte Anfordern" id="ziehen" disabled> <input type="submit" value="Hand Halten" id="halten" disabled>
-    </body>
-    @section Scripts{
-        <script src="~/js/blackjack.js"></script>
-    }
-</html>
+</div>
+<input type="submit" value="karte Anfordern" id="ziehen" disabled> <input type="submit" value="Hand Halten" id="halten" disabled>
+    
+@section Scripts{
+    <script src="~/js/blackjack.js"></script>
+}

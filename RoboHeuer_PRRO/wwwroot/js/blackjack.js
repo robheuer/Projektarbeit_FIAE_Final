@@ -21,7 +21,8 @@ button2.addEventListener('click', async () => {
 
         await fetch("/Blackjack/GetData")
         .then(r => r.json())
-        .then(data => {
+            .then(data => {
+            console.log(data);
             count = data[1];
             bild = data[2];
         });
@@ -31,6 +32,7 @@ button2.addEventListener('click', async () => {
         //item.textContent = count;
         let img = document.createElement('img');
         img.src = bild;
+        img.setAttribute("KValue", count);
         wrapper.appendChild(item);
         item.appendChild(img);
         sum += count;
@@ -47,7 +49,7 @@ button2.addEventListener('click', async () => {
     await fetch("/Blackjack/GetData")
     .then(r => r.json())
     .then(data => {
-        //console.log(data);
+        console.log(data);
         count1 = data[1];
         bild = data[2];
     });
@@ -55,6 +57,7 @@ button2.addEventListener('click', async () => {
     item1.className = 'karte';
     let img = document.createElement('img');
     img.src = bild;
+    img.setAttribute("KValue", count1);
     wrapper.appendChild(item1);
     item1.appendChild(img);
     sum1 += count1
@@ -75,13 +78,15 @@ button2.addEventListener('click', async () => {
             sum = 0;
             sum1 = 0;
             location.reload();
+            clearList();
+
         }
         count2++;
     }
-    let asse = document.querySelectorAll('div#grid1 div.karte')
-    for (let ass in asse) {
-        if (asse[ass].textContent == 1 && sum1 + 10 <= 21) {
-            asse[ass].textContent = 11
+    let asse = document.querySelectorAll('div#grid1 img')
+    for (let ass = 0; ass < asse.length; ass++) {
+        if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 <= 21) {
+            asse[ass].setAttribute("kvalue", "11");
             let p = document.querySelectorAll('div#grid1 p')
             console.log(p);
             p[0].textContent = p[0].textContent - 1 + 11
@@ -107,7 +112,8 @@ button.addEventListener('click', async () => {
     item.className = 'karte1';
     let img = document.createElement('img');
     img.src = bild;
-    wrapper.appendChild(item1);
+    img.setAttribute("KValue", count);
+    wrapper.appendChild(item);
     item.appendChild(img);
 
     sum += count;
@@ -122,7 +128,7 @@ button.addEventListener('click', async () => {
 
 button3.addEventListener('click', async () => {
     while (sum1 < sum && sum1 < 21 && sum <= 21) {
-        let asse = document.querySelectorAll('div#grid1 div.karte')
+        let asse = document.querySelectorAll('div#grid1 img')
         let wrapper = document.createElement('div');
         wrapper.className = 'wrapper';
         grid1.appendChild(wrapper);
@@ -136,13 +142,14 @@ button3.addEventListener('click', async () => {
         item.className = 'karte';
         let img = document.createElement('img');
         img.src = bild;
-        wrapper.appendChild(item1);
+        img.setAttribute("KValue", count);
+        wrapper.appendChild(item);
         item.appendChild(img);
         sum1 += count;
-        for (let ass in asse) {
-            if (asse[ass].textContent == 1 && sum1 + 10 < 21) {
-                asse[ass].textContent = 11
-                let p = document.querySelectorAll('div#grid1 p')
+        for (let ass = 0; ass < asse.length; ass++) {
+            if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 < 21) {
+                asse[ass].setAttribute("kvalue", "11");
+                let p = document.querySelectorAll('div#grid1 p');
                 p[0].textContent = p[0].textContent + 10
                 sum1 += 10
             }
@@ -155,6 +162,7 @@ button3.addEventListener('click', async () => {
         if (sum1 > sum && sum1 < 21 && sum < 21) {
             setTimeout(() => {
                 alert("du hast Verloren " + sum);
+                clearList();
             }, 100)
             setTimeout(reload, 5000);
         }
@@ -167,12 +175,12 @@ function reload() {
 }
 ////////////////////////////// Funktionen
 const lose_win = function () {
-    let asse = document.querySelectorAll('div#grid div.karte1')
+    let asse = document.querySelectorAll('div#grid img')
     if (sum > 21) {
-        for (let ass in asse) {
+        for (let ass = 0; ass < asse.length; ass++) {
             //console.log(asse[ass].textContent)
-            if (asse[ass].textContent == 11) {
-                asse[ass].textContent = 1
+            if (asse[ass].getAttribute("kvalue") == 11) {
+                asse[ass].setAttribute("kvalue", "1");
                 let p = document.querySelectorAll('div#grid p');
                 p[0].textContent = p[0].textContent - 11 + 1;
                 sum = sum - 11 + 1
@@ -181,6 +189,7 @@ const lose_win = function () {
         if (sum > 21) {
             setTimeout(() => {
                 alert("du hast Verloren " + sum);
+                clearList();
             }, 100)
             setTimeout(reload, 5000);
         }
@@ -194,11 +203,11 @@ const lose_win2 = function () {
         setTimeout(reload, 5000);
     }*/
     if (sum1 > 21) {
-        let asse = document.querySelectorAll('div#grid1 div.karte')
-        for (let ass in asse) {
+        let asse = document.querySelectorAll('div#grid1 img')
+        for (let ass = 0; ass < asse.length; ass++) {
             //console.log(asse[ass].textContent)
-            if (asse[ass].textContent == 11) {
-                asse[ass].textContent = 1
+            if (asse[ass].getAttribute("kvalue") == 11) {
+                asse[ass].setAttribute("kvalue", "1");
                 let p = document.querySelectorAll('div#grid1 p');
                 p[0].textContent = p[0].textContent - 11 + 1;
                 sum1 = sum1 - 11 + 1
@@ -207,6 +216,7 @@ const lose_win2 = function () {
         if (sum1 > 21 && sum <= 21 /*|| sum > sum1 && sum < 21*/) {
             setTimeout(() => {
                 alert("du hast Gewonnen " + sum);
+                clearList();
             }, 100)
             setTimeout(reload, 5000);
         }
@@ -216,15 +226,30 @@ const lose_win3 = function () {
     if (sum < 21 && sum1 > 21) {
         setTimeout(() => {
             alert("du hast Gewonnen " + sum);
+            clearList();
         }, 100)
         setTimeout(reload, 5000);
     }
     else if (sum > 21) {
         setTimeout(() => {
             alert("du hast Verloren " + sum);
+            clearList();
         }, 100)
         setTimeout(reload, 5000);
     }
+}
+
+const clearList = function () {
+    fetch('/Blackjack/ClearList', {
+        method: 'POST',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+        .then(r => {
+            if (!r.ok) throw new Error('Failed');
+            console.log('List cleared');
+        });
 }
 /////////////////////////////////////////////////
 
@@ -234,14 +259,14 @@ const asse = document.getElementById('grid')
 //console.log(asse);
 asse.addEventListener('click', (e) => {
     //console.log(e.target.textContent)
-    if (e.target.textContent == 1) {
-        e.target.textContent = 11
+    if (e.target.getAttribute("kvalue") == 1) {
+        e.target.setAttribute("kvalue", "11");
         let p = document.querySelectorAll('div#grid p');
         p[0].textContent = p[0].textContent - 1 + 11;
         sum = sum - 1 + 11
     }
-    else if (e.target.textContent == 11) {
-        e.target.textContent = 1
+    else if (e.target.getAttribute("kvalue") == 11) {
+        e.target.setAttribute("kvalue", "1");
         let p = document.querySelectorAll('div#grid p');
         p[0].textContent = p[0].textContent - 11 + 1;
         sum = sum - 11 + 1
@@ -256,9 +281,9 @@ grid.addEventListener('mousemove', (e) => {
         return;
     }
 
-    console.log(closestCard);
+    /*console.log(closestCard);
 
-    console.log(e.clientX);
+    console.log(e.clientX);*/
 
     const rect = closestCard.getBoundingClientRect();
 
@@ -292,9 +317,9 @@ grid1.addEventListener('mousemove', (e) => {
         return;
     }
 
-    console.log(closestCard);
+    /*console.log(closestCard);
 
-    console.log(e.clientX);
+    console.log(e.clientX);*/
 
     const rect = closestCard.getBoundingClientRect();
 
