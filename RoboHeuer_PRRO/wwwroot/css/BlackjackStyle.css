@@ -73,3 +73,10 @@ input:disabled {
 .karten img {
     height: 120px;
 }
+
+.u_input {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
