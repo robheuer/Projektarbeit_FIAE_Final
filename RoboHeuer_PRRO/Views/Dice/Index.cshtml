@@ -8,6 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo de Dados</title>
+    <link rel="icon" href="/img/Dice/dice.png" >
 </head>
 
 <style>
@@ -20,19 +21,26 @@
         background-size: cover;
         width: auto;
         height: auto;
+        
+
+   
+        display: grid;
+        grid-template-rows: 100px 1fr 100px;
+        height: 100vh;
+    
     }
 
     .Titulo {
         font-size: 150%;
         text-align: center;
-        color: darkolivegreen;
+        color: black;
         font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     }
 
     .butao {
         border: 0px;
         border-radius: 50%;
-        border-color: green;
+        border-color: white;
         display: flex;
         justify-content: center;
         gap: 20px;
@@ -45,8 +53,8 @@
 <body>
 
     <div class="Titulo">
-        <h1> Welcome to the Game </h1>
-        <h2> Are you ready to rumble</h2>
+        <h1> Willkommen zum Spiel</h1>
+        <h2> Bist du bereit für den Kampf? </h2>
     </div>
 
 
@@ -56,17 +64,20 @@
         -->
 
         <div class="happy">
-            <a href="https://localhost:7140/Dice/dice2" target="_parent" alt="Click on me">
-                <img src="~/lib/happy.png" alt="Play" width="48" height="48">
+            <a href="https://localhost:7140/Dice/DiceRol" target="_parent" alt="Click on me">
+
+                <label>Let's Play'</label>
+              <!--  <img src="~/img/Dice/dice.png" alt="Play" width="48" height="48">
+                <label>click on the dice to play</label> -->
             </a>
         </div>
 
-        <div class="sad">
+        <!--<div class="sad">
 
             <a href="/javaScript/03_errorpage.html" target="_blank" alt="Click on me">
                 <img src="~/lib/sad.png" alt="Ir para página" width="48" height="48">
             </a>
-        </div>
+        </div> -->
 
     </div>
 
