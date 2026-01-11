@@ -1,0 +1,57 @@
+/**
+ * "Errstellt ein Endgame-Messege Window mit übergebenen texten." 
+ * @param {HTMLElement} main - Verweis auf main block.
+ * @param {string} btnText - Text für das Button. id = rmModal.
+ * @param {string} h1 - Text für heading.
+ * @param {...string} p - Params. Nimmt mehrere strings für p tags.
+ */
+function drawMsg(main, btnText, h1, ...p){
+    let msgWindow = document.createElement('div');
+        msgWindow.classList.add('messegeWindow');
+
+    let mask = document.createElement('div');
+        mask.classList.add('mask');
+
+    let textWrapper = document.createElement('div');
+        textWrapper.classList.add('text_wrapper');
+
+    let h = document.createElement('h');
+
+    let btn = document.createElement('button');
+        btn.textContent = btnText;
+        btn.id = "rmModal";
+
+    h.textContent = h1;
+
+    textWrapper.appendChild(h);
+
+    for(let e of p){
+        let p = document.createElement('p');
+        p.textContent = e;
+        textWrapper.appendChild(p);
+    }
+
+    textWrapper.appendChild(btn);
+    msgWindow.appendChild(textWrapper);
+    msgWindow.appendChild(mask);
+    main.appendChild(msgWindow);
+
+}
+/**
+ * Entfernt Alle messegeWindow auf der seite.
+*/
+function removeMassageBlock(){
+    const messegeWindow = document.getElementsByClassName('messegeWindow');
+
+    for(let i = 0; i < messegeWindow.length; i++){
+        messegeWindow[i].remove();
+    }
+}
+function done(){
+    alert("Done");
+}
+export{
+    done,
+    drawMsg,
+    removeMassageBlock
+}
