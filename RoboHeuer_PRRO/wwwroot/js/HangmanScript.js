@@ -40,6 +40,8 @@ const words = [
   "diskussion","argument","beweis","fazit","schluss","entscheidungshilfe"
 ];
 
+import * as Help from "./HelpFunctions.js";
+
 let randomWord = words[Math.floor(Math.random() * words.length)];
 
 const wordBlock = document.getElementById('word');
@@ -47,7 +49,7 @@ let letters;
 const hanger = document.getElementById('hanger');
 const alphabet = document.getElementById('alphabet');
 const lettersPeak = alphabet.querySelectorAll('span');
-const newGamebtn = document.getElementById('newGame');
+const newGamebtn = document.getElementById('newGamebtn');
 const userTryOutCount = document.getElementById('tryCount');
 const messegeWindowBtn = document.getElementById('messegeWindowBtn');
 const main = document.getElementById('main');
@@ -62,9 +64,9 @@ let isGuess = false;
 
 let versuche = 0;
 
-function newGame(){
+window.newGame = function(){
 
-    closeMassageBlock();
+    Help.removeMassageBlock();
 
     randomWord = words[Math.floor(Math.random() * words.length)];
 
@@ -142,7 +144,9 @@ const hangmanDraw = function(){
         // setTimeout(() => {
         //     window.location.reload();
         // }, 2000);
-        drawEndgameMsg();
+
+        // p.textContent = "Anzahl der Versuche: " + versuche + "\n\n" + "Gesuchtes Wort war: " + randomWord; 
+        Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + versuche, "Gesuchtes Wort war: " + randomWord);
     }
 
     hanger.children[counter].classList.remove("dn");
@@ -163,7 +167,7 @@ const winCheck = function(){
 
     isWin = true;
 
-    drawEndgameMsg();
+    Help.drawMsg(main, "New game", "Glückwunsh!", "Anzahl der Versuche: " + versuche , "Gesuchtes Wort war: " + randomWord);
 }
 const guessButtonEvent = (letter) =>{
 
@@ -198,6 +202,8 @@ newGamebtn.addEventListener('click', () =>{
     newGame();
 });
 
+messegeWindowBtn.addEventListener('click', newGame);
+
 alphabet.addEventListener("click", (e) => {
     const letter = e.target.closest("p");
 
@@ -211,44 +217,7 @@ alphabet.addEventListener("click", (e) => {
 
     userTryOutCount.textContent = "Anzahl der Versuche: " + versuche;
 });
-
-function closeMassageBlock(){
-    const messegeWindow = document.getElementsByClassName('messegeWindow');
-
-    for(let i = 0; i < messegeWindow.length; i++){
-        messegeWindow[i].classList.add('dn');
-    }
-}
-function drawEndgameMsg(){
-    let msgWindow = document.createElement('div');
-        msgWindow.classList.add('messegeWindow');
-
-    let mask = document.createElement('div');
-        mask.classList.add('mask');
-
-    let textWrapper = document.createElement('div');
-        textWrapper.classList.add('text_wrapper');
-
-    let h = document.createElement('h');
-    let p = document.createElement('p');
-    let btn = document.createElement('button');
-        btn.textContent = "New game"
-        btn.setAttribute("onclick", "newGame()");
-
-    if(isWin){
-        h.textContent = "Glückwunsch!";
-    }
-    else{
-        h.textContent = "GameOver!";
-    }
-    
-    p.textContent = "Anzahl der Versuche: " + versuche + "\n\n" + "Gesuchtes Wort war: " + randomWord; 
-
-    textWrapper.appendChild(h);
-    textWrapper.appendChild(p);
-    textWrapper.appendChild(btn);
-    msgWindow.appendChild(textWrapper);
-    msgWindow.appendChild(mask);
-    main.appendChild(msgWindow);
-
-}
+main.addEventListener('click', (e) => {
+    if (e.target.id === "rmModal")
+        newGame();
+});

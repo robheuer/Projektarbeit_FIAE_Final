@@ -24,60 +24,6 @@
 .db{
     display: block;
 }
-.messegeWindow{
-    width: 100vw;
-    height: calc(100vh - 200px);
-    position: absolute;
-    top: 100px;
-}
-.text_wrapper{
-    position: absolute;
-
-    width: 60vw;
-    height: 60vh;
-    padding: 50px 0px;
-    border-radius: 15px;
-    background-color: var(--mainColor);
-
-    z-index: 1000;
-
-    font-size: 40px;
-
-    left: calc(50% - 30vw);
-    top: calc(50% - 30vh);
-
-    color: var(--mainSchriftColor);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
-    text-align: center;
-
-    h1{
-        font-weight: bold;
-        font-size: 46px;
-    }
-    p{
-        font-weight: normal;
-        width: 30vw;
-        white-space: pre-line;
-    }
-    button{
-        background-color: var(--mainColorLighter);
-        padding: 15px 70px;
-        font-size: 30px;
-    }
-    
-}
-.mask{
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-color: var(--mask);
-    opacity: 50%;
-    z-index: 999;
-}
 
 svg{
     height: 35vh;
