@@ -116,7 +116,8 @@ input[type="submit"] {
     font-size: 16px;
     width: 180px;
     height: 56px;
-    border: 0px
+    border: 0px;
+    z-index: 1001;
 }
 #top{
     display:flex;
@@ -178,11 +179,17 @@ button:active {
 .db {
     display: block;
 }
-.messegeWindow{
+.messegeWindowRegeln {
+    position: absolute;
+    top: 0px;
+    height: calc(100vh - 200px);
+    
+        
 }
-.text_wrapper {
+.messegeWindowRegeln .text_wrapper {
     transform: translateX(100vw);
 }
-.mask{
+
+.messegeWindowRegeln .mask {
     opacity: 0;
 }

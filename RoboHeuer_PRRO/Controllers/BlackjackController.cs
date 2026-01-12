@@ -36,6 +36,7 @@ namespace RoboHeuer_PRRO.Controllers
 
             using var connection = new MySqlConnector.MySqlConnection(connectionString);
             connection.Open();
+            _logger.LogInformation($"{connectionString}");
            
             bool check = true;
             int k1 = 0;

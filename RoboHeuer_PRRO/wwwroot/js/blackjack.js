@@ -23,40 +23,7 @@ let sum1 = 0;
 let n = 0;
 let bild;
 
-let r = document.getElementById('messegeWindow');
-let r2 = r.firstElementChild;
-const maskAnimation = r.lastElementChild.animate(
-    [
-        { opacity: "0.7" }
-    ],
-    {
-        duration: 600,
-        easing: "ease-in-out",
-        fill: "forwards"
-    });
-maskAnimation.pause();
-const modalWindowAnimation = r2.animate(
-    [
-        { transform: "translate(0px, 0px)" }
-    ],
-    {
-        duration: 600,
-        easing: "ease-in-out",
-        fill: "forwards"
-    });
-modalWindowAnimation.pause();
-const arrowAnimation = regeln.animate(
-    [
 
-        { transform: "translate(-1520px, 80px)" }
-    ],
-    {
-        duration: 600,
-        easing: "ease-in-out",
-        fill: "forwards"
-    }
-);
-arrowAnimation.pause();
 
 
 
@@ -219,15 +186,37 @@ button3.addEventListener('click', async () => {
     }
 });
 
+const r = document.getElementById('messegeWindowRegeln');
+const r2 = r.firstElementChild;
+
+const maskAnimation = r.lastElementChild.animate(
+    [{ opacity: "0.7" }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+maskAnimation.pause();
+
+const modalWindowAnimation = r2.animate(
+    [{ transform: "translate(0px, 0px)" }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+modalWindowAnimation.pause();
+
+const arrowAnimation = regeln.animate(
+    [{ transform: "translate(-1520px, 80px)" }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+arrowAnimation.pause();
+
+let isOpen = false;
 regeln.addEventListener('click', () => {
-    let r = document.getElementById('messegeWindow');
-    regeln.classList.toggle("ex");
-    r.classList.toggle("ex");
-    r.firstElementChild.classList.toggle("ex");
-    r.lastElementChild.classList.toggle("ex");
-                                
+   /* let r = document.getElementById('messegeWindowRegeln');
     
+    z = true;
+   // r.classList.toggle("ex");
+    //r.firstElementChild.classList.toggle("ex");
+    //r.lastElementChild.classList.toggle("ex");
     let r2 = r.firstElementChild;
+
     const maskAnimation = r.lastElementChild.animate(
         [
             { opacity: "0.7" }
@@ -258,14 +247,19 @@ regeln.addEventListener('click', () => {
             easing: "ease-in-out",
             fill: "forwards"
         }
-    );
-    if (regeln.classList.contains("ex")) {
-        arrowAnimation.reverse();
-        modalWindowAnimation.reverse();
-        maskAnimation.reverse();
-    }
+    );*/
+    regeln.classList.toggle("ex");
+    const direction = isOpen ? -1 : 1; // wenn offen dann true wenn zu dann false
 
-    
+    maskAnimation.playbackRate = direction;
+    modalWindowAnimation.playbackRate = direction;
+    arrowAnimation.playbackRate = direction;
+
+    maskAnimation.play();
+    modalWindowAnimation.play();
+    arrowAnimation.play();
+
+    isOpen = !isOpen;
 });
 
 
