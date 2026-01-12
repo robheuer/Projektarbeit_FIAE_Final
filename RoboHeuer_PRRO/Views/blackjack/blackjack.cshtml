@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Blackjack";
+}
+@section Styles{
+    <link rel="stylesheet" href="~/css/BlackjackStyle.css" />
+} 
+<input type="submit" value="Spiel Starten" id="start">
+<p></p>
+<div class="karten" id="grid1">
+            
+</div>
+<div class="karten" id="grid">
+            
+</div>
+<input type="submit" value="karte Anfordern" id="ziehen" disabled> <input type="submit" value="Hand Halten" id="halten" disabled>
+    
+@section Scripts{
+    <script src="~/js/blackjack.js"></script>
+}
