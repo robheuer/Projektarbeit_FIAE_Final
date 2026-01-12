@@ -1,0 +1,7 @@
+CREATE TABLE "hangman" (
+	"id"	INTEGER,
+	"username"	TEXT,
+	"tryCount"	INTEGER,
+	"sucsessTrys"	INTEGER,
+	PRIMARY KEY("id" AUTOINCREMENT)
+);
