@@ -1,4 +1,12 @@
-﻿let grid = document.getElementById('grid');
+﻿//import drawMsg from "./HelpFunctions.js";
+import * as help from "./HelpFunctions.js";
+//für das fenster bei spiel ende 
+let main = document.getElementById('main');
+let btext = "New Game";
+let Vheader = "Verloren";
+let Gheader = "Gewonnen";
+//////////////////////////
+let grid = document.getElementById('grid');
 let km = document.getElementById('km');
 let button = document.getElementById('ziehen');
 let grid1 = document.getElementById('grid1');
@@ -162,13 +170,21 @@ button3.addEventListener('click', async () => {
         sumdiv.textContent = sum1;
         grid1.appendChild(sumdiv);
         if (sum1 > sum && sum1 < 21 && sum < 21) {
-            setTimeout(() => {
-                alert("du hast Verloren " + sum);
-                clearList();
-            }, 100)
-            setTimeout(reload, 5000);
+            //setTimeout(() => {
+                help.drawMsg(main, btext, Vheader, sum);
+                //alert("du hast Verloren " + sum);
+                //clearList();
+            //}, 100)
+            //setTimeout(reload, 5000);
         }
         lose_win2();
+    }
+});
+
+main.addEventListener('click', (e) => {
+    if (e.target.id === "rmModal") {
+        clearList();
+        reload();
     }
 });
 
@@ -189,11 +205,12 @@ const lose_win = function () {
             }
         }
         if (sum > 21) {
-            setTimeout(() => {
-                alert("du hast Verloren " + sum);
-                clearList();
-            }, 100)
-            setTimeout(reload, 5000);
+            //setTimeout(() => {
+                //alert("du hast Verloren " + sum);
+                help.drawMsg(main, btext, Vheader, sum);
+                //clearList();
+            //}, 100)
+            //setTimeout(reload, 5000);
         }
     }
 }
@@ -216,28 +233,31 @@ const lose_win2 = function () {
             }
         }
         if (sum1 > 21 && sum <= 21 /*|| sum > sum1 && sum < 21*/) {
-            setTimeout(() => {
-                alert("du hast Gewonnen " + sum);
-                clearList();
-            }, 100)
-            setTimeout(reload, 5000);
+            //setTimeout(() => {
+                help.drawMsg(main, btext, Gheader, sum);
+                //alert("du hast Gewonnen " + sum);
+                //clearList();
+            //}, 100)
+            //setTimeout(reload, 5000);
         }
     }
 }
 const lose_win3 = function () {
     if (sum < 21 && sum1 > 21) {
-        setTimeout(() => {
-            alert("du hast Gewonnen " + sum);
-            clearList();
-        }, 100)
-        setTimeout(reload, 5000);
+        //setTimeout(() => {
+            help.drawMsg(main, btext, Gheader, sum);
+            //alert("du hast Gewonnen " + sum);
+          //  clearList();
+        //}, 100)
+        //setTimeout(reload, 5000);
     }
     else if (sum > 21) {
-        setTimeout(() => {
-            alert("du hast Verloren " + sum);
-            clearList();
-        }, 100)
-        setTimeout(reload, 5000);
+        //setTimeout(() => {
+            help.drawMsg(main, btext, Vheader, sum);
+            //alert("du hast Verloren " + sum);
+          //  clearList();
+        //}, 100)
+        //setTimeout(reload, 5000);
     }
 }
 

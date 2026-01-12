@@ -1,5 +1,4 @@
 ﻿@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap');
-
 :root {
     --mainColor: #BA2B2A;
     --mainSchriftColor: #fff;
@@ -107,7 +106,7 @@ input:disabled {
     gap: 10px;
 }
 
-#ziehen, #halten, #start {
+#ziehen, #halten, #start, #rmModal {
     background-color: #BA2B2A;
     color: #FFFFFF;
     border-radius: 50px;
@@ -119,4 +118,7 @@ input:disabled {
 }
 #start{
     align-self: start;
+}
+#rmModal {
+    background-color: #FF0004;
 }
