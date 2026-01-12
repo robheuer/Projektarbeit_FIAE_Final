@@ -95,7 +95,8 @@ footer{
     width: 100vw;
     height: calc(100vh - 200px);
     position: absolute;
-    top: 100px;
+    top: 0px;
+    z-index: 999;
 }
 .text_wrapper{
     position: absolute;

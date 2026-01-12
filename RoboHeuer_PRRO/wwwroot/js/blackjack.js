@@ -14,6 +14,7 @@ let km1 = document.getElementById('km1');
 let button2 = document.getElementById('start');
 let button3 = document.getElementById('halten');
 let dis_buttons = document.querySelectorAll('#ziehen, #halten');
+let regeln = document.getElementById('regeln');
 let count = 0;
 let count1 = 0;
 let count2 = 0;
@@ -21,6 +22,43 @@ let sum = 0;
 let sum1 = 0;
 let n = 0;
 let bild;
+
+let r = document.getElementById('messegeWindow');
+let r2 = r.firstElementChild;
+const maskAnimation = r.lastElementChild.animate(
+    [
+        { opacity: "0.7" }
+    ],
+    {
+        duration: 600,
+        easing: "ease-in-out",
+        fill: "forwards"
+    });
+maskAnimation.pause();
+const modalWindowAnimation = r2.animate(
+    [
+        { transform: "translate(0px, 0px)" }
+    ],
+    {
+        duration: 600,
+        easing: "ease-in-out",
+        fill: "forwards"
+    });
+modalWindowAnimation.pause();
+const arrowAnimation = regeln.animate(
+    [
+
+        { transform: "translate(-1520px, 80px)" }
+    ],
+    {
+        duration: 600,
+        easing: "ease-in-out",
+        fill: "forwards"
+    }
+);
+arrowAnimation.pause();
+
+
 
 button2.addEventListener('click', async () => {
     dis_buttons.forEach(n => n.disabled = false);
@@ -180,6 +218,56 @@ button3.addEventListener('click', async () => {
         lose_win2();
     }
 });
+
+regeln.addEventListener('click', () => {
+    let r = document.getElementById('messegeWindow');
+    regeln.classList.toggle("ex");
+    r.classList.toggle("ex");
+    r.firstElementChild.classList.toggle("ex");
+    r.lastElementChild.classList.toggle("ex");
+                                
+    
+    let r2 = r.firstElementChild;
+    const maskAnimation = r.lastElementChild.animate(
+        [
+            { opacity: "0.7" }
+        ],
+        {
+            duration: 600,
+            easing: "ease-in-out",
+            fill: "forwards"
+        });
+    
+    const modalWindowAnimation = r2.animate(
+        [
+            { transform: "translate(0px, 0px)" }
+        ],
+        {
+            duration: 600,
+            easing: "ease-in-out",
+            fill: "forwards"
+        });
+   
+    const arrowAnimation = regeln.animate(
+        [
+
+            { transform: "translate(-1520px, 80px)" }
+        ],
+        {
+            duration: 600,
+            easing: "ease-in-out",
+            fill: "forwards"
+        }
+    );
+    if (regeln.classList.contains("ex")) {
+        arrowAnimation.reverse();
+        modalWindowAnimation.reverse();
+        maskAnimation.reverse();
+    }
+
+    
+});
+
 
 main.addEventListener('click', (e) => {
     if (e.target.id === "rmModal") {
