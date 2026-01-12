@@ -90,7 +90,7 @@ main {
     box-shadow: 5px 5px 5px 0px #000000;
 }
 
-input:disabled {
+input[type="submit"]:disabled {
     background-color: #ccc;
     cursor: not-allowed;
 }
@@ -106,7 +106,7 @@ input:disabled {
     gap: 10px;
 }
 
-#ziehen, #halten, #start, #rmModal {
+input[type="submit"] {
     background-color: #BA2B2A;
     color: #FFFFFF;
     border-radius: 50px;
@@ -121,4 +121,7 @@ input:disabled {
 }
 #rmModal {
     background-color: #FF0004;
+}
+input[type="submit"]:active {
+    background-color: var(--mainColorDarker) ;
 }
