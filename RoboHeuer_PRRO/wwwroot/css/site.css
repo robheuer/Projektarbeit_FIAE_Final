@@ -66,6 +66,7 @@ header{
 }
 main{
     background-color: var(--secBgColor);
+    position: relative;
 }
 footer{
     cursor: default;
@@ -85,7 +86,7 @@ footer{
     width: 100vw;
     height: calc(100vh - 200px);
     position: absolute;
-    top: 100px;
+    top: 0px;
 }
 .text_wrapper{
     position: absolute;
