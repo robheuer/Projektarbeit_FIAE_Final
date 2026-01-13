@@ -35,7 +35,8 @@ main {
 .kartenmaenge {
     display: flex;
     margin-bottom: 5px;
-    gap: 10px;
+    position: relative;
+    width: 0px;
 }
 /*
 .karten {
@@ -56,8 +57,10 @@ main {
     justify-content: center;
     align-content: center;
     text-align: center;
-    p{
+    p {
         font-size: 44px;
+        text-align: center;
+        min-width: 60px;
     }
     
 }
@@ -66,23 +69,20 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 250px;
-    width: 180px;
     text-align: center;
     font-size: x-large;
     line-height: 110px;
     border-radius: 8px;
     box-shadow: inset 4px 4px 15px 0px #000000;
     box-shadow: 5px 5px 5px 0px #000000;
-    overflow: hidden;  
+    overflow: hidden;
+    
 }
 
 .karte1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 250px;
-    width: 180px;
     overflow: hidden;
     text-align: center;
     font-size: x-large;
@@ -90,6 +90,13 @@ main {
     border-radius: 8px;
     box-shadow: inset 4px 4px 15px 0px #000000;
     box-shadow: 5px 5px 5px 0px #000000;
+    position: absolute;
+    left: -611.1px;
+    top: calc(50% - 303.9px)
+}
+.cardDefault {
+    left: 0px;
+    top: calc(50% - 100px);
 }
 
 input[type="submit"]:disabled {
@@ -97,8 +104,11 @@ input[type="submit"]:disabled {
     cursor: not-allowed;
 }
 
-.karten img {
-    height: 250px;
+.karten img, .karte, .karte1 {
+    height: 200px;
+}
+.karte, .karte1 {
+    width: 150px;
 }
 
 .u_input {
@@ -117,7 +127,6 @@ input[type="submit"] {
     width: 180px;
     height: 56px;
     border: 0px;
-    z-index: 1001;
 }
 #top{
     display:flex;
@@ -159,9 +168,13 @@ button:active {
 }
 
 #kartenstappel {
-    position:absolute;
-        left: 300px;
-        top: calc(50% - 170px)
+    position: absolute;
+    left: 300px;
+    top: calc(50% - 170px);
+    width: 194px;
+    height: 233px;
+    
+}
 }
 .regeln {
     background-color: var(--mainColor);
@@ -182,14 +195,22 @@ button:active {
 .messegeWindowRegeln {
     position: absolute;
     top: 0px;
+    left: 0px;
+    width: 100%;
     height: calc(100vh - 200px);
-    
-        
+    display: none;
 }
 .messegeWindowRegeln .text_wrapper {
     transform: translateX(100vw);
+    display: none;
+    
+    
 }
 
-.messegeWindowRegeln .mask {
-    opacity: 0;
-}
+    .messegeWindowRegeln .mask {
+        opacity: 0;
+        width: 100vw;
+        height: 100%;
+        height: calc(100vw-200px);
+        display: none;
+    }

@@ -22,9 +22,27 @@ let sum = 0;
 let sum1 = 0;
 let n = 0;
 let bild;
+let playerCardsCounter = 0;
 
 
 
+
+function playerCardFadeInAnimation(kartenmaenge) {
+    console.log(kartenmaenge.lastElementChild.firstElementChild);
+
+    let cardWidth = 75;
+
+    kartenmaenge.lastElementChild.firstElementChild.style.top = "calc(50% - 100px)";
+    kartenmaenge.lastElementChild.firstElementChild.style.left = "" + cardWidth * playerCardsCounter + "px";
+    
+    let a = (playerCardsCounter * 75) + 150 - 60;
+    console.log(a);
+    kartenmaenge.style.left = "-" + (a /2)  + "px";
+    
+    playerCardsCounter++;
+   
+
+};
 
 
 button2.addEventListener('click', async () => {
@@ -51,7 +69,14 @@ button2.addEventListener('click', async () => {
         wrapper.appendChild(item);
         item.appendChild(img);
         sum += count;
+
+        //
+        //AnimationFunk();
+        playerCardFadeInAnimation(km);
+        //
+
     }
+
     let sumdiv = document.createElement('p');
     sumdiv.textContent = sum;
     grid.appendChild(sumdiv);
@@ -137,7 +162,7 @@ button.addEventListener('click', async () => {
     let sumdiv = document.createElement('p');
     sumdiv.textContent = sum;
     grid.appendChild(sumdiv);
-
+    playerCardFadeInAnimation(km);
     lose_win();
 });
 
@@ -186,17 +211,18 @@ button3.addEventListener('click', async () => {
     }
 });
 
+let mask = document.getElementById('mask');
 const r = document.getElementById('messegeWindowRegeln');
 const r2 = r.firstElementChild;
 
-const maskAnimation = r.lastElementChild.animate(
-    [{ opacity: "0.7" }],
+const maskAnimation = mask.animate(
+    [{ display: "block", opacity: "0.7"}],
     { duration: 600, easing: "ease-in-out", fill: "forwards" }
 );
 maskAnimation.pause();
 
 const modalWindowAnimation = r2.animate(
-    [{ transform: "translate(0px, 0px)" }],
+    [{ transform: "translate(0px, 0px)", display: "flex"}],
     { duration: 600, easing: "ease-in-out", fill: "forwards" }
 );
 modalWindowAnimation.pause();
@@ -207,58 +233,29 @@ const arrowAnimation = regeln.animate(
 );
 arrowAnimation.pause();
 
+const shadow = r.animate(
+    [{display: "block" }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+shadow.pause();
+
 let isOpen = false;
 regeln.addEventListener('click', () => {
-   /* let r = document.getElementById('messegeWindowRegeln');
-    
-    z = true;
-   // r.classList.toggle("ex");
-    //r.firstElementChild.classList.toggle("ex");
-    //r.lastElementChild.classList.toggle("ex");
-    let r2 = r.firstElementChild;
-
-    const maskAnimation = r.lastElementChild.animate(
-        [
-            { opacity: "0.7" }
-        ],
-        {
-            duration: 600,
-            easing: "ease-in-out",
-            fill: "forwards"
-        });
-    
-    const modalWindowAnimation = r2.animate(
-        [
-            { transform: "translate(0px, 0px)" }
-        ],
-        {
-            duration: 600,
-            easing: "ease-in-out",
-            fill: "forwards"
-        });
-   
-    const arrowAnimation = regeln.animate(
-        [
-
-            { transform: "translate(-1520px, 80px)" }
-        ],
-        {
-            duration: 600,
-            easing: "ease-in-out",
-            fill: "forwards"
-        }
-    );*/
+    r.style.display = r.style.display === "block" ? "none" : "block";
     regeln.classList.toggle("ex");
     const direction = isOpen ? -1 : 1; // wenn offen dann true wenn zu dann false
 
     maskAnimation.playbackRate = direction;
     modalWindowAnimation.playbackRate = direction;
     arrowAnimation.playbackRate = direction;
+    shadow.playbackRate = direction;
 
     maskAnimation.play();
     modalWindowAnimation.play();
     arrowAnimation.play();
+    shadow.play();
 
+   
     isOpen = !isOpen;
 });
 
@@ -358,7 +355,7 @@ const clearList = function () {
 /////////////////////////////////////////////////
 
 
-//karte von 1 auf 14 ändern und wieder zurück
+//karte von 1 auf 11 ändern und wieder zurück
 const asse = document.getElementById('grid')
 //console.log(asse);
 asse.addEventListener('click', (e) => {
@@ -378,16 +375,14 @@ asse.addEventListener('click', (e) => {
 });
 
 /////////////////Karten Animation
-grid.addEventListener('mousemove', (e) => {
+/*grid.addEventListener('mousemove', (e) => {
 
     let closestCard = e.target.closest('div.wrapper');
     if (!closestCard) {
         return;
     }
 
-    /*console.log(closestCard);
-
-    console.log(e.clientX);*/
+   
 
     const rect = closestCard.getBoundingClientRect();
 
@@ -421,9 +416,7 @@ grid1.addEventListener('mousemove', (e) => {
         return;
     }
 
-    /*console.log(closestCard);
-
-    console.log(e.clientX);*/
+   
 
     const rect = closestCard.getBoundingClientRect();
 
@@ -448,4 +441,4 @@ grid1.addEventListener('mousemove', (e) => {
         closestCard.style.transform = "perspective(600px) rotateY(-" + 0 + "deg)" + "rotateX(" + 0 + "deg)";
         closestCard.style.scale = '1.0'
     });
-});
+});*/
