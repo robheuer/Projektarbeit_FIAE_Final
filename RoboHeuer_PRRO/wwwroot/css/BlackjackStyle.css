@@ -20,7 +20,7 @@
 }
 .wrapper {
     height: 250px;
-    
+    perspective: 600px;
 }
 main {
     display: flex;
@@ -37,6 +37,7 @@ main {
     margin-bottom: 5px;
     position: relative;
     width: 0px;
+    transition: 0.6s ease-in-out;
 }
 /*
 .karten {
@@ -57,13 +58,18 @@ main {
     justify-content: center;
     align-content: center;
     text-align: center;
+    height: 300px;
     p {
-        font-size: 44px;
+        font-size: 30px;
         text-align: center;
         min-width: 60px;
-    }
-    
+        height: 40px;
+    }    
 }
+#grid {
+    flex-direction: column-reverse;
+}
+
 
 .karte {
     display: flex;
@@ -73,10 +79,15 @@ main {
     font-size: x-large;
     line-height: 110px;
     border-radius: 8px;
-    box-shadow: inset 4px 4px 15px 0px #000000;
-    box-shadow: 5px 5px 5px 0px #000000;
-    overflow: hidden;
+    /*box-shadow: inset 4px 4px 15px 0px #000000;*/
     
+    overflow: hidden;
+    position: absolute;
+    left: -599.1px;
+    top: calc(50% - 0.9px);
+}
+.karte :first-child {
+
 }
 
 .karte1 {
@@ -87,13 +98,15 @@ main {
     text-align: center;
     font-size: x-large;
     line-height: 110px;
-    border-radius: 8px;
-    box-shadow: inset 4px 4px 15px 0px #000000;
-    box-shadow: 5px 5px 5px 0px #000000;
+    border-radius: 15px;
+    /*box-shadow: inset 4px 4px 15px 0px #000000;*/
+    
     position: absolute;
     left: -611.1px;
-    top: calc(50% - 303.9px)
+    top: calc(50% - 303.9px);
 }
+    .karte1 :first-child {
+    }
 .cardDefault {
     left: 0px;
     top: calc(50% - 100px);
@@ -108,7 +121,9 @@ input[type="submit"]:disabled {
     height: 200px;
 }
 .karte, .karte1 {
-    width: 150px;
+    width: 144px;
+    transform-style: preserve-3d;
+    transition: 0.6s ease-in-out, box-shadow 2s ease-out;
 }
 
 .u_input {
@@ -175,7 +190,7 @@ button:active {
     height: 233px;
     
 }
-}
+
 .regeln {
     background-color: var(--mainColor);
     border-radius: 50%;
@@ -213,4 +228,24 @@ button:active {
         height: 100%;
         height: calc(100vw-200px);
         display: none;
+    }
+
+.card-side {
+    height: 200px;
+    width: 144px;
+    border-radius: 15px;
+    transition: all 0.8s ease;
+    backface-visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+}
+
+    .card-side.back {
+        /* transform: rotateY(-180deg); */
+    }
+
+    .card-side.front {
+        transform: rotateY(-180deg);
     }

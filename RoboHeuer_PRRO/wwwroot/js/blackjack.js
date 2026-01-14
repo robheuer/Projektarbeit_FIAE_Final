@@ -23,29 +23,53 @@ let sum1 = 0;
 let n = 0;
 let bild;
 let playerCardsCounter = 0;
+let cpuCardsCounter = 0;
+let rueckseite = "/img/playingCards/kartenruecken.png";
 
-
-
-
-function playerCardFadeInAnimation(kartenmaenge) {
+function cardFadeInAnimation(kartenmaenge, counter) {
     console.log(kartenmaenge.lastElementChild.firstElementChild);
+    
+    let kartenmaengeProps = kartenmaenge.firstElementChild.firstElementChild.getBoundingClientRect();
 
-    let cardWidth = 75;
+    console.log(kartenmaengeProps);
+    
+
+    let cardWidth = kartenmaengeProps.width / 2;
+    //let cardWidth = 75;
+    /*
+    kartenmaenge.firstElementChild.firstElementChild.animate(
+        [{ top: "calc(50% - 100px)", left: "" + cardWidth * counter + "px" }],
+        { duration: 600, easing: "ease-in-out", fill: "forwards" }
+    );
+    */
+   /* kartenmaenge.animate(
+        [{ left: "-" + (a / 2) + "px" }],
+        { duration: 600, easing: "ease-in-out", fill: "forwards" }
+    );*/
 
     kartenmaenge.lastElementChild.firstElementChild.style.top = "calc(50% - 100px)";
-    kartenmaenge.lastElementChild.firstElementChild.style.left = "" + cardWidth * playerCardsCounter + "px";
-    
-    let a = (playerCardsCounter * 75) + 150 - 60;
+    kartenmaenge.lastElementChild.firstElementChild.style.left = "" + cardWidth * counter + "px";
+    kartenmaenge.lastElementChild.firstElementChild.style.boxShadow = "4px 10px 18px 0px rgba(0, 0, 0, 0.25)";
+
+    let a = (counter * 75) + 150 - 60;
     console.log(a);
-    kartenmaenge.style.left = "-" + (a /2)  + "px";
-    
-    playerCardsCounter++;
-   
+    kartenmaenge.style.left = "-" + (a / 2) + "px";
+
+    counter++;
+    return counter;
 
 };
-
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 button2.addEventListener('click', async () => {
+    if (count2 != 0) {
+        clearList();
+        location.reload();
+    }
+    count2++;
+
     dis_buttons.forEach(n => n.disabled = false);
     for (let i = 0; i < 2; i++) {
         let wrapper = document.createElement('div');
@@ -65,21 +89,54 @@ button2.addEventListener('click', async () => {
         //item.textContent = count;
         let img = document.createElement('img');
         img.src = bild;
+        img.classList.add("front", "card-side");
+        let rimg = document.createElement('img');
+        rimg.src = rueckseite;
+        rimg.classList.add("back", "card-side");
         img.setAttribute("KValue", count);
         wrapper.appendChild(item);
         item.appendChild(img);
+        item.appendChild(rimg);
         sum += count;
 
-        //
-        //AnimationFunk();
-        playerCardFadeInAnimation(km);
-        //
+        playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
 
+        let front = km.lastChild.firstChild.firstChild;
+        let back = km.lastChild.firstChild.lastChild;
+        back.animate(
+            [
+                { transform: 'rotateY(0deg) scale(1)' },
+                { transform: 'rotateY(90deg) scale(1.2)' },
+                { transform: 'rotateY(180deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        front.animate(
+            [
+                { transform: 'rotateY(-180deg) scale(1)' },
+                { transform: 'rotateY(-90deg) scale(1.2)' },
+                { transform: 'rotateY(0deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        
+
+        
+        await sleep(600);
     }
-
-    let sumdiv = document.createElement('p');
-    sumdiv.textContent = sum;
-    grid.appendChild(sumdiv);
+    let pSpieler = document.getElementById('standspieler');
+    pSpieler.textContent = sum;
+    //let sumdiv = document.createElement('p');
+    //sumdiv.textContent = sum;
+    //grid.appendChild(sumdiv);
 
     for (let i = 0; i < 2; i++) {
     let wrapper = document.createElement('div');
@@ -98,31 +155,54 @@ button2.addEventListener('click', async () => {
     let img = document.createElement('img');
     img.src = bild;
     img.setAttribute("KValue", count1);
+    let rimg = document.createElement('img');
+    rimg.src = rueckseite;
+    rimg.classList.add("back", "card-side");
     wrapper.appendChild(item1);
     item1.appendChild(img);
+    item1.appendChild(rimg);
     sum1 += count1
+    cpuCardsCounter = cardFadeInAnimation(km1, cpuCardsCounter);
+
+        let front = km1.lastChild.firstChild.firstChild;
+        let back = km1.lastChild.firstChild.lastChild;
+        back.animate(
+            [
+                { transform: 'rotateY(0deg) scale(1)' },
+                { transform: 'rotateY(90deg) scale(1.2)' },
+                { transform: 'rotateY(180deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        front.animate(
+            [
+                { transform: 'rotateY(-180deg) scale(1)' },
+                { transform: 'rotateY(-90deg) scale(1.2)' },
+                { transform: 'rotateY(0deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        
+
+    await sleep(600);
     }
-    let sumdiv2 = document.createElement('p');
+    let pCpu = document.getElementById('standcpu');
+    pCpu.textContent = sum1;
+    /*let sumdiv2 = document.createElement('p');
     sumdiv2.textContent = sum1;
-    grid1.appendChild(sumdiv2);
+    grid1.appendChild(sumdiv2);*/
 
-
-    for (let i = 0; i < 2; i++) {
-        let current = document.getElementById('start')
-        current.value = "Neu starten"
-        //alert(count2);
-        if (count2 > 2) {
-            document.getElementById('grid1').innerHTML = "";
-            document.getElementById('grid').innerHTML = "";
-            count2 = -1;
-            sum = 0;
-            sum1 = 0;
-            location.reload();
-            clearList();
-
-        }
-        count2++;
-    }
+    let current = document.getElementById('start')
+    current.value = "Neu starten"
+   
     let asse = document.querySelectorAll('div#grid1 img')
     for (let ass = 0; ass < asse.length; ass++) {
         if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 <= 21) {
@@ -133,7 +213,8 @@ button2.addEventListener('click', async () => {
             sum1 += 10
         }
     }
-    lose_win3();    
+    lose_win3();  
+
 });
 
 button.addEventListener('click', async () => {
@@ -152,17 +233,48 @@ button.addEventListener('click', async () => {
     item.className = 'karte1';
     let img = document.createElement('img');
     img.src = bild;
+    let rimg = document.createElement('img');
+    rimg.src = rueckseite;
+    rimg.classList.add("back", "card-side");
     img.setAttribute("KValue", count);
     wrapper.appendChild(item);
     item.appendChild(img);
-
+    item.appendChild(rimg);
     sum += count;
     let p = document.querySelectorAll('div#grid p');
     p[0].remove();
     let sumdiv = document.createElement('p');
     sumdiv.textContent = sum;
     grid.appendChild(sumdiv);
-    playerCardFadeInAnimation(km);
+    playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
+
+    let front = km.lastChild.firstChild.firstChild;
+    let back = km.lastChild.firstChild.lastChild;
+    back.animate(
+        [
+            { transform: 'rotateY(0deg) scale(1)' },
+            { transform: 'rotateY(90deg) scale(1.2)' },
+            { transform: 'rotateY(180deg) scale(1)' }
+        ],
+        {
+            duration: 600,
+            easing: 'ease-in-out',
+            fill: 'forwards'
+        }
+    );
+    front.animate(
+        [
+            { transform: 'rotateY(-180deg) scale(1)' },
+            { transform: 'rotateY(-90deg) scale(1.2)' },
+            { transform: 'rotateY(0deg) scale(1)' }
+        ],
+        {
+            duration: 600,
+            easing: 'ease-in-out',
+            fill: 'forwards'
+        }
+    );
+
     lose_win();
 });
 
@@ -182,9 +294,13 @@ button3.addEventListener('click', async () => {
         item.className = 'karte';
         let img = document.createElement('img');
         img.src = bild;
+        let rimg = document.createElement('img');
+        rimg.src = rueckseite;
+        rimg.classList.add("back", "card-side");
         img.setAttribute("KValue", count);
         wrapper.appendChild(item);
         item.appendChild(img);
+        item.appendChild(rimg);
         sum1 += count;
         for (let ass = 0; ass < asse.length; ass++) {
             if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 < 21) {
@@ -207,6 +323,38 @@ button3.addEventListener('click', async () => {
             //}, 100)
             //setTimeout(reload, 5000);
         }
+        cpuCardsCounter = cardFadeInAnimation(km1, cpuCardsCounter);
+
+        let front = km1.lastChild.firstChild.firstChild;
+        let back = km1.lastChild.firstChild.lastChild;
+        back.animate(
+            [
+                { transform: 'rotateY(0deg) scale(1)' },
+                { transform: 'rotateY(90deg) scale(1.2)' },
+                { transform: 'rotateY(180deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        front.animate(
+            [
+                { transform: 'rotateY(-180deg) scale(1)' },
+                { transform: 'rotateY(-90deg) scale(1.2)' },
+                { transform: 'rotateY(0deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        
+
+        await sleep(600);
+
         lose_win2();
     }
 });
@@ -377,15 +525,18 @@ asse.addEventListener('click', (e) => {
 /////////////////Karten Animation
 /*grid.addEventListener('mousemove', (e) => {
 
-    let closestCard = e.target.closest('div.wrapper');
-    if (!closestCard) {
-        return;
-    }
+    const wrapper = e.target.closest('div.wrapper');
+    if (!wrapper) return;
+
+    const closestCard = wrapper.firstElementChild;
+    if (!closestCard) return;
 
    
 
     const rect = closestCard.getBoundingClientRect();
 
+    closestCard.style.zIndex = "999";
+    closestCard.style.position = "relative"
 
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -401,44 +552,131 @@ asse.addEventListener('click', (e) => {
         rotateX(${rotateX}deg)
         rotateY(${rotateY}deg)
         `;
-    closestCard.style.scale = '1.2'
-    closestCard.addEventListener('mouseout', () => {
-        closestCard.style.transition = "1s ease-in-out";
-        closestCard.style.transform = "perspective(600px) rotateY(-" + 0 + "deg)" + "rotateX(" + 0 + "deg)";
-        closestCard.style.scale = '1.0'
-    });
-});
+   closestCard.style.scale = '1.2'
+    closestCard.addEventListener('mouseleave', () => {
 
-grid1.addEventListener('mousemove', (e) => {
+        closestCard.style.zIndex = "0";
+        closestCard.style.position = "absolute"
 
-    let closestCard = e.target.closest('div.wrapper');
-    if (!closestCard) {
-        return;
-    }
-
-   
-
-    const rect = closestCard.getBoundingClientRect();
-
-
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const percentX = x / rect.width - 0.5;
-    const percentY = y / rect.height - 0.5;
-
-    const rotateY = percentX * 25 * 2;
-    const rotateX = -percentY * 25 * 2;
-    closestCard.style.transition = " 0.2s ease-is"
-    closestCard.style.transform = `
-        perspective(600px)
-        rotateX(${rotateX}deg)
-        rotateY(${rotateY}deg)
-        `;
-    closestCard.style.scale = '1.2'
-    closestCard.addEventListener('mouseout', () => {
         closestCard.style.transition = "1s ease-in-out";
         closestCard.style.transform = "perspective(600px) rotateY(-" + 0 + "deg)" + "rotateX(" + 0 + "deg)";
         closestCard.style.scale = '1.0'
     });
 });*/
+
+let activeCard = null;
+
+function resetCard(card) {
+    card.style.zIndex = "0";
+    card.style.position = "absolute";
+    card.style.transition = "transform 0.6s ease";
+    card.style.transform = `
+    perspective(600px)
+    rotateX(0deg)
+    rotateY(0deg)
+    scale(1)
+  `;
+}
+
+grid.addEventListener('mousemove', (e) => {
+    const wrapper = e.target.closest('.wrapper');
+    
+    // Maus ist NICHT mehr über einer Karte
+    if (!wrapper) {
+        if (activeCard) {
+            resetCard(activeCard);
+            activeCard = null;
+        }
+        return;
+    }
+
+    const card = wrapper.firstElementChild;
+    if (!card) return;
+
+    // Wechsel der Karte
+    if (activeCard && activeCard !== card) {
+        resetCard(activeCard);
+    }
+
+    activeCard = card;
+
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const percentX = x / rect.width - 0.5;
+    const percentY = y / rect.height - 0.5;
+
+    const rotateY = percentX * 50;
+    const rotateX = -percentY * 50;
+
+    card.style.position = "relative";
+    card.style.zIndex = "999";
+    card.style.transition = "transform 0.15s ease-out";
+    card.style.transform = `
+    perspective(600px)
+    rotateX(${rotateX}deg)
+    rotateY(${rotateY}deg)
+    scale(1.2)
+  `;
+    console.log(wrapper);
+});
+
+// WICHTIG: wenn Maus das gesamte Grid verlässt
+grid.addEventListener('mouseleave', () => {
+    if (activeCard) {
+        resetCard(activeCard);
+        activeCard = null;
+    }
+});
+
+grid1.addEventListener('mousemove', (e) => {
+    const wrapper = e.target.closest('.wrapper');
+
+    // Maus ist NICHT mehr über einer Karte
+    if (!wrapper) {
+        if (activeCard) {
+            resetCard(activeCard);
+            activeCard = null;
+        }
+        return;
+    }
+
+    const card = wrapper.firstElementChild;
+    if (!card) return;
+
+    // Wechsel der Karte
+    if (activeCard && activeCard !== card) {
+        resetCard(activeCard);
+    }
+
+    activeCard = card;
+
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const percentX = x / rect.width - 0.5;
+    const percentY = y / rect.height - 0.5;
+
+    const rotateY = percentX * 50;
+    const rotateX = -percentY * 50;
+
+    card.style.position = "relative";
+    card.style.zIndex = "999";
+    card.style.transition = "transform 0.15s ease-out";
+    card.style.transform = `
+    perspective(600px)
+    rotateX(${rotateX}deg)
+    rotateY(${rotateY}deg)
+    scale(1.2)
+  `;
+});
+
+// WICHTIG: wenn Maus das gesamte Grid verlässt
+grid1.addEventListener('mouseleave', () => {
+    if (activeCard) {
+        resetCard(activeCard);
+        activeCard = null;
+    }
+});
