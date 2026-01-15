@@ -13,6 +13,11 @@ namespace RoboHeuer_PRRO.Controllers
             _logger = logger;
         }
 
+        public IActionResult UserDataSenden()
+        {
+            return View();
+        }
+
         public IActionResult Index()
         {
             return View();

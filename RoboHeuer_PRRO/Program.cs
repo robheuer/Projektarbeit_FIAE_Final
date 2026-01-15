@@ -1,7 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using RoboHeuer_PRRO.Controllers;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        new MySqlServerVersion(new Version(8, 4, 7)) // Version deiner MySQL-DB
+    ));
 
 var app = builder.Build();
 
