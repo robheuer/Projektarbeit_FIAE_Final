@@ -3,21 +3,44 @@
 :root{
     --mainColor: #BA2B2A;
     --mainSchriftColor: #fff;
+    --mainColorLighter: #FF0004;
     --secBgColor: #D9D9D9;
-}   
+    --mainColorDarker: #791010;
+    --mask: #000000;
+}
+
 
 *{
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
 
-  block-size: border-box;
+    box-sizing: border-box;
 
-  font-family: Outfit;
+    font-family: Outfit;
+
+    box-sizing: border-box;
+    cursor: default;
+        
+    font-weight: 400;
+    font-style: normal;
+}
+button{
+    padding: 17px 15px;
+    background-color: var(--mainColor);
+    border: 0;
+    border-radius: 30px;
+    color: var(--mainSchriftColor);
+    cursor: pointer;
+    min-width: 200px;
+    font-size: 20px;
+}
+button:active{
+    background-color: var(--mainColorDarker);
 }
 
 nav{
   display: flex;
-  padding: 12px 140px;
+  padding: 12px 120px;
 
   align-items: center;
 }
@@ -53,6 +76,7 @@ header{
 }
 main{
     background-color: var(--secBgColor);
+    position: relative;
 }
 footer{
     cursor: default;
@@ -66,4 +90,59 @@ footer{
         color: var(--mainSchriftColor);
         font-weight: bold;
     }
+}
+
+.messegeWindow{
+    width: 100vw;
+    height: calc(100vh - 200px);
+    position: absolute;
+    top: 0px;
+}
+.text_wrapper{
+    position: absolute;
+
+    width: 60vw;
+    height: 60vh;
+    padding: 50px 0px;
+    border-radius: 15px;
+    background-color: var(--mainColor);
+
+    z-index: 1000;
+
+    font-size: 40px;
+
+    left: calc(50% - 30vw);
+    top: calc(50% - 30vh);
+
+    color: var(--mainSchriftColor);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+
+    h1{
+        font-weight: bold;
+        font-size: 46px;
+    }
+    p{
+        font-weight: normal;
+        width: 30vw;
+        white-space: pre-line;
+    }
+    button{
+        background-color: var(--mainColorLighter);
+        padding: 15px 70px;
+        font-size: 30px;
+    }
+    
+}
+.mask{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--mask);
+    opacity: 50%;
+    z-index: 999;
 }

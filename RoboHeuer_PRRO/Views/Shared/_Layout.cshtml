@@ -1,13 +1,13 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>@ViewData["Title"] - RoboHeuer_PRRO</title>
 
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/RoboHeuer_PRRO.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css"/>
+    @* <link rel="stylesheet" href="~/RoboHeuer_PRRO.styles.css" asp-append-version="true" /> *@
 
     @RenderSection("Styles", required: false) 
 
@@ -23,7 +23,7 @@
             <div class="navbar">
                 <ul>
                     <li>
-                        <a asp-area="" asp-controller="Home" asp-action="Index">BlackJack</a>
+                        <a asp-area="" asp-controller="Blackjack" asp-action="Blackjack">BlackJack</a>
                     </li>
                     <li>
                         <a asp-area="" asp-controller="Hangman" asp-action="Index">Hangman</a>
@@ -35,13 +35,15 @@
             </div>
         </nav>
     </header>
-    <main>
+    <main id="main">
         @RenderBody()
     </main>
     <footer>
         <p>IT-Akademie Dr. Heuer GmbH</p>
     </footer>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @* <script src="~/js/HelpFunctions.js" asp-append-version="true" type="module"></script> *@
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

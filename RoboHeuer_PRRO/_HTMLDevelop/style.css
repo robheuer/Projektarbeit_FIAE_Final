@@ -7,17 +7,27 @@
 }   
 
 *{
-  margin: 0;
-  padding: 0;
 
-  block-size: border-box;
+    box-sizing: border-box;
 
-  font-family: Outfit;
+    font-family: Outfit;
+
+    margin: 0;
+    padding: 0;
+    cursor: default;
+    
+    -user-select: none;
+    -webkit-user-select: none;      
+    -moz-user-select: none; 
+    -ms-user-select: none; 
+      
+    font-weight: 400;
+    font-style: normal;
 }
 
 nav{
   display: flex;
-  padding: 12px 140px;
+  padding: 12px 120px;
 
   align-items: center;
 }
