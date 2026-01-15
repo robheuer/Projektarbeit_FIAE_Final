@@ -15,7 +15,7 @@ function drawMsg(main, btnText, h1, ...p){
     let textWrapper = document.createElement('div');
         textWrapper.classList.add('text_wrapper');
 
-    let h = document.createElement('h');
+    let h = document.createElement('h1');
 
     let btn = document.createElement('button');
         btn.textContent = btnText;
