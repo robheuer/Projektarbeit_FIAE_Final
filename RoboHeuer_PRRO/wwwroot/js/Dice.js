@@ -97,10 +97,18 @@ function checkWinner() {
     document.getElementById("winnerText").textContent = info;
     document.getElementById("winnerPopup").style.display = "block"
 
+    
+
     finish = false;
     finish1 = false;
 
-
 }
+
+
+let newStart = document.getElementById("newStart");
+
+newStart.addEventListener('click', () => {
+    location.reload();
+});
 
 
