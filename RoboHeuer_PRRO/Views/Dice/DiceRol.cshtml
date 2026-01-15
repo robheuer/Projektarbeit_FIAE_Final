@@ -72,7 +72,7 @@
  
         } 
     #b1,
-    #b2{
+    #b2 {
         /* display: block; */
         padding: 17px 15px;
         background-color: var(--mainColor);
@@ -87,20 +87,40 @@
      
     
     }
-    
 
-    #winnerPopup {
-        display: block;
+   #newStart
+   {
         padding: 17px 15px;
-        background-color: var(--mainColor);
+        background-color: #FF0004;
         border-radius: 30px;
         margin-right: 15px;
-        min-width: 50px;
+        min-width: 100px;
         text-align: center;
         color: var(--mainSchriftColor);
         text-decoration: none;
         color: white;
         border: 0px;
+
+   }
+    
+
+    #winnerPopup {
+        position: absolute;
+        width: 60vw;
+        height: 60vh;
+        padding: 50px 0px;
+        border-radius: 15px;
+        background-color: var(--mainColor);
+        z-index: 1000;
+        font-size: 40px;
+        left: calc(50% - 30vw);
+        top: calc(50% - 30vh);
+        color: var(--mainSchriftColor);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        text-align: center;
 }
 
     
@@ -152,6 +172,14 @@
                  <p id="winnerText"></p>
                  <input type="submit" value="Neue Start" id="newStart" />
 
+    </div>
+
+    <div class="messegeWindow" id="messegeWindow" style="display:none;">
+        <div class="text_wrapper">
+            <p id="winnerText"></p>
+            <input type="submit" value="Neue Start" id="newStart" />
+        </div>
+        <div class="mask"></div>
     </div>
      </body>
     <script src="~/js/Dice.js"></script>
