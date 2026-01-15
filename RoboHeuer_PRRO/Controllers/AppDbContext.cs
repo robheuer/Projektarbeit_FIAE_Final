@@ -14,5 +14,7 @@ namespace RoboHeuer_PRRO.Controllers
         public DbSet<UserViewModel> UserTable { get; set; }
         public DbSet<BlackJackViewModel> Score_BlackJack { get; set; }
 
+        public DbSet<CardViewModel> Karten { get; set; }
+
     }
 }

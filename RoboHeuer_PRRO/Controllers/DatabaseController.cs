@@ -58,5 +58,13 @@ namespace RoboHeuer_PRRO.Controllers
             }
             return View(data);
         }
+
+        /*public async Task<IActionResult> getCard(int id)
+        {
+            var card = await _context.UserTable;
+
+            return View(card);
+        }*/
+
     }
 }

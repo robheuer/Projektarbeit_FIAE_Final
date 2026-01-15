@@ -24,7 +24,7 @@ namespace RoboHeuer_PRRO.Controllers
         }
 
 
-        [HttpGet]
+        /*[HttpGet]
         public IActionResult GetData()
         {
             string connectionString =
@@ -95,7 +95,7 @@ namespace RoboHeuer_PRRO.Controllers
             Request.Path
             );
             return Json(liste);
-        }
+        }*/
         public IActionResult blackjack() { 
             return View();
         }
