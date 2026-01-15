@@ -38,6 +38,7 @@ main {
     position: relative;
     width: 0px;
     transition: 0.6s ease-in-out;
+    will-change: transform;
 }
 /*
 .karten {

@@ -3,8 +3,8 @@ import * as help from "./HelpFunctions.js";
 //für das fenster bei spiel ende 
 let main = document.getElementById('main');
 let btext = "New Game";
-let Vheader = "Verloren";
-let Gheader = "Gewonnen";
+let Vheader = "Verloren!!!";
+let Gheader = "Gewonnen!!!";
 //////////////////////////
 let grid = document.getElementById('grid');
 let km = document.getElementById('km');
@@ -27,11 +27,11 @@ let cpuCardsCounter = 0;
 let rueckseite = "/img/playingCards/kartenruecken.png";
 
 function cardFadeInAnimation(kartenmaenge, counter) {
-    console.log(kartenmaenge.lastElementChild.firstElementChild);
+    //console.log(kartenmaenge.lastElementChild.firstElementChild);
     
     let kartenmaengeProps = kartenmaenge.firstElementChild.firstElementChild.getBoundingClientRect();
 
-    console.log(kartenmaengeProps);
+    //console.log(kartenmaengeProps);
     
 
     let cardWidth = kartenmaengeProps.width / 2;
@@ -52,7 +52,7 @@ function cardFadeInAnimation(kartenmaenge, counter) {
     kartenmaenge.lastElementChild.firstElementChild.style.boxShadow = "4px 10px 18px 0px rgba(0, 0, 0, 0.25)";
 
     let a = (counter * 75) + 150 - 60;
-    console.log(a);
+    //console.log(a);
     kartenmaenge.style.left = "-" + (a / 2) + "px";
 
     counter++;
@@ -79,7 +79,7 @@ button2.addEventListener('click', async () => {
         await fetch("/Blackjack/GetData")
         .then(r => r.json())
             .then(data => {
-            console.log(data);
+            //console.log(data);
             count = data[1];
             bild = data[2];
         });
@@ -146,7 +146,7 @@ button2.addEventListener('click', async () => {
     await fetch("/Blackjack/GetData")
     .then(r => r.json())
     .then(data => {
-        console.log(data);
+        //console.log(data);
         count1 = data[1];
         bild = data[2];
     });
@@ -208,7 +208,7 @@ button2.addEventListener('click', async () => {
         if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 <= 21) {
             asse[ass].setAttribute("kvalue", "11");
             let p = document.querySelectorAll('div#grid1 p')
-            console.log(p);
+            //console.log(p);
             p[0].textContent = p[0].textContent - 1 + 11
             sum1 += 10
         }
@@ -317,7 +317,7 @@ button3.addEventListener('click', async () => {
         grid1.appendChild(sumdiv);
         if (sum1 > sum && sum1 < 21 && sum < 21) {
             //setTimeout(() => {
-                help.drawMsg(main, btext, Vheader, sum);
+                help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1 );
                 //alert("du hast Verloren " + sum);
                 //clearList();
             //}, 100)
@@ -434,7 +434,7 @@ const lose_win = function () {
         if (sum > 21) {
             //setTimeout(() => {
                 //alert("du hast Verloren " + sum);
-                help.drawMsg(main, btext, Vheader, sum);
+            help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
                 //clearList();
             //}, 100)
             //setTimeout(reload, 5000);
@@ -461,7 +461,7 @@ const lose_win2 = function () {
         }
         if (sum1 > 21 && sum <= 21 /*|| sum > sum1 && sum < 21*/) {
             //setTimeout(() => {
-                help.drawMsg(main, btext, Gheader, sum);
+            help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
                 //alert("du hast Gewonnen " + sum);
                 //clearList();
             //}, 100)
@@ -472,7 +472,7 @@ const lose_win2 = function () {
 const lose_win3 = function () {
     if (sum < 21 && sum1 > 21) {
         //setTimeout(() => {
-            help.drawMsg(main, btext, Gheader, sum);
+        help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
             //alert("du hast Gewonnen " + sum);
           //  clearList();
         //}, 100)
@@ -480,7 +480,7 @@ const lose_win3 = function () {
     }
     else if (sum > 21) {
         //setTimeout(() => {
-            help.drawMsg(main, btext, Vheader, sum);
+        help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
             //alert("du hast Verloren " + sum);
           //  clearList();
         //}, 100)
@@ -567,8 +567,9 @@ asse.addEventListener('click', (e) => {
 let activeCard = null;
 
 function resetCard(card) {
-    card.style.zIndex = "0";
-    card.style.position = "absolute";
+   // card.style.zIndex = "0";
+    card.parentElement.style.zIndex = "0";
+    //card.style.position = "absolute";
     card.style.transition = "transform 0.6s ease";
     card.style.transform = `
     perspective(600px)
@@ -610,8 +611,9 @@ grid.addEventListener('mousemove', (e) => {
     const rotateY = percentX * 50;
     const rotateX = -percentY * 50;
 
-    card.style.position = "relative";
-    card.style.zIndex = "999";
+    //card.style.position = "relative";
+    wrapper.style.zIndex = "999";
+    //card.style.zIndex = "999";
     card.style.transition = "transform 0.15s ease-out";
     card.style.transform = `
     perspective(600px)
@@ -619,7 +621,7 @@ grid.addEventListener('mousemove', (e) => {
     rotateY(${rotateY}deg)
     scale(1.2)
   `;
-    console.log(wrapper);
+    
 });
 
 // WICHTIG: wenn Maus das gesamte Grid verlässt
@@ -662,8 +664,9 @@ grid1.addEventListener('mousemove', (e) => {
     const rotateY = percentX * 50;
     const rotateX = -percentY * 50;
 
-    card.style.position = "relative";
-    card.style.zIndex = "999";
+    //card.style.position = "relative";
+    //card.style.zIndex = "999";
+    wrapper.style.zIndex = "999";
     card.style.transition = "transform 0.15s ease-out";
     card.style.transform = `
     perspective(600px)
