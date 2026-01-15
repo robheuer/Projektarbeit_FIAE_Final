@@ -42,7 +42,9 @@ const words = [
 
 
 // должно перенестись на сервер и прилетать от него.
-
+/**
+ * 
+ */
 class currentUser{
     #user;
     #wordToGuess;
@@ -52,11 +54,72 @@ class currentUser{
         this.#wordToGuess = wordToGuess;
     }
 
-    newGame(params) {
+    getCurrentUser(){
+        return this.#user;
+    };
+
+    newGame() {
+            
+        Help.removeMassageBlock();
+
+        randomWord = words[Math.floor(Math.random() * words.length)];
+
+        isWin = false;
+
+        word = "";
+        letter = "";
+
+        counter = 1;
+        isGuess = false;
+
+        versuche = 0;
+
+        wordBlock.innerHTML = "";
+        console.log(randomWord);
+        userTryOutCount.innerText = "Anzahl der Versuche: 0";
+
+        for(let i in randomWord){ 
+
+            let spanblock = document.createElement('span');
+
+            spanblock.innerHTML = '<p class="dn">' + randomWord[i] + '</p>';
+
+            wordBlock.appendChild(spanblock);
+        }
+        for(let i = 1; i < hanger.childElementCount; i++){
+            hanger.children[i].classList.add('dn');
+        }
         
+        for(let i = 0; i < alphabet.childElementCount; i++){
+            alphabet.children[i].firstChild.classList.remove('cross');
+        }
+
+        existsLetterOpen();
+
+        letters = wordBlock.querySelectorAll('span')
+
+        const howMany = Math.floor(Math.random() * 2);
+        console.log(howMany + 1);
+        for(let i = 0; i < howMany + 1; i++){
+            const randomLetterToOpen = Math.floor(Math.random() * randomWord.length);
+            letters[randomLetterToOpen].firstChild.classList.remove('dn');
+
+            existsLetterOpen(letters[randomLetterToOpen].firstChild.textContent);
+
+            for(let i in randomWord){
+                if(letters[randomLetterToOpen].firstChild.textContent == randomWord[i]){
+                    letters[i].firstChild.classList.remove('dn');
+                }
+            }
+
+        }
     }
 
 }
+
+let user = new currentUser("oleksii");
+
+console.log(user.getCurrentUser());
 
 import * as Help from "./HelpFunctions.js";
 
@@ -82,11 +145,9 @@ let isGuess = false;
 
 let versuche = 0;
 
-let currentUser = "oleksii";
-
 window.newGame = function(){
 
-    currentUser.newGame();
+    user.newGame();
     
 }
 
