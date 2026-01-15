@@ -22,14 +22,19 @@
     height: 250px;
     perspective: 600px;
 }
+
+.text_wrapper{
+    font-size: 30px;
+}
+
 main {
     display: flex;
     flex-direction: column;
-    justify-content:space-between;
+    justify-content: space-between;
     justify-items: center;
     align-items: center;
-    padding:30px ;
-    position:relative;
+    padding: 30px;
+    position: relative;
     overflow-x: hidden;
 }
 .kartenmaenge {
