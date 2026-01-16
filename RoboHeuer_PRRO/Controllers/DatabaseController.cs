@@ -4,11 +4,11 @@ using RoboHeuer_PRRO.Models;
 
 namespace RoboHeuer_PRRO.Controllers
 {
-    public class DatabaseController : Controller
+    public  class DatabaseController : Controller
     {
-        private readonly AppDbContext _context;
+        private  readonly AppDbContext _context;
 
-        public DatabaseController(AppDbContext context)
+        public  DatabaseController(AppDbContext context)
         {
             _context = context;
         }
@@ -23,8 +23,8 @@ namespace RoboHeuer_PRRO.Controllers
         {
             var model = new UserViewModel
             {
-                Name = TempData["Name"]?.ToString(),
-                Email = TempData["Email"]?.ToString()
+                user_name = TempData["Name"]?.ToString(),
+                email = TempData["Email"]?.ToString()
             };
 
             return View("~/Views/Home/Danke.cshtml",model);
@@ -37,7 +37,7 @@ namespace RoboHeuer_PRRO.Controllers
         {
             if (ModelState.IsValid)
             {
-                TempData["name"] = data.Name;
+                TempData["name"] = data.user_name;
 
                 _context.UserTable.Add(data);
                 await _context.SaveChangesAsync();
@@ -59,12 +59,7 @@ namespace RoboHeuer_PRRO.Controllers
             return View(data);
         }
 
-        /*public async Task<CardViewModel> getCard(int id)
-        {
-            var card = await _context.Karten.FirstOrDefaultAsync(m => m.KartenId == id);
-
-            return View(card);
-        }*/
+        
 
     }
 }

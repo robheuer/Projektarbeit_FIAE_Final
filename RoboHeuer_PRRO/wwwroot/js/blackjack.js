@@ -79,7 +79,7 @@ button2.addEventListener('click', async () => {
         await fetch("/Blackjack/GetData")
         .then(r => r.json())
             .then(data => {
-            //console.log(data);
+            console.log(data);
             count = data[1];
             bild = data[2];
         });

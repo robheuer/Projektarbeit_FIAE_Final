@@ -7,8 +7,8 @@ namespace RoboHeuer_PRRO.Models
         [ScaffoldColumn(false)]
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Email { get; set; }
+        public int user_id { get; set; }
+        public string user_name { get; set; }
+        public string email { get; set; }
     }
 }
