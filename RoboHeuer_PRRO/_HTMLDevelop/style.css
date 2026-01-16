@@ -4,6 +4,7 @@
     --mainColor: #BA2B2A;
     --mainSchriftColor: #fff;
     --secBgColor: #D9D9D9;
+    --rosa: #F8E7E7;
 }   
 
 *{
@@ -77,3 +78,125 @@ footer{
         font-weight: bold;
     }
 }
+/*
+.wrapper{
+    perspective: 600px;
+}
+.karte{
+    width: 144px;
+    height: 200px;
+    transform-style: preserve-3d;
+}
+
+.card-side {
+  height: 200px;
+  width: 144px;
+  border-radius: 15px;
+  transition: all 0.8s ease;
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.card-side.back {
+  transform: rotateY(-180deg);
+}
+
+.card-side.front {
+  transform: rotateY(-180deg);
+  transform-origin: right center;
+}
+
+.karte:hover .card-side.front {
+  transform: rotateY(180deg);
+  animation: rotateCardBack 1s alternate infinite;
+}
+
+.karte:hover .card-side.back {
+  transform: rotateY(0deg);
+  animation: rotateCardFront 1s alternate infinite;
+  transform-origin: right center;
+
+
+}*/
+
+
+/* Startseite */
+
+main{
+    background-image: url(./StartseiteBackground.png);
+    background-size: cover;
+    align-items: center;
+    padding: 140px 120px;
+}
+.startSeiteWrapper{
+    display: flex;
+    width: 100vw;
+    height: calc(100vh - 200px);
+    gap: 30px;
+}
+
+.loginForm{
+    display: flex;
+    flex-direction: column;
+    padding: 50px;
+    text-align: center;
+    justify-content: center;
+}
+.inputGroup input[type="text"], .inputGroup input[type="email"]{
+    border: 0px;
+    background-color: var(--rosa);
+    outline: none;
+    border: 1px solid var(--mainColor);
+}
+.inputGroup input[type="text"]:focus, .inputGroup input[type="email"]:focus{
+    /* border: 1px solid var(--mainColor); */
+}
+
+.inputGroup button, .inputGroup input[type="text"], .inputGroup input[type="email"]{
+    border-radius: 50px;
+    padding: 24px 41px;
+    font-size: 25px;
+    width: 100%;
+}
+.loginForm, .startSeiteInfo{
+    background-color: rgba(255, 255, 255, 0.75);
+    border-radius: 10px;
+}
+.startSeiteInfo{
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- */
+
+@keyframes rotateCardFront {
+    0%{
+        transform: rotateY(0deg);
+        scale: 1.0;
+    }
+    50%{
+        scale: 1.2;
+        /* transform: ratate ; */
+    }
+    100%{
+        transform: rotateY(180deg);
+        scale: 1.0;
+    }
+}
+@keyframes rotateCardBack {
+    0%{
+        transform: rotateY(-180deg);
+        scale: 1.0;
+    }
+    50%{
+        scale: 1.2;
+        /* transform: rotateY(270deg); */
+    }
+    100%{
+        transform: rotateY(0deg);
+        scale: 1.0;
+    }
+}
+

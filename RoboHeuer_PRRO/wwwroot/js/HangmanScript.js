@@ -40,6 +40,87 @@ const words = [
   "diskussion","argument","beweis","fazit","schluss","entscheidungshilfe"
 ];
 
+
+// должно перенестись на сервер и прилетать от него.
+/**
+ * 
+ */
+class currentUser{
+    #user;
+    #wordToGuess;
+    
+    Constructor(user, wordToGuess) {
+        this.#user = user;
+        this.#wordToGuess = wordToGuess;
+    }
+
+    getCurrentUser(){
+        return this.#user;
+    };
+
+    newGame() {
+            
+        Help.removeMassageBlock();
+
+        randomWord = words[Math.floor(Math.random() * words.length)];
+
+        isWin = false;
+
+        word = "";
+        letter = "";
+
+        counter = 1;
+        isGuess = false;
+
+        versuche = 0;
+
+        wordBlock.innerHTML = "";
+        console.log(randomWord);
+        userTryOutCount.innerText = "Anzahl der Versuche: 0";
+
+        for(let i in randomWord){ 
+
+            let spanblock = document.createElement('span');
+
+            spanblock.innerHTML = '<p class="dn">' + randomWord[i] + '</p>';
+
+            wordBlock.appendChild(spanblock);
+        }
+        for(let i = 1; i < hanger.childElementCount; i++){
+            hanger.children[i].classList.add('dn');
+        }
+        
+        for(let i = 0; i < alphabet.childElementCount; i++){
+            alphabet.children[i].firstChild.classList.remove('cross');
+        }
+
+        existsLetterOpen();
+
+        letters = wordBlock.querySelectorAll('span')
+
+        const howMany = Math.floor(Math.random() * 2);
+        console.log(howMany + 1);
+        for(let i = 0; i < howMany + 1; i++){
+            const randomLetterToOpen = Math.floor(Math.random() * randomWord.length);
+            letters[randomLetterToOpen].firstChild.classList.remove('dn');
+
+            existsLetterOpen(letters[randomLetterToOpen].firstChild.textContent);
+
+            for(let i in randomWord){
+                if(letters[randomLetterToOpen].firstChild.textContent == randomWord[i]){
+                    letters[i].firstChild.classList.remove('dn');
+                }
+            }
+
+        }
+    }
+
+}
+
+let user = new currentUser("oleksii");
+
+console.log(user.getCurrentUser());
+
 import * as Help from "./HelpFunctions.js";
 
 let randomWord = words[Math.floor(Math.random() * words.length)];
@@ -66,59 +147,8 @@ let versuche = 0;
 
 window.newGame = function(){
 
-    Help.removeMassageBlock();
-
-    randomWord = words[Math.floor(Math.random() * words.length)];
-
-    isWin = false;
-
-    word = "";
-    letter = "";
-
-    counter = 1;
-    isGuess = false;
-
-    versuche = 0;
-
-    wordBlock.innerHTML = "";
-    console.log(randomWord);
-    userTryOutCount.innerText = "Anzahl der Versuche: 0";
-
-    for(let i in randomWord){ 
-
-        let spanblock = document.createElement('span');
-
-        spanblock.innerHTML = '<p class="dn">' + randomWord[i] + '</p>';
-
-        wordBlock.appendChild(spanblock);
-    }
-    for(let i = 1; i < hanger.childElementCount; i++){
-        hanger.children[i].classList.add('dn');
-    }
+    user.newGame();
     
-    for(let i = 0; i < alphabet.childElementCount; i++){
-        alphabet.children[i].firstChild.classList.remove('cross');
-    }
-
-    existsLetterOpen();
-
-    letters = wordBlock.querySelectorAll('span')
-
-    const howMany = Math.floor(Math.random() * 2);
-    console.log(howMany + 1);
-    for(let i = 0; i < howMany + 1; i++){
-        const randomLetterToOpen = Math.floor(Math.random() * randomWord.length);
-        letters[randomLetterToOpen].firstChild.classList.remove('dn');
-
-        existsLetterOpen(letters[randomLetterToOpen].firstChild.textContent);
-
-        for(let i in randomWord){
-            if(letters[randomLetterToOpen].firstChild.textContent == randomWord[i]){
-                letters[i].firstChild.classList.remove('dn');
-            }
-        }
-
-    }
 }
 
 /**
@@ -221,3 +251,36 @@ main.addEventListener('click', (e) => {
     if (e.target.id === "rmModal")
         newGame();
 });
+
+const newUserToDB = function () {
+
+    console.log("Начало вставки в дб");
+    // const username = prompt();
+    // const totalScore = prompt();
+    // const longestWord = prompt();
+
+    const username = "Labuda";
+    const totalScore = 245;
+    const longestWord = 4;
+
+    const data = {
+        username,
+        totalScore,
+        longestWord
+    }
+
+
+    fetch('/Hangman/InsertDataToHangman', {
+        method: 'POST',
+        headers: {
+             "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+        .then(r => {
+            if (!r.ok) throw new Error('Failed');
+            console.log('Inserted');
+        });
+    console.log("Конец вставки в дб");
+    
+}
