@@ -9,7 +9,7 @@
 </head>
 <body>
     <header>
-        <nav>
+        <nav class=" dn">
             <!-- <img src="../wwwroot/img/logo.png" alt=""> -->
             <!--<img src="~/img/logo.png" alt="">-->
             <a asp-area="" asp-controller="Home" asp-action="Index">
@@ -31,6 +31,7 @@
         </nav>
     </header>
     <main id="main">
+        <!-- hangman -->
         <!--<div class="messegeWindow" id="messegeWindow">
             <div class="text_wrapper">
                 <h1>Willkommen zu Hangman!</h1>
@@ -89,14 +90,30 @@
                 <span><p>z</p></span>
             </div>
         </div> -->
-
+<!-- Card flipp -->
+        <!-- 
         <div class="wrapper">
             <div class="karte">
                 <img class="front card-side" src="./front.png" alt="">
                 <img class="back card-side" src="./back.png" alt="">
             </div>
-        </div>
+        </div> 
+        -->
+        <!-- Startseite -->
+        <div class="startSeiteWrapper">
+            <div class="loginForm">
+                <h1>Willcommen!</h1>
+                <div class="inputGroup">
+                    <input type="text" name="username" id="username" placeholder="Username">
+                    <input type="email" name="email" id="email" placeholder="E-mail (optional)">
+                    <button id="randomNameGenerator">Zufalls Name generieren</button>
+                    <button id="letsGo">Auf gehts !</button>
+                </div>
+            </div>
+            <div class="startSeiteInfo">
 
+            </div>
+        </div>
     </main>
     <footer>
         <p>IT-Akademie Dr. Heuer GmbH</p>
