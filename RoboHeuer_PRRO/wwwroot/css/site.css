@@ -27,6 +27,15 @@
 button:active{
     background-color: var(--mainColorDarker);
 }
+button {
+    padding: 17px 15px;
+    background-color: var(--mainColor);
+    border: 0;
+    border-radius: 30px;
+    color: var(--mainSchriftColor);
+    cursor: pointer;
+    font-size: 20px;
+}
 
 nav{
   display: flex;
@@ -125,6 +134,7 @@ footer{
         background-color: var(--mainColorLighter);
         padding: 15px 70px;
         font-size: 30px;
+        border: 0;
     }
     
 }
