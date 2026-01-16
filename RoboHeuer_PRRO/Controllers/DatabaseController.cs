@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RoboHeuer_PRRO.Models;
+using RoboHeuer_PRRO.Data;
 
 namespace RoboHeuer_PRRO.Controllers
 {
@@ -15,7 +16,7 @@ namespace RoboHeuer_PRRO.Controllers
         
         public async Task<IActionResult> Index()
         {
-            var data = await _context.UserTable.ToListAsync();
+            var data = await _context.Usertables.ToListAsync();
             return View(data);
         }
         // ENDPOINT Danke nachdem Formular abgeschickt wurde
@@ -33,13 +34,13 @@ namespace RoboHeuer_PRRO.Controllers
         // Schreibe Daten in die 'User Tablle'
         // und Springe auf die View 'Danke' im Views/Home Ordner
         [HttpPost]
-        public async Task<IActionResult> InsertToUserTable(UserViewModel data)
+        public async Task<IActionResult> InsertToUserTable(Usertable data)
         {
             if (ModelState.IsValid)
             {
-                TempData["name"] = data.user_name;
+                TempData["name"] = data.UserName;
 
-                _context.UserTable.Add(data);
+                _context.Usertables.Add(data);
                 await _context.SaveChangesAsync();
                 //return RedirectToAction(nameof(Index));
                 return RedirectToAction(nameof(Danke));
@@ -48,16 +49,7 @@ namespace RoboHeuer_PRRO.Controllers
         }
 
         // Schreibe Daten in die 'BlackJack Tabelle'
-        public async Task<IActionResult> InsertToBlackJackTable(BlackJackViewModel data)
-        {
-            if (ModelState.IsValid)
-            {
-                _context.Score_BlackJack.Add(data);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View(data);
-        }
+       
 
         
 

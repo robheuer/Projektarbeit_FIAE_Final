@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MySql.Data.MySqlClient;
-using MySqlConnector;
 using RoboHeuer_PRRO.Models;
+using RoboHeuer_PRRO.Data;
 namespace RoboHeuer_PRRO.Controllers
 {
     public class BlackjackController : Controller
@@ -22,12 +21,16 @@ namespace RoboHeuer_PRRO.Controllers
 
             _logger.LogInformation("List cleared via AJAX");
 
+            //TempData["Hallo"] = "Hallo";
+
+            //return RedirectToAction("Database", "CreateUser");
+            // return Action();
             return Ok();
         }
 
-        public async Task<CardViewModel?> getCard(int id)
+        public async Task<Karten?> getCard(int id)
         {
-            return await _context.Karten.FirstOrDefaultAsync(m => m.karten_id == id);
+            return await _context.Kartens.FirstOrDefaultAsync(m => m.KartenId == id);
         }
         [HttpGet]
         public async Task<IActionResult> GetData()
@@ -76,16 +79,16 @@ namespace RoboHeuer_PRRO.Controllers
             //int[] ids = new int[2];
             //string[] bilder = new string[2];
             //int i = 0;
-            int id = 0;
-            int wert = 0;
+            uint id = 0;
+            uint wert = 0;
             string bild = "aa";
 
             var getcard = await getCard(k1);
             
                 
-                id = getcard.karten_id;
-                wert = getcard.wert;
-                bild = getcard.bild;
+                id = getcard.KartenId;
+                wert = getcard.Wert;
+                bild = getcard.Bild;
                 //summe += wert;
                 //ids[i] = id;
                 //bilder[i] = bild;
