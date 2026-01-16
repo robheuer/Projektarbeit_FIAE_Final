@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Dice Game ";
+}
+@section Styles
+{
+    <link rel="icon" href="~/img/Dice/Dad.png" />
+    <link rel="stylesheet" href="~/css/Dice.css">
+}
+
+@section Scripts {
+    <script src="~/js/Dice.js"></script>
+}
+
+
+    
+    <div class="geral">
+
+
+        <div class="firstDice">
+            <!-- this needed to be changed to the correct image -->
+            <img id="dice1" src="~/img/Dice/dados-4.gif" title="dice" alt="Dice 1 ">
+
+            <br>
+            <button id="b1" style="color: white;"> Würfle! </button>
+
+            <div id="ausgabe"> </div>
+        </div>
+
+        <div class="secDice">
+
+            <img id="dice2" src="~/img/Dice/dados-4.gif" title="dice" alt="Dice 2">
+
+            <br>
+            <button id="b2" style="color: white;"> Würfle </button>
+
+            <div id="ausgabe2"></div>
+
+        </div>
+
+        
+
+    </div>
+    <br>
+            
+    <div class ="messegeWindow" id="winnerPopup" style="display:none;">
+        <div class="text_wrapper">
+            <p id="winnerText"></p>
+            
+            <p  id="punkte" >   </p>
+            <p id ="motivationText" ></p>
+
+            <input type="submit" value="Neue Start" id="newStart" />
+        </div>
+        <div class="mask"></div>
+
+    </div>
+
+   
+    <div class ="messegeWindow" id="popUp" style="">
+        <div class="text_wrapper" >
+            <h1>Willkommen zu Dice!</h1>
+            <p>Zum Spielen klicken</p>
+            <p>Viel Erfolg!</p>
+            <button id="closePopUp">Los gehts</button>
+        </div>
+         <div class="mask"></div>
+    </div>
+ 
+
