@@ -1,9 +1,20 @@
-﻿let grid = document.getElementById('grid');
+﻿//import drawMsg from "./HelpFunctions.js";
+import * as help from "./HelpFunctions.js";
+//für das fenster bei spiel ende 
+let main = document.getElementById('main');
+let btext = "New Game";
+let Vheader = "Verloren!!!";
+let Gheader = "Gewonnen!!!";
+//////////////////////////
+let grid = document.getElementById('grid');
+let km = document.getElementById('km');
 let button = document.getElementById('ziehen');
 let grid1 = document.getElementById('grid1');
+let km1 = document.getElementById('km1');
 let button2 = document.getElementById('start');
 let button3 = document.getElementById('halten');
 let dis_buttons = document.querySelectorAll('#ziehen, #halten');
+let regeln = document.getElementById('regeln');
 let count = 0;
 let count1 = 0;
 let count2 = 0;
@@ -11,13 +22,59 @@ let sum = 0;
 let sum1 = 0;
 let n = 0;
 let bild;
+let playerCardsCounter = 0;
+let cpuCardsCounter = 0;
+let rueckseite = "/img/playingCards/kartenruecken.png";
+
+function cardFadeInAnimation(kartenmaenge, counter) {
+    //console.log(kartenmaenge.lastElementChild.firstElementChild);
+    
+    let kartenmaengeProps = kartenmaenge.firstElementChild.firstElementChild.getBoundingClientRect();
+
+    //console.log(kartenmaengeProps);
+    
+
+    let cardWidth = kartenmaengeProps.width / 2;
+    //let cardWidth = 75;
+    /*
+    kartenmaenge.firstElementChild.firstElementChild.animate(
+        [{ top: "calc(50% - 100px)", left: "" + cardWidth * counter + "px" }],
+        { duration: 600, easing: "ease-in-out", fill: "forwards" }
+    );
+    */
+   /* kartenmaenge.animate(
+        [{ left: "-" + (a / 2) + "px" }],
+        { duration: 600, easing: "ease-in-out", fill: "forwards" }
+    );*/
+
+    kartenmaenge.lastElementChild.firstElementChild.style.top = "calc(50% - 100px)";
+    kartenmaenge.lastElementChild.firstElementChild.style.left = "" + cardWidth * counter + "px";
+    kartenmaenge.lastElementChild.firstElementChild.style.boxShadow = "4px 10px 18px 0px rgba(0, 0, 0, 0.25)";
+
+    let a = (counter * 75) + 150 - 60;
+    //console.log(a);
+    kartenmaenge.style.left = "-" + (a / 2) + "px";
+
+    counter++;
+    return counter;
+
+};
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 button2.addEventListener('click', async () => {
+    if (count2 != 0) {
+        clearList();
+        location.reload();
+    }
+    count2++;
+
     dis_buttons.forEach(n => n.disabled = false);
     for (let i = 0; i < 2; i++) {
         let wrapper = document.createElement('div');
         wrapper.className = 'wrapper';
-        grid.appendChild(wrapper);
+        km.appendChild(wrapper);
 
         await fetch("/Blackjack/GetData")
         .then(r => r.json())
@@ -32,24 +89,64 @@ button2.addEventListener('click', async () => {
         //item.textContent = count;
         let img = document.createElement('img');
         img.src = bild;
+        img.classList.add("front", "card-side");
+        let rimg = document.createElement('img');
+        rimg.src = rueckseite;
+        rimg.classList.add("back", "card-side");
         img.setAttribute("KValue", count);
         wrapper.appendChild(item);
         item.appendChild(img);
+        item.appendChild(rimg);
         sum += count;
+
+        playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
+
+        let front = km.lastChild.firstChild.firstChild;
+        let back = km.lastChild.firstChild.lastChild;
+        back.animate(
+            [
+                { transform: 'rotateY(0deg) scale(1)' },
+                { transform: 'rotateY(90deg) scale(1.2)' },
+                { transform: 'rotateY(180deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        front.animate(
+            [
+                { transform: 'rotateY(-180deg) scale(1)' },
+                { transform: 'rotateY(-90deg) scale(1.2)' },
+                { transform: 'rotateY(0deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        
+
+        
+        await sleep(600);
     }
-    let sumdiv = document.createElement('p');
-    sumdiv.textContent = sum;
-    grid.appendChild(sumdiv);
+    let pSpieler = document.getElementById('standspieler');
+    pSpieler.textContent = sum;
+    //let sumdiv = document.createElement('p');
+    //sumdiv.textContent = sum;
+    //grid.appendChild(sumdiv);
 
     for (let i = 0; i < 2; i++) {
     let wrapper = document.createElement('div');
     wrapper.className = 'wrapper';
-    grid1.appendChild(wrapper);
+    km1.appendChild(wrapper);
 
     await fetch("/Blackjack/GetData")
     .then(r => r.json())
     .then(data => {
-        console.log(data);
+        //console.log(data);
         count1 = data[1];
         bild = data[2];
     });
@@ -58,42 +155,66 @@ button2.addEventListener('click', async () => {
     let img = document.createElement('img');
     img.src = bild;
     img.setAttribute("KValue", count1);
+    let rimg = document.createElement('img');
+    rimg.src = rueckseite;
+    rimg.classList.add("back", "card-side");
     wrapper.appendChild(item1);
     item1.appendChild(img);
+    item1.appendChild(rimg);
     sum1 += count1
+    cpuCardsCounter = cardFadeInAnimation(km1, cpuCardsCounter);
+
+        let front = km1.lastChild.firstChild.firstChild;
+        let back = km1.lastChild.firstChild.lastChild;
+        back.animate(
+            [
+                { transform: 'rotateY(0deg) scale(1)' },
+                { transform: 'rotateY(90deg) scale(1.2)' },
+                { transform: 'rotateY(180deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        front.animate(
+            [
+                { transform: 'rotateY(-180deg) scale(1)' },
+                { transform: 'rotateY(-90deg) scale(1.2)' },
+                { transform: 'rotateY(0deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        
+
+    await sleep(600);
     }
-    let sumdiv2 = document.createElement('p');
+    let pCpu = document.getElementById('standcpu');
+    pCpu.textContent = sum1;
+    /*let sumdiv2 = document.createElement('p');
     sumdiv2.textContent = sum1;
-    grid1.appendChild(sumdiv2);
+    grid1.appendChild(sumdiv2);*/
 
-
-    for (let i = 0; i < 2; i++) {
-        let current = document.getElementById('start')
-        current.value = "Neu starten"
-        //alert(count2);
-        if (count2 > 2) {
-            document.getElementById('grid1').innerHTML = "";
-            document.getElementById('grid').innerHTML = "";
-            count2 = -1;
-            sum = 0;
-            sum1 = 0;
-            location.reload();
-            clearList();
-
-        }
-        count2++;
-    }
+    let current = document.getElementById('start')
+    current.value = "Neu starten"
+   
     let asse = document.querySelectorAll('div#grid1 img')
     for (let ass = 0; ass < asse.length; ass++) {
         if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 <= 21) {
             asse[ass].setAttribute("kvalue", "11");
             let p = document.querySelectorAll('div#grid1 p')
-            console.log(p);
+            //console.log(p);
             p[0].textContent = p[0].textContent - 1 + 11
             sum1 += 10
         }
     }
-    lose_win3();    
+    lose_win3();  
+
 });
 
 button.addEventListener('click', async () => {
@@ -107,21 +228,52 @@ button.addEventListener('click', async () => {
 
     let wrapper = document.createElement('div');
     wrapper.className = 'wrapper';
-    grid.appendChild(wrapper);
+    km.appendChild(wrapper);
     let item = document.createElement('div');
     item.className = 'karte1';
     let img = document.createElement('img');
     img.src = bild;
+    let rimg = document.createElement('img');
+    rimg.src = rueckseite;
+    rimg.classList.add("back", "card-side");
     img.setAttribute("KValue", count);
     wrapper.appendChild(item);
     item.appendChild(img);
-
+    item.appendChild(rimg);
     sum += count;
     let p = document.querySelectorAll('div#grid p');
     p[0].remove();
     let sumdiv = document.createElement('p');
     sumdiv.textContent = sum;
     grid.appendChild(sumdiv);
+    playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
+
+    let front = km.lastChild.firstChild.firstChild;
+    let back = km.lastChild.firstChild.lastChild;
+    back.animate(
+        [
+            { transform: 'rotateY(0deg) scale(1)' },
+            { transform: 'rotateY(90deg) scale(1.2)' },
+            { transform: 'rotateY(180deg) scale(1)' }
+        ],
+        {
+            duration: 600,
+            easing: 'ease-in-out',
+            fill: 'forwards'
+        }
+    );
+    front.animate(
+        [
+            { transform: 'rotateY(-180deg) scale(1)' },
+            { transform: 'rotateY(-90deg) scale(1.2)' },
+            { transform: 'rotateY(0deg) scale(1)' }
+        ],
+        {
+            duration: 600,
+            easing: 'ease-in-out',
+            fill: 'forwards'
+        }
+    );
 
     lose_win();
 });
@@ -131,7 +283,7 @@ button3.addEventListener('click', async () => {
         let asse = document.querySelectorAll('div#grid1 img')
         let wrapper = document.createElement('div');
         wrapper.className = 'wrapper';
-        grid1.appendChild(wrapper);
+        km1.appendChild(wrapper);
         await fetch("/Blackjack/GetData")
             .then(r => r.json())
             .then(data => {
@@ -142,9 +294,13 @@ button3.addEventListener('click', async () => {
         item.className = 'karte';
         let img = document.createElement('img');
         img.src = bild;
+        let rimg = document.createElement('img');
+        rimg.src = rueckseite;
+        rimg.classList.add("back", "card-side");
         img.setAttribute("KValue", count);
         wrapper.appendChild(item);
         item.appendChild(img);
+        item.appendChild(rimg);
         sum1 += count;
         for (let ass = 0; ass < asse.length; ass++) {
             if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 < 21) {
@@ -160,13 +316,102 @@ button3.addEventListener('click', async () => {
         sumdiv.textContent = sum1;
         grid1.appendChild(sumdiv);
         if (sum1 > sum && sum1 < 21 && sum < 21) {
-            setTimeout(() => {
-                alert("du hast Verloren " + sum);
-                clearList();
-            }, 100)
-            setTimeout(reload, 5000);
+            //setTimeout(() => {
+                help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1 );
+                //alert("du hast Verloren " + sum);
+                //clearList();
+            //}, 100)
+            //setTimeout(reload, 5000);
         }
+        cpuCardsCounter = cardFadeInAnimation(km1, cpuCardsCounter);
+
+        let front = km1.lastChild.firstChild.firstChild;
+        let back = km1.lastChild.firstChild.lastChild;
+        back.animate(
+            [
+                { transform: 'rotateY(0deg) scale(1)' },
+                { transform: 'rotateY(90deg) scale(1.2)' },
+                { transform: 'rotateY(180deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        front.animate(
+            [
+                { transform: 'rotateY(-180deg) scale(1)' },
+                { transform: 'rotateY(-90deg) scale(1.2)' },
+                { transform: 'rotateY(0deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        
+
+        await sleep(600);
+
         lose_win2();
+    }
+});
+
+let mask = document.getElementById('mask');
+const r = document.getElementById('messegeWindowRegeln');
+const r2 = r.firstElementChild;
+
+const maskAnimation = mask.animate(
+    [{ display: "block", opacity: "0.7"}],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+maskAnimation.pause();
+
+const modalWindowAnimation = r2.animate(
+    [{ transform: "translate(0px, 0px)", display: "flex"}],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+modalWindowAnimation.pause();
+
+const arrowAnimation = regeln.animate(
+    [{ transform: "translate(-1520px, 80px)" }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+arrowAnimation.pause();
+
+const shadow = r.animate(
+    [{display: "block" }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+shadow.pause();
+
+let isOpen = false;
+regeln.addEventListener('click', () => {
+    r.style.display = r.style.display === "block" ? "none" : "block";
+    regeln.classList.toggle("ex");
+    const direction = isOpen ? -1 : 1; // wenn offen dann true wenn zu dann false
+
+    maskAnimation.playbackRate = direction;
+    modalWindowAnimation.playbackRate = direction;
+    arrowAnimation.playbackRate = direction;
+    shadow.playbackRate = direction;
+
+    maskAnimation.play();
+    modalWindowAnimation.play();
+    arrowAnimation.play();
+    shadow.play();
+
+   
+    isOpen = !isOpen;
+});
+
+
+main.addEventListener('click', (e) => {
+    if (e.target.id === "rmModal") {
+        clearList();
+        reload();
     }
 });
 
@@ -187,11 +432,12 @@ const lose_win = function () {
             }
         }
         if (sum > 21) {
-            setTimeout(() => {
-                alert("du hast Verloren " + sum);
-                clearList();
-            }, 100)
-            setTimeout(reload, 5000);
+            //setTimeout(() => {
+                //alert("du hast Verloren " + sum);
+            help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
+                //clearList();
+            //}, 100)
+            //setTimeout(reload, 5000);
         }
     }
 }
@@ -214,28 +460,31 @@ const lose_win2 = function () {
             }
         }
         if (sum1 > 21 && sum <= 21 /*|| sum > sum1 && sum < 21*/) {
-            setTimeout(() => {
-                alert("du hast Gewonnen " + sum);
-                clearList();
-            }, 100)
-            setTimeout(reload, 5000);
+            //setTimeout(() => {
+            help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
+                //alert("du hast Gewonnen " + sum);
+                //clearList();
+            //}, 100)
+            //setTimeout(reload, 5000);
         }
     }
 }
 const lose_win3 = function () {
     if (sum < 21 && sum1 > 21) {
-        setTimeout(() => {
-            alert("du hast Gewonnen " + sum);
-            clearList();
-        }, 100)
-        setTimeout(reload, 5000);
+        //setTimeout(() => {
+        help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
+            //alert("du hast Gewonnen " + sum);
+          //  clearList();
+        //}, 100)
+        //setTimeout(reload, 5000);
     }
     else if (sum > 21) {
-        setTimeout(() => {
-            alert("du hast Verloren " + sum);
-            clearList();
-        }, 100)
-        setTimeout(reload, 5000);
+        //setTimeout(() => {
+        help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
+            //alert("du hast Verloren " + sum);
+          //  clearList();
+        //}, 100)
+        //setTimeout(reload, 5000);
     }
 }
 
@@ -254,7 +503,7 @@ const clearList = function () {
 /////////////////////////////////////////////////
 
 
-//karte von 1 auf 14 ändern und wieder zurück
+//karte von 1 auf 11 ändern und wieder zurück
 const asse = document.getElementById('grid')
 //console.log(asse);
 asse.addEventListener('click', (e) => {
@@ -274,19 +523,20 @@ asse.addEventListener('click', (e) => {
 });
 
 /////////////////Karten Animation
-grid.addEventListener('mousemove', (e) => {
+/*grid.addEventListener('mousemove', (e) => {
 
-    let closestCard = e.target.closest('div.wrapper');
-    if (!closestCard) {
-        return;
-    }
+    const wrapper = e.target.closest('div.wrapper');
+    if (!wrapper) return;
 
-    /*console.log(closestCard);
+    const closestCard = wrapper.firstElementChild;
+    if (!closestCard) return;
 
-    console.log(e.clientX);*/
+   
 
     const rect = closestCard.getBoundingClientRect();
 
+    closestCard.style.zIndex = "999";
+    closestCard.style.position = "relative"
 
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -302,46 +552,134 @@ grid.addEventListener('mousemove', (e) => {
         rotateX(${rotateX}deg)
         rotateY(${rotateY}deg)
         `;
-    closestCard.style.scale = '1.2'
-    closestCard.addEventListener('mouseout', () => {
+   closestCard.style.scale = '1.2'
+    closestCard.addEventListener('mouseleave', () => {
+
+        closestCard.style.zIndex = "0";
+        closestCard.style.position = "absolute"
+
         closestCard.style.transition = "1s ease-in-out";
         closestCard.style.transform = "perspective(600px) rotateY(-" + 0 + "deg)" + "rotateX(" + 0 + "deg)";
         closestCard.style.scale = '1.0'
     });
+});*/
+
+let activeCard = null;
+
+function resetCard(card) {
+   // card.style.zIndex = "0";
+    card.parentElement.style.zIndex = "0";
+    //card.style.position = "absolute";
+    card.style.transition = "transform 0.6s ease";
+    card.style.transform = `
+    perspective(600px)
+    rotateX(0deg)
+    rotateY(0deg)
+    scale(1)
+  `;
+}
+
+grid.addEventListener('mousemove', (e) => {
+    const wrapper = e.target.closest('.wrapper');
+    
+    // Maus ist NICHT mehr über einer Karte
+    if (!wrapper) {
+        if (activeCard) {
+            resetCard(activeCard);
+            activeCard = null;
+        }
+        return;
+    }
+
+    const card = wrapper.firstElementChild;
+    if (!card) return;
+
+    // Wechsel der Karte
+    if (activeCard && activeCard !== card) {
+        resetCard(activeCard);
+    }
+
+    activeCard = card;
+
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const percentX = x / rect.width - 0.5;
+    const percentY = y / rect.height - 0.5;
+
+    const rotateY = percentX * 50;
+    const rotateX = -percentY * 50;
+
+    //card.style.position = "relative";
+    wrapper.style.zIndex = "999";
+    //card.style.zIndex = "999";
+    card.style.transition = "transform 0.15s ease-out";
+    card.style.transform = `
+    perspective(600px)
+    rotateX(${rotateX}deg)
+    rotateY(${rotateY}deg)
+    scale(1.2)
+  `;
+    
+});
+
+// WICHTIG: wenn Maus das gesamte Grid verlässt
+grid.addEventListener('mouseleave', () => {
+    if (activeCard) {
+        resetCard(activeCard);
+        activeCard = null;
+    }
 });
 
 grid1.addEventListener('mousemove', (e) => {
+    const wrapper = e.target.closest('.wrapper');
 
-    let closestCard = e.target.closest('div.wrapper');
-    if (!closestCard) {
+    // Maus ist NICHT mehr über einer Karte
+    if (!wrapper) {
+        if (activeCard) {
+            resetCard(activeCard);
+            activeCard = null;
+        }
         return;
     }
 
-    /*console.log(closestCard);
+    const card = wrapper.firstElementChild;
+    if (!card) return;
 
-    console.log(e.clientX);*/
+    // Wechsel der Karte
+    if (activeCard && activeCard !== card) {
+        resetCard(activeCard);
+    }
 
-    const rect = closestCard.getBoundingClientRect();
+    activeCard = card;
 
-
+    const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
     const percentX = x / rect.width - 0.5;
     const percentY = y / rect.height - 0.5;
 
-    const rotateY = percentX * 25 * 2;
-    const rotateX = -percentY * 25 * 2;
-    closestCard.style.transition = " 0.2s ease-is"
-    closestCard.style.transform = `
-        perspective(600px)
-        rotateX(${rotateX}deg)
-        rotateY(${rotateY}deg)
-        `;
-    closestCard.style.scale = '1.2'
-    closestCard.addEventListener('mouseout', () => {
-        closestCard.style.transition = "1s ease-in-out";
-        closestCard.style.transform = "perspective(600px) rotateY(-" + 0 + "deg)" + "rotateX(" + 0 + "deg)";
-        closestCard.style.scale = '1.0'
-    });
+    const rotateY = percentX * 50;
+    const rotateX = -percentY * 50;
+
+    //card.style.position = "relative";
+    //card.style.zIndex = "999";
+    wrapper.style.zIndex = "999";
+    card.style.transition = "transform 0.15s ease-out";
+    card.style.transform = `
+    perspective(600px)
+    rotateX(${rotateX}deg)
+    rotateY(${rotateY}deg)
+    scale(1.2)
+  `;
+});
+
+// WICHTIG: wenn Maus das gesamte Grid verlässt
+grid1.addEventListener('mouseleave', () => {
+    if (activeCard) {
+        resetCard(activeCard);
+        activeCard = null;
+    }
 });

@@ -4,16 +4,38 @@
 @section Styles{
     <link rel="stylesheet" href="~/css/BlackjackStyle.css" />
 } 
+
+<div class="messegeWindowRegeln" id="messegeWindowRegeln">
+    <div class="text_wrapper" id="text_wrapper">
+       <p>Ziel:</p>
+       <p>Mit deinen Karten möglichst nah an 21 kommen ohne sie zu überschreiten</p>
+       <p>Kartenwerte:</p>
+       <p>Zahlenkarten (2-10) entsprechen ihrem Wert</p>
+       <p>Bube, Dame und König sind je 10</p>
+       <p>Asse können 1 oder 11 sein (per klick auf die Karte ändert sich der Wert)</p>
+    </div>
+    <div class="mask" id="mask"></div>
+</div>
+<div class="top" id="top">
 <input type="submit" value="Spiel Starten" id="start">
-<p></p>
+
+<div class="regeln" id="regeln"></div>
+</div>
+<img src="~/img/Kartenstappel.png" id="kartenstappel"/>
 <div class="karten" id="grid1">
-            
+    <div class="kartenmaenge" id="km1">   
+    </div>
+    <p id="standcpu"></p>
 </div>
 <div class="karten" id="grid">
-            
+    <div class="kartenmaenge" id="km">
+    </div>
+    <p id="standspieler"></p>
 </div>
-<input type="submit" value="karte Anfordern" id="ziehen" disabled> <input type="submit" value="Hand Halten" id="halten" disabled>
-    
+<div class="u_input">
+<input type="submit"  value="Karte Anfordern" id="ziehen" disabled>
+<input type="submit"  value="Hand Halten" id="halten" disabled>
+</div>
 @section Scripts{
-    <script src="~/js/blackjack.js"></script>
+    <script src="~/js/blackjack.js" type="module"></script>
 }

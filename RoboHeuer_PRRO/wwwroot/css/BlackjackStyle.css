@@ -1,5 +1,4 @@
 ﻿@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap');
-
 :root {
     --mainColor: #BA2B2A;
     --mainSchriftColor: #fff;
@@ -20,9 +19,33 @@
     background-color: var(--mainColorLighter) !important;
 }
 .wrapper {
-    height: 120px;
+    height: 250px;
+    perspective: 600px;
 }
 
+.text_wrapper{
+    font-size: 30px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    justify-items: center;
+    align-items: center;
+    padding: 30px;
+    position: relative;
+    overflow-x: hidden;
+}
+.kartenmaenge {
+    display: flex;
+    margin-bottom: 5px;
+    position: relative;
+    width: 0px;
+    transition: 0.6s ease-in-out;
+    will-change: transform;
+}
+/*
 .karten {
     display: grid;
     grid-template-areas:
@@ -33,43 +56,202 @@
     height: 250px;
     width: 125px;
     padding: 20px;
+    position: relative
+}*/
+.karten {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    text-align: center;
+    height: 300px;
+    p {
+        font-size: 30px;
+        text-align: center;
+        min-width: 60px;
+        height: 40px;
+    }    
 }
+#grid {
+    flex-direction: column-reverse;
+}
+
 
 .karte {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 120px;
-    width: 80px;
     text-align: center;
     font-size: x-large;
     line-height: 110px;
     border-radius: 8px;
-    box-shadow: inset 4px 4px 15px 0px #000000;
-    box-shadow: 5px 5px 5px 0px #000000;
+    /*box-shadow: inset 4px 4px 15px 0px #000000;*/
+    
     overflow: hidden;
+    position: absolute;
+    left: -599.1px;
+    top: calc(50% - 0.9px);
+}
+.karte :first-child {
+
 }
 
 .karte1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 120px;
-    width: 80px;
     overflow: hidden;
     text-align: center;
     font-size: x-large;
     line-height: 110px;
-    border-radius: 8px;
-    box-shadow: inset 4px 4px 15px 0px #000000;
-    box-shadow: 5px 5px 5px 0px #000000;
+    border-radius: 15px;
+    /*box-shadow: inset 4px 4px 15px 0px #000000;*/
+    
+    position: absolute;
+    left: -611.1px;
+    top: calc(50% - 303.9px);
+}
+    .karte1 :first-child {
+    }
+.cardDefault {
+    left: 0px;
+    top: calc(50% - 100px);
 }
 
-input:disabled {
+input[type="submit"]:disabled {
     background-color: #ccc;
     cursor: not-allowed;
 }
 
-.karten img {
-    height: 120px;
+.karten img, .karte, .karte1 {
+    height: 200px;
 }
+.karte, .karte1 {
+    width: 144px;
+    transform-style: preserve-3d;
+    transition: 0.6s ease-in-out, box-shadow 2s ease-out;
+}
+
+.u_input {
+    display: flex;
+    justify-content: center;
+
+    gap: 10px;
+}
+
+input[type="submit"] {
+    background-color: var(--mainColor);
+    color: #FFFFFF;
+    border-radius: 50px;
+    padding: 15px 20px;
+    font-size: 16px;
+    width: 180px;
+    height: 56px;
+    border: 0px;
+}
+#top{
+    display:flex;
+    align-self: start;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+.regeln::before, .regeln::after {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background-color: #FFF;
+    position: absolute;
+    top: calc(50% - 2px);
+    left: calc(50% - 8px);
+    transition: 0.6s ease-in-out;
+}
+.regeln::before{
+   transform-origin: left center;
+   transform:rotate(-40deg);
+}
+.regeln::after{
+    transform-origin: left center;
+    transform:rotate(40deg);
+}
+.regeln.ex::before, .regeln.ex::after {
+    transform-origin: center center;
+}
+
+
+
+input[type="submit"]:active {
+    background-color: var(--mainColorDarker) ;
+}
+button:active {
+    background-color: var(--mainColorDarker);
+}
+
+#kartenstappel {
+    position: absolute;
+    left: 300px;
+    top: calc(50% - 170px);
+    width: 194px;
+    height: 233px;
+    
+}
+
+.regeln {
+    background-color: var(--mainColor);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    right: 30px;
+    z-index: 999;
+}
+.dn {
+    display: none;
+}
+
+.db {
+    display: block;
+}
+.messegeWindowRegeln {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: calc(100vh - 200px);
+    display: none;
+}
+.messegeWindowRegeln .text_wrapper {
+    transform: translateX(100vw);
+    display: none;
+    
+    
+}
+
+    .messegeWindowRegeln .mask {
+        opacity: 0;
+        width: 100vw;
+        height: 100%;
+        height: calc(100vw-200px);
+        display: none;
+    }
+
+.card-side {
+    height: 200px;
+    width: 144px;
+    border-radius: 15px;
+    transition: all 0.8s ease;
+    backface-visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+}
+
+    .card-side.back {
+        /* transform: rotateY(-180deg); */
+    }
+
+    .card-side.front {
+        transform: rotateY(-180deg);
+    }
