@@ -74,17 +74,5 @@ h1 {
     border: 0px;
 }
 
-#newStart {
-    padding: 17px 15px;
-    background-color: #FF0004;
-    border-radius: 30px;
-    margin-right: 15px;
-    min-width: 100px;
-    text-align: center;
-    color: var(--mainSchriftColor);
-    text-decoration: none;
-    color: white;
-    border: 0px;
-}
    
    
