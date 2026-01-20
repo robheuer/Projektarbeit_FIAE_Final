@@ -1,3 +1,5 @@
+import * as Help from "./HelpFunctions.js"; 
+
 const words = [
   "haus","baum","auto","hund","katze","stuhl","tisch","fenster","tuer","wasser",
   "brot","apfel","milch","hand","fuss","kopf","auge","ohr","mund","nase",
@@ -48,7 +50,23 @@ const words = [
 class currentUser{
     #user;
     #wordToGuess;
+
+    #letters;
+
+    #isWin = false;
+
+    #word = "";
+    #letter = "";
+
+    #counter = 1;
+    #isGuess = false;
+
+    #versuche = 0;
+
+    #randomWord = words[Math.floor(Math.random() * words.length)];
     
+    //------------------------ public metoden ----------------------------//
+
     Constructor(user, wordToGuess) {
         this.#user = user;
         this.#wordToGuess = wordToGuess;
@@ -58,31 +76,37 @@ class currentUser{
         return this.#user;
     };
 
+    getVersuche(){
+        return this.#versuche;
+    }
+
     newGame() {
             
         Help.removeMassageBlock();
 
-        randomWord = words[Math.floor(Math.random() * words.length)];
+        this.#randomWord = words[Math.floor(Math.random() * words.length)];
 
-        isWin = false;
+        this.#isWin = false;
 
-        word = "";
-        letter = "";
+        this.#word = "";
+        this.#letter = "";
 
-        counter = 1;
-        isGuess = false;
+        this.#counter = 1;
+        this.#isGuess = false;
 
-        versuche = 0;
+        this.#versuche = 0;
 
         wordBlock.innerHTML = "";
-        console.log(randomWord);
+
+        console.log(this.#randomWord);
+
         userTryOutCount.innerText = "Anzahl der Versuche: 0";
 
-        for(let i in randomWord){ 
+        for(let i in this.#randomWord){ 
 
             let spanblock = document.createElement('span');
 
-            spanblock.innerHTML = '<p class="dn">' + randomWord[i] + '</p>';
+            spanblock.innerHTML = '<p class="dn">' + this.#randomWord[i] + '</p>';
 
             wordBlock.appendChild(spanblock);
         }
@@ -94,39 +118,109 @@ class currentUser{
             alphabet.children[i].firstChild.classList.remove('cross');
         }
 
-        existsLetterOpen();
+        this.#existsLetterOpen();
 
-        letters = wordBlock.querySelectorAll('span')
+        this.#letters = wordBlock.querySelectorAll('span')
 
         const howMany = Math.floor(Math.random() * 2);
         console.log(howMany + 1);
         for(let i = 0; i < howMany + 1; i++){
-            const randomLetterToOpen = Math.floor(Math.random() * randomWord.length);
-            letters[randomLetterToOpen].firstChild.classList.remove('dn');
+            const randomLetterToOpen = Math.floor(Math.random() * this.#randomWord.length);
+            this.#letters[randomLetterToOpen].firstChild.classList.remove('dn');
 
-            existsLetterOpen(letters[randomLetterToOpen].firstChild.textContent);
+            this.#existsLetterOpen(this.#letters[randomLetterToOpen].firstChild.textContent);
 
-            for(let i in randomWord){
-                if(letters[randomLetterToOpen].firstChild.textContent == randomWord[i]){
-                    letters[i].firstChild.classList.remove('dn');
+            for(let i in this.#randomWord){
+                if(this.#letters[randomLetterToOpen].firstChild.textContent == this.#randomWord[i]){
+                    this.#letters[i].firstChild.classList.remove('dn');
                 }
             }
 
         }
     }
 
+    guessButtonEvent(letter){
+ 
+        this.#existsLetterOpen(letter);
+ 
+        for(let i in this.#randomWord){
+            if(this.#randomWord[i] === letter){
+                this.#letters[i].firstChild.classList.remove('dn');
+                this.#isGuess = true;
+            }
+        }
+ 
+        for(let i = 0; i < alphabet.childElementCount; i++){
+            if (alphabet.children[i].firstChild.textContent === letter){
+                alphabet.children[i].firstChild.classList.add('cross');
+            }
+        }
+ 
+        ++this.#versuche;
+ 
+        this.#winCheck();
+ 
+        if (!this.#isGuess){
+            this.#hangmanDraw();
+        };
+ 
+        this.#isGuess = false;
+    };
+
+    //------------------------ public metoden ende ----------------------------//
+
+
+    /**
+    * Mallt ein teil fon Hangman wenn eingegebene Buchstabe nicht im Wort gibt.
+    * Uberprüft ob die Anzahl der versuche nicht mehr als 6. Wenn nicht - GameOver.
+    */
+    #hangmanDraw(){
+        if(this.#counter > 6){
+            // alert("GameOver\nDas Wort war: " + randomWord + ".\nGl next time.");
+            // setTimeout(() => {
+            //     window.location.reload();
+            // }, 2000);
+
+            // p.textContent = "Anzahl der Versuche: " + versuche + "\n\n" + "Gesuchtes Wort war: " + randomWord; 
+            Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + this.#versuche, "Gesuchtes Wort war: " + this.#randomWord);
+        }
+
+        hanger.children[this.#counter].classList.remove("dn");
+        this.#counter++;
+    }
+
+    /**
+     * Öffnet eine Buchstabe die übergeben wird im block "Word" 
+     * @param {char} letter - letter as text.
+     */
+    #existsLetterOpen(letter){
+        for(let i = 0; i < alphabet.childElementCount; i++){
+            if (alphabet.children[i].firstChild.textContent === letter){
+                alphabet.children[i].firstChild.classList.add('cross');
+            }
+        }
+    }
+    /**
+    * Checkt ob alle Buchstaben "Guesst" wurden. if has class "dn". Reload page if win.
+    */
+    #winCheck(){
+        for(let i of this.#letters)
+        {
+            if(i.firstChild.classList.contains('dn')){
+                this.#isWin = false;
+                return;
+            }
+        }
+
+        this.#isWin = true;
+
+        Help.drawMsg(main, "New game", "Glückwunsh!", "Anzahl der Versuche: " + this.#versuche , "Gesuchtes Wort war: " + this.#randomWord);
+    }
+
+
 }
 
-let user = new currentUser("oleksii");
-
-console.log(user.getCurrentUser());
-
-import * as Help from "./HelpFunctions.js";
-
-let randomWord = words[Math.floor(Math.random() * words.length)];
-
 const wordBlock = document.getElementById('word');
-let letters;
 const hanger = document.getElementById('hanger');
 const alphabet = document.getElementById('alphabet');
 const lettersPeak = alphabet.querySelectorAll('span');
@@ -135,101 +229,13 @@ const userTryOutCount = document.getElementById('tryCount');
 const messegeWindowBtn = document.getElementById('messegeWindowBtn');
 const main = document.getElementById('main');
 
-let isWin = false;
-
-let word = "";
-let letter = "";
-
-let counter = 1;
-let isGuess = false;
-
-let versuche = 0;
+let user = new currentUser("oleksii");
 
 window.newGame = function(){
-
-    user.newGame();
-    
+    user.newGame(); 
 }
-
-/**
- * Öffnet eine Buchstabe die übergeben wird im block "Word" 
- * @param {char} letter - letter as text.
- */
-function existsLetterOpen(letter){
-    for(let i = 0; i < alphabet.childElementCount; i++){
-        if (alphabet.children[i].firstChild.textContent === letter){
-            alphabet.children[i].firstChild.classList.add('cross');
-
-        }
-    }
-
-}
-/**
- * Mallt ein teil fon Hangman wenn eingegebene Buchstabe nicht im Wort gibt.
- * Uberprüft ob die Anzahl der versuche nicht mehr als 6. Wenn nicht - GameOver.
- */
-const hangmanDraw = function(){
-    if(counter > 6){
-        // alert("GameOver\nDas Wort war: " + randomWord + ".\nGl next time.");
-        // setTimeout(() => {
-        //     window.location.reload();
-        // }, 2000);
-
-        // p.textContent = "Anzahl der Versuche: " + versuche + "\n\n" + "Gesuchtes Wort war: " + randomWord; 
-        Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + versuche, "Gesuchtes Wort war: " + randomWord);
-    }
-
-    hanger.children[counter].classList.remove("dn");
-    counter++;
-}
-
-/**
- * Checkt ob alle Buchstaben "Guesst" wurden. if has class "dn". Reload page if win.
- */
-const winCheck = function(){
-    for(let i of letters)
-    {
-        if(i.firstChild.classList.contains('dn')){
-            isWin = false;
-            return;
-        }
-    }
-
-    isWin = true;
-
-    Help.drawMsg(main, "New game", "Glückwunsh!", "Anzahl der Versuche: " + versuche , "Gesuchtes Wort war: " + randomWord);
-}
-const guessButtonEvent = (letter) =>{
-
-    existsLetterOpen(letter);
-
-    for(let i in randomWord){
-        if(randomWord[i] === letter){
-            letters[i].firstChild.classList.remove('dn');
-            isGuess = true;
-        }
-    }
-
-    for(let i = 0; i < alphabet.childElementCount; i++){
-        if (alphabet.children[i].firstChild.textContent === letter){
-            alphabet.children[i].firstChild.classList.add('cross');
-        }
-    }
-
-
-
-    ++versuche;
-
-    winCheck();
-
-    if (!isGuess){
-        hangmanDraw();
-    };
-
-    isGuess = false;
-};
 newGamebtn.addEventListener('click', () =>{
-    newGame();
+    user.newGame();
 });
 
 messegeWindowBtn.addEventListener('click', newGame);
@@ -240,47 +246,49 @@ alphabet.addEventListener("click", (e) => {
     if (!letter || !alphabet.contains(letter)) return;
 
     if(!letter.classList.contains('cross')){
-        guessButtonEvent(letter.textContent);
+        user.guessButtonEvent(letter.textContent);
     }
 
     letter.classList.add('cross');
 
-    userTryOutCount.textContent = "Anzahl der Versuche: " + versuche;
+    userTryOutCount.textContent = "Anzahl der Versuche: " + user.getVersuche();
 });
 main.addEventListener('click', (e) => {
     if (e.target.id === "rmModal")
         newGame();
 });
 
-const newUserToDB = function () {
 
-    console.log("Начало вставки в дб");
-    // const username = prompt();
-    // const totalScore = prompt();
-    // const longestWord = prompt();
+/* может мне это совсем не нужно и нужно будет перенести на контроллер*/ 
+// const newUserToDB = function () {
 
-    const username = "Labuda";
-    const totalScore = 245;
-    const longestWord = 4;
+//     console.log("Начало вставки в дб");
+//     // const username = prompt();
+//     // const totalScore = prompt();
+//     // const longestWord = prompt();
 
-    const data = {
-        username,
-        totalScore,
-        longestWord
-    }
+//     const username = "Labuda";
+//     const totalScore = 245;
+//     const longestWord = 4;
+
+//     const data = {
+//         username,
+//         totalScore,
+//         longestWord
+//     }
 
 
-    fetch('/Hangman/InsertDataToHangman', {
-        method: 'POST',
-        headers: {
-             "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-    })
-        .then(r => {
-            if (!r.ok) throw new Error('Failed');
-            console.log('Inserted');
-        });
-    console.log("Конец вставки в дб");
+//     fetch('/Hangman/InsertDataToHangman', {
+//         method: 'POST',
+//         headers: {
+//              "Content-Type": "application/json"
+//         },
+//         body: JSON.stringify(data)
+//     })
+//         .then(r => {
+//             if (!r.ok) throw new Error('Failed');
+//             console.log('Inserted');
+//         });
+//     console.log("Конец вставки в дб");
     
-}
+// }

@@ -2,23 +2,39 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using RoboHeuer_PRRO.Models;
 using Microsoft.Data.Sqlite;
+using Microsoft.AspNetCore.Http.HttpResults;
+using SQLitePCL;
+using System.Threading.Tasks;
 
 namespace RoboHeuer_PRRO.Controllers
 {
     public class HangmanController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly TestService _testService;
 
-        public HangmanController(ILogger<HomeController> logger)
+        public HangmanController(ILogger<HomeController> logger, TestService testService)
         {
             _logger = logger;
+            _testService = testService;
         }
 
         public IActionResult Index()
         {
+            Console.WriteLine("Hangman Index");
             return View();
         }
+        
+        public async Task<IActionResult> GetUser()
+        {
+            return View();
+        }
+        public void TestService(){
+            _testService.HelloWorld();
+        }
 
+
+        /*
         public IActionResult GetHangmanScoreboard()
         {
             List<string> result = new List<string>();
@@ -55,6 +71,9 @@ namespace RoboHeuer_PRRO.Controllers
 
             return Json(result);
         }
+        */
+
+        /*
         [HttpPost]
         public IActionResult InsertDataToHangman([FromBody] HangmanDto model)
         {
@@ -85,7 +104,7 @@ namespace RoboHeuer_PRRO.Controllers
             // }
 
             return Ok();
-        }
+        }*/
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

@@ -6,6 +6,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddTransient<TestService>();
+// builder.Services.AddScoped<TestService>();
+// builder.Services.AddSingleton<TestService>();
+
 
 var cs = builder.Configuration.GetConnectionString("DefaultConnection");
 
@@ -32,6 +36,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Hangman}/{action=TestService}/{id?}");
 
 app.Run();
