@@ -1,11 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using RoboHeuer_PRRO.Data;
 using RoboHeuer_PRRO.Controllers;
+using RoboHeuer_PRRO.Interfacess;
+using RoboHeuer_PRRO.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IUser, UserService>();
 
 var cs = builder.Configuration.GetConnectionString("DefaultConnection");
 
