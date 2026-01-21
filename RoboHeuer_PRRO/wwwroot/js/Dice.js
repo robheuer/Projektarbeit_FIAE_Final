@@ -112,14 +112,14 @@
             document.getElementById("winnerPopup").style.display = "block";
         }, 1500);
 
-        function send() {
+        
             const data = {
-                username: 123,
-                email: "ped@.asd.de",
-                hallo: "world"
+                
+                win : 666,
+                lose : 667
             };
 
-            fetch("/api/Usertables", {
+            fetch("DiceScoreToDatabase", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -134,7 +134,7 @@
                     console.log("Gespeichert:", result);
                 })
                 .catch(err => console.error(err));
-        }
+        
 
         finish = false;
         finish1 = false;

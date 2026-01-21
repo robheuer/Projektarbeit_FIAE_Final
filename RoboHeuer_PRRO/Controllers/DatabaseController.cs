@@ -1,19 +1,39 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using RoboHeuer_PRRO.Models;
 using RoboHeuer_PRRO.Data;
+using RoboHeuer_PRRO.Interfacess;
+using RoboHeuer_PRRO.Models;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RoboHeuer_PRRO.Controllers
 {
     public  class DatabaseController : Controller
     {
         private  readonly AppDbContext _context;
+        private readonly IUser _user;
 
-        public  DatabaseController(AppDbContext context)
+        public  DatabaseController(AppDbContext context, IUser user)
         {
+            _user = user;
             _context = context;
         }
-        
+        [HttpPost]
+        public async Task<IActionResult> DiceScoreToDatabase(ScoreDice json)
+        {
+
+            Console.WriteLine($"asdaaaaaaaaaaaaaaaaaaaaaaa {json}");
+            _context.ScoreDices.Add(json);
+            await _context.SaveChangesAsync();
+            return Ok(json);
+
+        }
+
+
+
+
+
+
+
         public async Task<IActionResult> Index()
         {
             var data = await _context.Usertables.ToListAsync();
