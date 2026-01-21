@@ -24,7 +24,7 @@ namespace RoboHeuer_PRRO.Controllers
 
         }
 
-        /*
+        
 
         [HttpPost]
         public async Task<ActionResult<Usertable>> Add(Usertable user)
@@ -41,8 +41,7 @@ namespace RoboHeuer_PRRO.Controllers
 
                 if (userExists)
                 {
-                    //ModelState.AddModelError("UserName", "Die Benutzer existiert bereits" );
-                    return View("~/Views/Home/UserDataSenden.cshtml");//,_user.User = user.UserName );
+                    return View("~/Views/Home/UserDataSenden.cshtml");
                 }
                 else
                 {
@@ -55,7 +54,7 @@ namespace RoboHeuer_PRRO.Controllers
             }
         }
 
-        */
+        
 
     }
 }

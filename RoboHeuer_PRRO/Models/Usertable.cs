@@ -10,6 +10,7 @@ namespace RoboHeuer_PRRO.Models;
 [Table("usertable")]
 public partial class Usertable
 {
+    [ScaffoldColumn(false)]
     [Key]
     [Column("user_id")]
     public uint UserId { get; set; }
