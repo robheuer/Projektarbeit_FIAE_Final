@@ -23,7 +23,6 @@
 	<ItemGroup>
 		<Folder Include="Controllers\Database\" />
 		<Folder Include="Interfacess\" />
-		<Folder Include="Services\" />
 	</ItemGroup>
 
 </Project>
