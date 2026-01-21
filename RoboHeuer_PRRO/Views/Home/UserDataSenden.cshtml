@@ -1,14 +1,23 @@
-﻿@model RoboHeuer_PRRO.Models.UserViewModel;
+﻿@model RoboHeuer_PRRO.Models.Usertable;
 
 @{
 	ViewData["Title"] = "User in Datenbank einpflegen";
-	var form = Html.BeginForm("InsertToUserTable", "Database", FormMethod.Post);
+	var form = Html.BeginForm("Add", "User", FormMethod.Post);
 }
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
+
 
 @using (form)
 {
+
 	<div class="list-group">
+		@Html.ValidationMessageFor(m => m.UserName)
 		@Html.EditorForModel()
 		<button type="submit" class="btn btn-primary">Auf geht's!'</button>
 	</div>
+
 }
