@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddScoped<IUser, UserService>();
+builder.Services.AddSingleton<IUser, UserService>();
 
 var cs = builder.Configuration.GetConnectionString("DefaultConnection");
 
