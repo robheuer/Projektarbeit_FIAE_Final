@@ -1,8 +1,9 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.EntityFrameworkCore;
 
 namespace RoboHeuer_PRRO.Models;
 
@@ -13,6 +14,8 @@ public partial class Usertable
     [Column("user_id")]
     public uint UserId { get; set; }
 
+    [Required]
+    [Remote(action: "CheckUserName", controller: "User", ErrorMessage = "Dieser Benutzername ist bereits vergeben")]
     [Column("user_name")]
     [StringLength(50)]
     public string UserName { get; set; } = null!;
