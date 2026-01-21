@@ -112,6 +112,30 @@
             document.getElementById("winnerPopup").style.display = "block";
         }, 1500);
 
+        function send() {
+            const data = {
+                username: 123,
+                email: "ped@.asd.de",
+                hallo: "world"
+            };
+
+            fetch("/api/Usertables", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+                .then(res => {
+                    if (!res.ok) throw new Error("Fehler beim Speichern");
+                    return res.json();
+                })
+                .then(result => {
+                    console.log("Gespeichert:", result);
+                })
+                .catch(err => console.error(err));
+        }
+
         finish = false;
         finish1 = false;
 
