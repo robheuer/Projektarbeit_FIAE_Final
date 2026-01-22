@@ -24,7 +24,6 @@ namespace RoboHeuer_PRRO.Controllers
             Console.WriteLine("Hangman Index");
             return View();
         }
-        
         public async Task<IActionResult> GetUser()
         {
             return View();
