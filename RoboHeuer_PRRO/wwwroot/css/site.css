@@ -145,3 +145,10 @@ footer{
     opacity: 50%;
     z-index: 999;
 }
+#timeout .text_wrapper{
+    width: 30vw;
+    height: 30vh;
+
+    left: calc(50% - 15vw);
+    top: calc(50% - 15vh);
+}
