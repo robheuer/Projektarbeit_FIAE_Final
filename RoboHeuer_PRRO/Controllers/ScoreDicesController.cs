@@ -1,0 +1,188 @@
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using RoboHeuer_PRRO.Data;
+using RoboHeuer_PRRO.Interfacess;
+using RoboHeuer_PRRO.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using static Dapper.SqlMapper;
+
+namespace RoboHeuer_PRRO.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ScoreDicesController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+        private readonly IUser _user;
+
+        public ScoreDicesController(AppDbContext context, IUser user)
+        {
+            _context = context;
+            _user = user;
+        }
+
+        // GET: api/ScoreDices
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<ScoreDice>>> GetScoreDices()
+        {
+            return await _context.ScoreDices.ToListAsync();
+        }
+
+        // GET: api/ScoreDices/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<ScoreDice>> GetScoreDice(int id)
+        {
+            var scoreDice = await _context.ScoreDices.FindAsync(id);
+
+            if (scoreDice == null)
+            {
+                return NotFound();
+            }
+
+            return scoreDice;
+        }
+        /*
+        // PUT: api/ScoreDices/5
+        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutScoreDice(int id, ScoreDice scoreDice)
+        {
+            if (id != scoreDice.Id)
+            {
+                return BadRequest();
+            }
+
+            _context.Entry(scoreDice).State = EntityState.Modified;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!ScoreDiceExists(id))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return NoContent();
+        }
+        */
+        //[HttpPut("{id}")]
+        [HttpPut]
+        public async Task<IActionResult> PutScoreDice(ScoreDice scoreDice)
+        {
+
+
+            if (_user.User != scoreDice.UserName)
+            {
+                return BadRequest();
+            }
+
+            var user = await _context.Usertables
+                .FirstOrDefaultAsync(u => u.UserName == _user.User);
+
+            var entity = new ScoreDice
+            {
+                UserName = _user.User,
+                Win = 666,
+                Lose = 666
+                
+            };
+
+
+            _context.Entry(entity).State = EntityState.Modified;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!ScoreDiceExists(_user.User))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return NoContent();
+        }
+
+        // POST: api/ScoreDices
+        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [HttpPost]
+        public async Task<ActionResult<ScoreDice>> PostScoreDice(ScoreDiceDto scoreDice)
+        {
+
+
+            var user = await _context.Usertables
+                .FirstOrDefaultAsync(u => u.UserName == _user.User);
+
+
+            var entity = new ScoreDice
+            {
+                UserName = _user.User,
+                Win = scoreDice.Win,
+                Lose = scoreDice.Lose
+            };
+
+
+
+            var needUpdateQuestionmark = await _context.ScoreDices.FirstOrDefaultAsync(u => u.Win > 0 || u.Lose > 0);
+
+            if (needUpdateQuestionmark == null)
+            {
+                _context.Entry(entity).State = EntityState.Modified;
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                _context.ScoreDices.Add(entity);
+                await _context.SaveChangesAsync();
+
+                return Ok();
+            }
+
+            return BadRequest();
+        }
+
+        // DELETE: api/ScoreDices/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteScoreDice(int id)
+        {
+            var scoreDice = await _context.ScoreDices.FindAsync(id);
+            if (scoreDice == null)
+            {
+                return NotFound();
+            }
+
+            _context.ScoreDices.Remove(scoreDice);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+
+        private bool ScoreDiceExists(int id)
+        {
+            return _context.ScoreDices.Any(e => e.Id == id);
+        }
+        private bool ScoreDiceExists(string name)
+        {
+            return _context.ScoreDices.Any(e => e.UserName == name);
+        }
+
+    }
+}

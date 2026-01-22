@@ -113,27 +113,27 @@
         }, 1500);
 
         
-            const data = {
-                
-                win : 666,
-                lose : 667
-            };
+        const data = {
+            userName: "Spieler10",
+            win: sumtotal,
+            lose: 666666
+        };
 
-            fetch("DiceScoreToDatabase", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(data)
+        fetch("/api/ScoreDices", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+            .then(async res => {
+                console.log("Status:", res.status);
+                const text = await res.text();
+                console.log("Response:", text);
+
+                if (!res.ok) throw new Error("Fehler beim Speichern");
+                return JSON.parse(text);
             })
-                .then(res => {
-                    if (!res.ok) throw new Error("Fehler beim Speichern");
-                    return res.json();
-                })
-                .then(result => {
-                    console.log("Gespeichert:", result);
-                })
-                .catch(err => console.error(err));
+            .then(result => console.log("Gespeichert:", result))
+            .catch(err => console.error(err));
         
 
         finish = false;

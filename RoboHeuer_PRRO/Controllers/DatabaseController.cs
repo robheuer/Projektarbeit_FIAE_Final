@@ -7,6 +7,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RoboHeuer_PRRO.Controllers
 {
+    
     public  class DatabaseController : Controller
     {
         private  readonly AppDbContext _context;
@@ -18,14 +19,14 @@ namespace RoboHeuer_PRRO.Controllers
             _context = context;
         }
         [HttpPost]
-        public async Task<IActionResult> DiceScoreToDatabase(ScoreDice json)
+        public async Task<IActionResult> DiceScoreToDatabase2([FromBody] ScoreDiceDto json)
         {
+            var data = new ScoreDice { Win = json.Win, Lose = json.Lose};
 
-            Console.WriteLine($"asdaaaaaaaaaaaaaaaaaaaaaaa {json}");
-            _context.ScoreDices.Add(json);
+            _context.ScoreDices.Add(data);
             await _context.SaveChangesAsync();
-            return Ok(json);
 
+            return Ok(data);
         }
 
 
