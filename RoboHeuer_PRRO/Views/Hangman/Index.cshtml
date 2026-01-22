@@ -7,7 +7,10 @@
 }
 @section Scripts{
     <script type="module" src="~/js/HangmanScript.js"></script>
+    <script src="~/js/Timeout.js"></script>
 }
+
+
 
 <div class="messegeWindow" id="messegeWindow">
     <div class="text_wrapper">
@@ -18,6 +21,15 @@
     </div>
     <div class="mask"></div>
 </div>
+
+<div class="messegeWindow dn" id="timeout">
+    <div class="text_wrapper">
+        <h1>Bist du noch da?</h1>
+        <button id="resetTimeout">ja (<span id="secCounter">10</span>)</button>
+    </div>
+    <div class="mask"></div>
+</div>
+
 <div class="navBlock">
     <p id="tryCount">Anzahl der Versuche: 0</p>
     <button id="newGamebtn">Neu starten</button>

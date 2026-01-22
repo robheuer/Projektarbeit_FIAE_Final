@@ -36,6 +36,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Hangman}/{action=TestService}/{id?}");
+    pattern: "{controller=Hangman}/{action=Index}/{id?}");
 
 app.Run();
