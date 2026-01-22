@@ -45,8 +45,7 @@ function isUserActive() {
             secCounter.textContent = i;
         }
         else{
-            alert("to start");
-            // toStartSite();
+            toStartSite();
         }
 
     }, 1000);
