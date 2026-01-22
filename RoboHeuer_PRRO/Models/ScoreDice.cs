@@ -23,4 +23,6 @@ public partial class ScoreDice
 
     [Column("lose")]
     public int? Lose { get; set; }
+    [Column("secondRound")]
+    public int? SecondRound { get; set; } = 0;
 }

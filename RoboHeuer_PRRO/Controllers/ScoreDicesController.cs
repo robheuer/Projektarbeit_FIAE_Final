@@ -140,20 +140,35 @@ namespace RoboHeuer_PRRO.Controllers
             };
 
 
+            
 
-            var needUpdateQuestionmark = await _context.ScoreDices.FirstOrDefaultAsync(u => u.Win > 0 || u.Lose > 0);
+            bool isSecondRound = await _context.ScoreDices
+                .AnyAsync(s => s.UserName == _user.User && s.SecondRound == 1);
 
-            if (needUpdateQuestionmark == null)
+            if (isSecondRound)
             {
-                _context.Entry(entity).State = EntityState.Modified;
+                entity = new ScoreDice
+                {
+                    //UserName = _user.User,
+                    Win = scoreDice.Win,
+                    Lose = scoreDice.Lose
+                };
+                var scoreDicesEntity = await _context.ScoreDices.FirstOrDefaultAsync(s => s.UserName == _user.User);
+                scoreDicesEntity.Win = scoreDice.Win;
+                scoreDicesEntity.Lose = scoreDice.Lose;
                 await _context.SaveChangesAsync();
             }
             else
             {
+                entity = new ScoreDice
+                {
+                    UserName = _user.User,
+                    Win = scoreDice.Win,
+                    Lose = scoreDice.Lose,
+                    SecondRound = 1
+                };
                 _context.ScoreDices.Add(entity);
                 await _context.SaveChangesAsync();
-
-                return Ok();
             }
 
             return BadRequest();

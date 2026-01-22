@@ -24,6 +24,11 @@ namespace RoboHeuer_PRRO.Controllers
             _context = context;
         }
 
+
+
+
+
+        /*
         [HttpPost]
         public async Task<IActionResult> DiceScoreToDatabase([FromBody] ScoreDiceDto json)
         {
@@ -46,7 +51,7 @@ namespace RoboHeuer_PRRO.Controllers
         }
 
         // GET: api/Score/5
-        /*
+        
         [HttpGet("{id}")]
         public async Task<ActionResult<ScoreDice>> GetScoreDice(int id)
         {
