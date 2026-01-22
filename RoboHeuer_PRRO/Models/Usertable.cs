@@ -18,13 +18,16 @@ public partial class Usertable
     public int UserId { get; set; }
 
     [Required]
-    [Remote(action:"Add",controller:"User")]
+    [Remote(action: "CheckUserName", controller:"User")]
     [Column("user_name")]
     [StringLength(50)]
     public string UserName { get; set; } = null!;
 
     [Column("email")]
     [StringLength(50)]
+    [UIHint("Email")]
+    [Display(Name = "E-Mail", Prompt = "optional")]
+    [RegularExpression(@"^[a-zA-Z0-9]{20,}@[a-zA-Z0-9]+\.[a-zA-Z]+$", ErrorMessage = "Ungültige E-Mail")]
     public string? Email { get; set; }
 
     [InverseProperty("UserNameNavigation")]

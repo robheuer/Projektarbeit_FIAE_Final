@@ -41,7 +41,10 @@ namespace RoboHeuer_PRRO.Controllers
 
                 if (userExists)
                 {
-                    return View("~/Views/Home/UserDataSenden.cshtml");
+
+                    
+                    //return View("~/Views/Home/UserDataSenden.cshtml");
+                    return PartialView("~/Views/Home/SameUser.cshtml",user);
                 }
                 else
                 {

@@ -11,11 +11,12 @@
 }
 
 
+
 @using (form)
 {
 
 	<div class="list-group">
-		@Html.ValidationMessageFor(m => m.UserName)
+		@*@Html.ValidationMessageFor(m => m.UserName)*@
 		@Html.EditorForModel()
 		<button type="submit" class="btn btn-primary">Auf geht's!'</button>
 	</div>
