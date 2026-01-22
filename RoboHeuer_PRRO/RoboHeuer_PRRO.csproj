@@ -7,6 +7,13 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Compile Remove="Controllers\Database\**" />
+	  <Content Remove="Controllers\Database\**" />
+	  <EmbeddedResource Remove="Controllers\Database\**" />
+	  <None Remove="Controllers\Database\**" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0">
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -22,10 +29,6 @@
 		<PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.1" />
 		<PackageReference Include="MySql.Data" Version="9.5.0" />
 		<PackageReference Include="MySqlConnector" Version="2.5.0" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<Folder Include="Controllers\Database\" />
 	</ItemGroup>
 
 </Project>
