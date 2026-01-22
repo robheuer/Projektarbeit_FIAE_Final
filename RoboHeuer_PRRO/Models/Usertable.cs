@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace RoboHeuer_PRRO.Models;
@@ -16,6 +17,8 @@ public partial class Usertable
     [Column("user_id")]
     public int UserId { get; set; }
 
+    [Required]
+    [Remote(action:"Add",controller:"User")]
     [Column("user_name")]
     [StringLength(50)]
     public string UserName { get; set; } = null!;
