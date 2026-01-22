@@ -34,7 +34,7 @@ function drawMsg(main, btnText, h1, ...p){
     textWrapper.appendChild(btn);
     msgWindow.appendChild(textWrapper);
     msgWindow.appendChild(mask);
-    main.appendChild(msgWindow);
+    main.prepend(msgWindow);
 
 }
 /**
@@ -44,7 +44,7 @@ function removeMassageBlock(){
     const messegeWindow = document.getElementsByClassName('messegeWindow');
 
     for(let i = 0; i < messegeWindow.length; i++){
-        messegeWindow[i].remove();
+        messegeWindow[0].remove();
     }
 }
 function done(){
