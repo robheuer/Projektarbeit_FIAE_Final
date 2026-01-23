@@ -42,6 +42,32 @@ const words = [
   "diskussion","argument","beweis","fazit","schluss","entscheidungshilfe"
 ];
 
+/*
+window.addEventListener("click", () => {
+    const data = {
+        value: "строка, которую нужно сохранить"
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(data)],
+        { type: "application/json" }
+    );
+
+    navigator.sendBeacon("/Hangman/BeforeLeave", blob);
+});
+*/
+window.onbeforeunload = () => {
+    const data = {
+        value: "строка, которую нужно сохранить"
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(data)],
+        { type: "application/json" }
+    );
+
+    navigator.sendBeacon("/Hangman/BeforeLeave", blob);
+}
 
 // должно перенестись на сервер и прилетать от него.
 /**

@@ -5,6 +5,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.AspNetCore.Http.HttpResults;
 using SQLitePCL;
 using System.Threading.Tasks;
+using System.Text.Json.Nodes;
 
 namespace RoboHeuer_PRRO.Controllers
 {
@@ -27,6 +28,11 @@ namespace RoboHeuer_PRRO.Controllers
         public async Task<IActionResult> GetUser()
         {
             return View();
+        }
+        [HttpPost]
+        public void BeforeLeave([FromBody] HangmanScoreModel dto)
+        {
+            Console.WriteLine(dto.Value);
         }
         public void TestService(){
             _testService.HelloWorld();
