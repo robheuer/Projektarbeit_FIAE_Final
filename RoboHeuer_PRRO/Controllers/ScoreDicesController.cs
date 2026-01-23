@@ -16,15 +16,16 @@ namespace RoboHeuer_PRRO.Controllers
     [ApiController]
     public class ScoreDicesController : ControllerBase
     {
-        private readonly AppDbContext _context;
-        private readonly IUser _user;
+        //private readonly AppDbContext _context;
+        private readonly IScore _score;
 
-        public ScoreDicesController(AppDbContext context, IUser user)
+
+        public ScoreDicesController(/*AppDbContext context,*/ IScore score )
         {
-            _context = context;
-            _user = user;
+            //_context = context;
+            _score = score;
         }
-
+        /*
         // GET: api/ScoreDices
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ScoreDice>>> GetScoreDices()
@@ -45,6 +46,7 @@ namespace RoboHeuer_PRRO.Controllers
 
             return scoreDice;
         }
+        */
         /*
         // PUT: api/ScoreDices/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
@@ -78,6 +80,7 @@ namespace RoboHeuer_PRRO.Controllers
         }
         */
         //[HttpPut("{id}")]
+        /*
         [HttpPut]
         public async Task<IActionResult> PutScoreDice(ScoreDice scoreDice)
         {
@@ -120,28 +123,61 @@ namespace RoboHeuer_PRRO.Controllers
 
             return NoContent();
         }
-
+        */
         // POST: api/ScoreDices
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<ActionResult<ScoreDice>> PostScoreDice(ScoreDiceDto scoreDice)
         {
+            Console.WriteLine($"------------------------------------------{scoreDice.Win} <- win,{scoreDice.Lose} <- Lose,{scoreDice.TotalUserscore} <- TotalUserscore, ");
 
+            _score.PutScore(scoreDice);
+            /*
 
             var user = await _context.Usertables
                 .FirstOrDefaultAsync(u => u.UserName == _user.User);
 
-
+            var userDice = await _context.ScoreDices
+               .FirstOrDefaultAsync(u => u.UserName == _user.User);
+            
             var entity = new ScoreDice
             {
                 UserName = _user.User,
-                Win = scoreDice.Win,
-                Lose = scoreDice.Lose
+                Win = 0,
+                Lose = 0,
+                TotalUserscore = scoreDice.TotalUserscore
+
             };
 
+            if (userDice == null)
+            {
+                Console.WriteLine("User ist noch nicht da");
+
+                CheckWinnerState(scoreDice.Win, entity);
+
+                _context.ScoreDices.Add(entity);
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                Console.WriteLine("User ist da");
+                Console.WriteLine(userDice.UserName);
+                var scoreDicesEntity = await _context.ScoreDices.FirstOrDefaultAsync(s => s.UserName == _user.User);
+
+                CheckWinnerState(scoreDice.Win, scoreDicesEntity);
+
+                scoreDicesEntity.TotalUserscore += entity.TotalUserscore;
+
+                
+                
+                await _context.SaveChangesAsync();
+            }
+            */
+
+           
 
             
-
+            /*
             bool isSecondRound = await _context.ScoreDices
                 .AnyAsync(s => s.UserName == _user.User && s.SecondRound == 1);
 
@@ -170,10 +206,26 @@ namespace RoboHeuer_PRRO.Controllers
                 _context.ScoreDices.Add(entity);
                 await _context.SaveChangesAsync();
             }
-
+            */
             return BadRequest();
         }
-
+        /*
+        public void CheckWinnerState(int winnerState, ScoreDice x)
+        {
+            switch (winnerState)
+            {
+                case 0:
+                    x.Lose++;
+                    break;
+                case 1:
+                    x.Win++;
+                    break;
+                case 2:
+                    break;
+            }
+        }
+        */
+        /*
         // DELETE: api/ScoreDices/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteScoreDice(int id)
@@ -198,6 +250,7 @@ namespace RoboHeuer_PRRO.Controllers
         {
             return _context.ScoreDices.Any(e => e.UserName == name);
         }
+        */
 
     }
 }

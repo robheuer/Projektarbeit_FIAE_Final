@@ -8,7 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddSingleton<IUser, UserService>();
+builder.Services.AddScoped<IUser, UserService>();
+builder.Services.AddScoped<IScore, ScoreService>();
+builder.Services.AddMemoryCache();
 
 var cs = builder.Configuration.GetConnectionString("DefaultConnection");
 

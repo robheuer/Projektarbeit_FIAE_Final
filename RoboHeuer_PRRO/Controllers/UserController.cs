@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using RoboHeuer_PRRO.Data;
 using RoboHeuer_PRRO.Interfacess;
 using RoboHeuer_PRRO.Models;
@@ -10,11 +11,14 @@ namespace RoboHeuer_PRRO.Controllers
     public class UserController : Controller
     {
         private readonly AppDbContext _context;
+        
         private IUser _user;
-        public UserController(AppDbContext context, IUser user)
-        {
+        private readonly IMemoryCache _myCache;
+        public UserController(AppDbContext context, IUser user, IMemoryCache myCache)
+        {            
             _context = context;
             _user = user;
+            _myCache = myCache;
         }
 
         public async Task<IActionResult> CheckUserName(string UserName)
@@ -32,27 +36,31 @@ namespace RoboHeuer_PRRO.Controllers
             if (ModelState.IsValid == false)
             {
                 return View(user);
-
             }
             else
             {
+                Console.WriteLine(user + " was?");
+
                 bool userExists = await _context.Usertables.AnyAsync
                     (u => u.UserName == user.UserName);
 
                 if (userExists)
                 {
-
-                    
                     //return View("~/Views/Home/UserDataSenden.cshtml");
                     return PartialView("~/Views/Home/SameUser.cshtml",user);
                 }
                 else
                 {
                     _context.Usertables.Add(user);
-                    _user.User = user.UserName;
+                    //_user.User = user.UserName;
+
+                    _myCache.Set("CurrentUser", user.UserName);
+
+                    Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
+
                     await _context.SaveChangesAsync();
 
-                    return View("~/Views/Home/Index.cshtml", _user.User);
+                    return View("~/Views/Home/Index.cshtml", _myCache.Get("CurrentUser"));
                 }
             }
         }

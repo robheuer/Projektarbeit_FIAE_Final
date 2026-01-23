@@ -17,7 +17,11 @@ public partial class AppDbContext : DbContext
     {
     }
 
+    public virtual DbSet<Efmigrationshistory> Efmigrationshistories { get; set; }
+
     public virtual DbSet<Karten> Kartens { get; set; }
+
+    public virtual DbSet<Score> Scores { get; set; }
 
     public virtual DbSet<ScoreBlackjack> ScoreBlackjacks { get; set; }
 
@@ -36,9 +40,19 @@ public partial class AppDbContext : DbContext
             .UseCollation("utf8mb4_0900_ai_ci")
             .HasCharSet("utf8mb4");
 
+        modelBuilder.Entity<Efmigrationshistory>(entity =>
+        {
+            entity.HasKey(e => e.MigrationId).HasName("PRIMARY");
+        });
+
         modelBuilder.Entity<Karten>(entity =>
         {
             entity.HasKey(e => e.KartenId).HasName("PRIMARY");
+        });
+
+        modelBuilder.Entity<Score>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
         });
 
         modelBuilder.Entity<ScoreBlackjack>(entity =>

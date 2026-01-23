@@ -18,7 +18,7 @@ public partial class Usertable
     public int UserId { get; set; }
 
     [Required]
-    [Remote(action: "CheckUserName", controller:"User")]
+    [Remote(action: "CheckUserName", controller: "User")]
     [Column("user_name")]
     [StringLength(50)]
     public string UserName { get; set; } = null!;

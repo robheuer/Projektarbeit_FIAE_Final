@@ -83,7 +83,7 @@
     
     
     function checkWinner() {
-      
+        let winnerState = 0;
         let info = "";
         let info2 = "";
         let punkteText = "";
@@ -92,15 +92,18 @@
             info = "Du hast  gewonnen ";
             info2 = "Gut Gematch!"
             punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
+            winnerState = 1;
         }
         else if (sumtotal < sumtotal1) {
             info = "Der Roboter hat  gewonnen";
             info2 = "erneut spielen";
             punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
+            winnerState = 0;
         }
         else {
             info = "Es steht unentschieden.";
             punkteText = `Deine Punkten ${sumtotal}  \n\n Roboter Punkte : ${sumtotal1} `;
+            winnerState = 2;
         }
 
         document.getElementById("winnerText").textContent = info;
@@ -114,12 +117,14 @@
 
         
         const data = {
-            userName: "Spieler10",
-            win: sumtotal,
-            lose: 666666
+            //userName: "Spieler10",
+            win: winnerState,
+            totalUserscore: sumtotal
+            
+            
         };
 
-        fetch("/api/ScoreDices", {
+        fetch("/api/ScoreDices", { 
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)
