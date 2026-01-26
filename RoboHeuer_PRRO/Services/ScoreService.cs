@@ -38,6 +38,8 @@ namespace RoboHeuer_PRRO.Services
             {
                 CheckWinnerState(scoreDice.Win, entity);
 
+                _context.ScoreDices.Add(entity);
+
                 await _context.SaveChangesAsync();
             }
             else
@@ -46,6 +48,7 @@ namespace RoboHeuer_PRRO.Services
                 CheckWinnerState(scoreDice.Win, scoreDicesEntity);
 
                 scoreDicesEntity.TotalUserscore += scoreDice.TotalUserscore;
+
                 await _context.SaveChangesAsync();
             }
         }
