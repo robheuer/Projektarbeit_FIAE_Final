@@ -170,12 +170,6 @@ function existsLetterOpen(letter){
  */
 const hangmanDraw = function(){
     if(counter > 6){
-        // alert("GameOver\nDas Wort war: " + randomWord + ".\nGl next time.");
-        // setTimeout(() => {
-        //     window.location.reload();
-        // }, 2000);
-
-        // p.textContent = "Anzahl der Versuche: " + versuche + "\n\n" + "Gesuchtes Wort war: " + randomWord; 
         Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + versuche, "Gesuchtes Wort war: " + randomWord);
     }
 
@@ -255,16 +249,11 @@ main.addEventListener('click', (e) => {
 const newUserToDB = function () {
 
     console.log("Начало вставки в дб");
-    // const username = prompt();
-    // const totalScore = prompt();
-    // const longestWord = prompt();
 
-    const username = "Labuda";
     const totalScore = 245;
     const longestWord = 4;
 
     const data = {
-        username,
         totalScore,
         longestWord
     }
