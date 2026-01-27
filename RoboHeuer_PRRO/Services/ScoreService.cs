@@ -17,7 +17,6 @@ namespace RoboHeuer_PRRO.Services
             _user = user;
             _memory = memory;
         }
-
         public async Task PutScore(ScoreDiceDto scoreDice)
         {
             string currentUser = _memory.Get("CurrentUser").ToString();
