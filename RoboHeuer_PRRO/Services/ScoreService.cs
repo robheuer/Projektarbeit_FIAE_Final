@@ -16,7 +16,7 @@ namespace RoboHeuer_PRRO.Services
             _context = context;
             _user = user;
             _memory = memory;
-        }
+        }       
         public async Task PutScore(ScoreDiceDto scoreDice)
         {
             string currentUser = _memory.Get("CurrentUser").ToString();
@@ -51,6 +51,41 @@ namespace RoboHeuer_PRRO.Services
                 await _context.SaveChangesAsync();
             }
         }
+        public async Task PutScore(ScoreBlackjackDto scoreBlackjack)
+        {
+            string currentId = _memory.Get("CurrentUser").ToString();
+            Console.WriteLine("----------------------------------------- " + currentId);
+
+            var userBlackjack = await _context.ScoreBlackjacks
+               .FirstOrDefaultAsync(u => u.UserName == currentId);
+
+            var entity = new ScoreBlackjack
+            {
+                UserName = currentId,
+                Win = 0,
+                Lose = 0,
+
+
+            };
+            Console.WriteLine($"------------------------------------ current before insert to db");
+
+            if (userBlackjack == null)
+            {
+                CheckWinnerState(scoreBlackjack.Win, entity);
+
+                _context.ScoreBlackjacks.Add(entity);
+
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                var scoreBlackjackEntity = await _context.ScoreBlackjacks.FirstOrDefaultAsync(s => s.UserName == currentId);
+                CheckWinnerState(scoreBlackjack.Win, scoreBlackjackEntity);
+
+                await _context.SaveChangesAsync();
+            }
+        }
+        
         public async Task PutScore(ScoreHangmanDto scoreHangman)
         {
             string currentUser = _memory.Get("CurrentUser").ToString();

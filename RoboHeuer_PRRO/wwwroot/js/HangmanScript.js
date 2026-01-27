@@ -165,6 +165,9 @@ class currentUser{
         }
     }
     sendScore(winnerState){
+        
+        console.log("WinnerState wird geschickt");
+
         const data = {       
             win: winnerState,
         };
@@ -379,33 +382,3 @@ main.addEventListener('click', (e) => {
     if (e.target.id === "rmModal")
         newGame();
 });
-<<<<<<< HEAD
-
-
-    console.log("Начало вставки в дб");
-
-    const totalScore = 245;
-    const longestWord = 4;
-
-    const data = {
-        totalScore,
-        longestWord
-    }
-
-
-//     fetch('/Hangman/InsertDataToHangman', {
-//         method: 'POST',
-//         headers: {
-//              "Content-Type": "application/json"
-//         },
-//         body: JSON.stringify(data)
-//     })
-//         .then(r => {
-//             if (!r.ok) throw new Error('Failed');
-//             console.log('Inserted');
-//         });
-//     console.log("Конец вставки в дб");
-    
-// }
-=======
->>>>>>> Develop
