@@ -83,7 +83,7 @@
     
     
     function checkWinner() {
-      
+        let winnerState = 0;
         let info = "";
         let info2 = "";
         let punkteText = "";
@@ -92,15 +92,18 @@
             info = "Du hast  gewonnen ";
             info2 = "Gut Gematch!"
             punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
+            winnerState = 1;
         }
         else if (sumtotal < sumtotal1) {
             info = "Der Roboter hat  gewonnen";
             info2 = "erneut spielen";
             punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
+            winnerState = 0;
         }
         else {
             info = "Es steht unentschieden.";
             punkteText = `Deine Punkten ${sumtotal}  \n\n Roboter Punkte : ${sumtotal1} `;
+            winnerState = 2;
         }
 
         document.getElementById("winnerText").textContent = info;
@@ -111,6 +114,32 @@
         setTimeout(() => {
             document.getElementById("winnerPopup").style.display = "block";
         }, 1500);
+
+        
+        const data = {
+            //userName: "Spieler10",
+            win: winnerState,
+            totalUserscore: sumtotal
+            
+            
+        };
+
+        fetch("/api/ScoreDices", { 
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+            .then(async res => {
+                console.log("Status:", res.status);
+                const text = await res.text();
+                console.log("Response:", text);
+
+                if (!res.ok) throw new Error("Fehler beim Speichern");
+                return JSON.parse(text);
+            })
+            .then(result => console.log("Gespeichert:", result))
+            .catch(err => console.error(err));
+        
 
         finish = false;
         finish1 = false;

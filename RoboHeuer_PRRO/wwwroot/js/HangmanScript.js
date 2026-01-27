@@ -260,6 +260,78 @@ let user = new currentUser("oleksii");
 window.newGame = function(){
     user.newGame(); 
 }
+
+/**
+ * Öffnet eine Buchstabe die übergeben wird im block "Word" 
+ * @param {char} letter - letter as text.
+ */
+function existsLetterOpen(letter){
+    for(let i = 0; i < alphabet.childElementCount; i++){
+        if (alphabet.children[i].firstChild.textContent === letter){
+            alphabet.children[i].firstChild.classList.add('cross');
+
+        }
+    }
+
+}
+/**
+ * Mallt ein teil fon Hangman wenn eingegebene Buchstabe nicht im Wort gibt.
+ * Uberprüft ob die Anzahl der versuche nicht mehr als 6. Wenn nicht - GameOver.
+ */
+const hangmanDraw = function(){
+    if(counter > 6){
+        Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + versuche, "Gesuchtes Wort war: " + randomWord);
+    }
+
+    hanger.children[counter].classList.remove("dn");
+    counter++;
+}
+
+/**
+ * Checkt ob alle Buchstaben "Guesst" wurden. if has class "dn". Reload page if win.
+ */
+const winCheck = function(){
+    for(let i of letters)
+    {
+        if(i.firstChild.classList.contains('dn')){
+            isWin = false;
+            return;
+        }
+    }
+
+    isWin = true;
+
+    Help.drawMsg(main, "New game", "Glückwunsh!", "Anzahl der Versuche: " + versuche , "Gesuchtes Wort war: " + randomWord);
+}
+const guessButtonEvent = (letter) =>{
+
+    existsLetterOpen(letter);
+
+    for(let i in randomWord){
+        if(randomWord[i] === letter){
+            letters[i].firstChild.classList.remove('dn');
+            isGuess = true;
+        }
+    }
+
+    for(let i = 0; i < alphabet.childElementCount; i++){
+        if (alphabet.children[i].firstChild.textContent === letter){
+            alphabet.children[i].firstChild.classList.add('cross');
+        }
+    }
+
+
+
+    ++versuche;
+
+    winCheck();
+
+    if (!isGuess){
+        hangmanDraw();
+    };
+
+    isGuess = false;
+};
 newGamebtn.addEventListener('click', () =>{
     user.newGame();
 });
@@ -285,23 +357,15 @@ main.addEventListener('click', (e) => {
 });
 
 
-/* может мне это совсем не нужно и нужно будет перенести на контроллер*/ 
-// const newUserToDB = function () {
+    console.log("Начало вставки в дб");
 
-//     console.log("Начало вставки в дб");
-//     // const username = prompt();
-//     // const totalScore = prompt();
-//     // const longestWord = prompt();
+    const totalScore = 245;
+    const longestWord = 4;
 
-//     const username = "Labuda";
-//     const totalScore = 245;
-//     const longestWord = 4;
-
-//     const data = {
-//         username,
-//         totalScore,
-//         longestWord
-//     }
+    const data = {
+        totalScore,
+        longestWord
+    }
 
 
 //     fetch('/Hangman/InsertDataToHangman', {

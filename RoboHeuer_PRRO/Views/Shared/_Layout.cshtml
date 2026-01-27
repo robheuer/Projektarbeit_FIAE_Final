@@ -31,6 +31,12 @@
                     <li>
                         <a asp-area="" asp-controller="Dice" asp-action="DiceRol">Dice</a>
                     </li>
+                    <li>
+                        <a asp-area="" asp-controller="Home" asp-action="UserDataSenden">Neuer User</a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-controller="Home" asp-action="ShowScoreboard">Scoreboard</a>
+                    </li>
                 </ul>
             </div>
         </nav>
@@ -41,6 +47,8 @@
     <footer>
         <p>IT-Akademie Dr. Heuer GmbH</p>
     </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @* <script src="~/js/HelpFunctions.js" asp-append-version="true" type="module"></script> *@
 

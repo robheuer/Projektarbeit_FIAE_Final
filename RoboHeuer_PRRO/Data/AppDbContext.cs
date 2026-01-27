@@ -17,7 +17,10 @@ public partial class AppDbContext : DbContext
     {
     }
 
+    public virtual DbSet<Efmigrationshistory> Efmigrationshistories { get; set; }
+
     public virtual DbSet<Karten> Kartens { get; set; }
+
 
     public virtual DbSet<ScoreBlackjack> ScoreBlackjacks { get; set; }
 
@@ -36,36 +39,43 @@ public partial class AppDbContext : DbContext
             .UseCollation("utf8mb4_0900_ai_ci")
             .HasCharSet("utf8mb4");
 
+        modelBuilder.Entity<Efmigrationshistory>(entity =>
+        {
+            entity.HasKey(e => e.MigrationId).HasName("PRIMARY");
+        });
+
         modelBuilder.Entity<Karten>(entity =>
         {
             entity.HasKey(e => e.KartenId).HasName("PRIMARY");
         });
 
+
+
         modelBuilder.Entity<ScoreBlackjack>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
-            entity.HasOne(d => d.User).WithMany(p => p.ScoreBlackjacks)
+            entity.HasOne(d => d.UserNameNavigation).WithMany(p => p.ScoreBlackjacks)
+                .HasPrincipalKey(p => p.UserName)
+                .HasForeignKey(d => d.UserName)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("score_blackjack_ibfk_1");
+                .HasConstraintName("user_name_blackjack");
         });
 
         modelBuilder.Entity<ScoreDice>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
-
-            entity.HasOne(d => d.User).WithMany(p => p.ScoreDices)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("score_dice_ibfk_1");
         });
 
         modelBuilder.Entity<ScoreHangman>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
-            entity.HasOne(d => d.User).WithMany(p => p.ScoreHangmen)
+            entity.HasOne(d => d.UserNameNavigation).WithMany(p => p.ScoreHangmen)
+                .HasPrincipalKey(p => p.UserName)
+                .HasForeignKey(d => d.UserName)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("score_hangman_ibfk_1");
+                .HasConstraintName("user_name_hangman");
         });
 
         modelBuilder.Entity<Usertable>(entity =>

@@ -1,0 +1,69 @@
+﻿using Microsoft.EntityFrameworkCore;
+using RoboHeuer_PRRO.Data;
+using RoboHeuer_PRRO.Interfacess;
+using RoboHeuer_PRRO.Models;
+using Microsoft.Extensions.Caching.Memory;
+
+namespace RoboHeuer_PRRO.Services
+{
+    public class ScoreService : IScore
+    {
+        private readonly AppDbContext _context;
+        private readonly IUser _user;
+        private readonly IMemoryCache _memory;
+        public ScoreService(AppDbContext context, IUser user, IMemoryCache memory) 
+        {
+            _context = context;
+            _user = user;
+            _memory = memory;
+        }
+        public async Task PutScore(ScoreDiceDto scoreDice)
+        {
+            string currentUser = _memory.Get("CurrentUser").ToString();
+            var userDice = await _context.ScoreDices
+               .FirstOrDefaultAsync(u => u.UserName == currentUser);
+
+            var entity = new ScoreDice
+            {
+                UserName = currentUser,
+                Win = 0,
+                Lose = 0,
+                TotalUserscore = scoreDice.TotalUserscore
+
+            };
+            Console.WriteLine($"------------------------------------ current before insert to db");
+
+            if (userDice == null)
+            {
+                CheckWinnerState(scoreDice.Win, entity);
+
+                _context.ScoreDices.Add(entity);
+
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                var scoreDicesEntity = await _context.ScoreDices.FirstOrDefaultAsync(s => s.UserName == currentUser);
+                CheckWinnerState(scoreDice.Win, scoreDicesEntity);
+
+                scoreDicesEntity.TotalUserscore += scoreDice.TotalUserscore;
+
+                await _context.SaveChangesAsync();
+            }
+        }
+        public void CheckWinnerState(int winnerState, ScoreDice x)
+        {
+            switch (winnerState)
+            {
+                case 0:
+                    x.Lose++;
+                    break;
+                case 1:
+                    x.Win++;
+                    break;
+                case 2:
+                    break;
+            }
+        }
+    }
+}

@@ -7,15 +7,16 @@ using Microsoft.EntityFrameworkCore;
 namespace RoboHeuer_PRRO.Models;
 
 [Table("score_dice")]
-[Index("UserId", Name = "user_id")]
+[Index("Id", Name = "id_UNIQUE", IsUnique = true)]
 public partial class ScoreDice
 {
     [Key]
     [Column("id")]
-    public uint Id { get; set; }
+    public int Id { get; set; }
 
-    [Column("user_id")]
-    public uint UserId { get; set; }
+    [Column("user_name")]
+    [StringLength(50)]
+    public string UserName { get; set; } = null!;
 
     [Column("win")]
     public int? Win { get; set; }
@@ -23,7 +24,6 @@ public partial class ScoreDice
     [Column("lose")]
     public int? Lose { get; set; }
 
-    [ForeignKey("UserId")]
-    [InverseProperty("ScoreDices")]
-    public virtual Usertable User { get; set; } = null!;
+    [Column("total_user_score")]
+    public int? TotalUserscore { get; set; }
 }
