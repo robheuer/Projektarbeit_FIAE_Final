@@ -7,7 +7,6 @@ namespace RoboHeuer_PRRO.Interfacess
     {
         public Task PutScore(ScoreDiceDto scoreDice); 
         public Task PutScore(ScoreBlackjackDto scoreBlackjack);
-   
-
+        public Task PutScore(ScoreHangmanDto scoreHangman);
     }
 }

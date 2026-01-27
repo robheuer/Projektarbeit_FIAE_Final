@@ -85,7 +85,47 @@ namespace RoboHeuer_PRRO.Services
                 await _context.SaveChangesAsync();
             }
         }
+        public async Task PutScore(ScoreHangmanDto scoreHangman)
+        {
+            string currentUser = _memory.Get("CurrentUser").ToString();
 
+            Console.WriteLine("ScoreService: ----------------------------------------- " + currentUser);
+
+            var userHangman = await _context.ScoreHangmen
+               .FirstOrDefaultAsync(u => u.UserName == currentUser);
+        
+            Console.WriteLine($"ScoreService: ------------------------------------ current before insert to db");
+
+            if (userHangman == null)
+            {
+                Console.WriteLine($"ScoreService: ------------------------------------ User NOT exists");
+
+                var entity = new ScoreHangman
+                {
+                    UserName = currentUser,
+                    Win = 0,
+                    Lose = 0,
+                };  
+
+                CheckWinnerState(scoreHangman.Win, entity);
+
+                _context.ScoreHangmen.Add(entity);
+
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                Console.WriteLine("ScoreService: --------------------------- User exists");
+
+                var scoreHangmanEntity = await _context.ScoreHangmen.FirstOrDefaultAsync(s => s.UserName == currentUser);
+
+                Console.WriteLine("ScoreService: --------------------------- Response from database currentUser: " + scoreHangmanEntity);
+
+                CheckWinnerState(scoreHangman.Win, scoreHangmanEntity);
+
+                await _context.SaveChangesAsync();
+            }
+        }
         
         public void CheckWinnerState(int winnerState, ScoreDice x)
         {
@@ -112,6 +152,19 @@ namespace RoboHeuer_PRRO.Services
                     x.Win++;
                     break;
                 default:
+                    break;
+            }
+        }
+        public void CheckWinnerState(int winnerState, ScoreHangman x)
+        {
+            switch (winnerState)
+            {
+
+                case 1:
+                    x.Win++;
+                    break;
+                default:
+                    x.Lose++;
                     break;
             }
         }
