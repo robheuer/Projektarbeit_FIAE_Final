@@ -1,10 +1,35 @@
-﻿@model string
+﻿@model RoboHeuer_PRRO.Models.Usertable;
 
 @{
-    ViewData["Title"] = "Home Page";
+	ViewData["Title"] = "Startseite";
+	var form = Html.BeginForm("Add", "User", FormMethod.Post);
+}
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+		<link rel="stylesheet" href="~/css/startseite.css" />
+		<script src="~/js/startseite.js" type="module"></script>
+	}
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome @Model</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+
+
+@using (form)
+
+{
+
+	<div class="willkommen">
+		<h1>Willkommen!</h1>
+	<div class="list-group">
+		@*@Html.ValidationMessageFor(m => m.UserName)*@
+		@Html.EditorForModel()
+		<button type="submit" class="btn-primary" id="zufall">Name generieren</button>
+		<button type="submit" class="btn btn-primary">Auf geht's!</button>
+	</div>
+	</div>
+
+}
+
+
+
+	
