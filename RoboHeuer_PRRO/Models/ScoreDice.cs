@@ -24,6 +24,6 @@ public partial class ScoreDice
     [Column("lose")]
     public int? Lose { get; set; }
 
-    [Column("total_userscore")]
+    [Column("total_user_score")]
     public int? TotalUserscore { get; set; }
 }
