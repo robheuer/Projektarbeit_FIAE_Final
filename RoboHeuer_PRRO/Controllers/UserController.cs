@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using RoboHeuer_PRRO.Data;
@@ -37,35 +38,35 @@ namespace RoboHeuer_PRRO.Controllers
             {
                 return View(user);
             }
-            else
+
+            bool userExists = await _context.Usertables.AnyAsync
+                (u => u.UserName == user.UserName);
+
+            if (userExists)
             {
-                Console.WriteLine(user + " was?");
-
-                bool userExists = await _context.Usertables.AnyAsync
-                    (u => u.UserName == user.UserName);
-
-                if (userExists)
-                {
-                    //return View("~/Views/Home/UserDataSenden.cshtml");
-                    return PartialView("~/Views/Home/SameUser.cshtml",user);
-                }
-                else
-                {
-                    _context.Usertables.Add(user);
-                    //_user.User = user.UserName;
-
-                    _myCache.Set("CurrentUser", user.UserName);
-
-                    Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
-
-                    await _context.SaveChangesAsync();
-
-                    return View("~/Views/Home/Index.cshtml", _myCache.Get("CurrentUser"));
-                }
+                //return View("~/Views/Home/UserDataSenden.cshtml");
+                return PartialView("~/Views/Home/SameUser.cshtml", user);
             }
+
+            Console.WriteLine("UserAction Add: ------------------------- User NOT exists: " + user.UserName);
+
+            _context.Usertables.Add(user);
+            //_user.User = user.UserName;
+
+            _myCache.Set("CurrentUser", user.UserName);
+
+            Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
+
+            await _context.SaveChangesAsync();
+
+
+            //getting user id from new user from tabel
+            var getTmpUser = _context.Usertables.FirstOrDefault(u => u.UserName == user.UserName);
+            Console.WriteLine("UserAction Add: ------------------------- New User id: " + getTmpUser.UserId);
+            _myCache.Set("CurrentUserId", getTmpUser.UserId);
+
+
+            return View("~/Views/Home/Index.cshtml", _myCache.Get("CurrentUser"));
         }
-
-        
-
     }
 }
