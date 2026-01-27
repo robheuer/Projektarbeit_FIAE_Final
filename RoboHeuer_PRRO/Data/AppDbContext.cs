@@ -21,7 +21,6 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<Karten> Kartens { get; set; }
 
-    public virtual DbSet<Score> Scores { get; set; }
 
     public virtual DbSet<ScoreBlackjack> ScoreBlackjacks { get; set; }
 
@@ -50,10 +49,7 @@ public partial class AppDbContext : DbContext
             entity.HasKey(e => e.KartenId).HasName("PRIMARY");
         });
 
-        modelBuilder.Entity<Score>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PRIMARY");
-        });
+
 
         modelBuilder.Entity<ScoreBlackjack>(entity =>
         {
