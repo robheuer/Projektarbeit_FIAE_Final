@@ -27,7 +27,8 @@ public partial class Usertable
     [StringLength(50)]
     [UIHint("Email")]
     [Display(Name = "E-Mail", Prompt = "optional")]
-    [RegularExpression(@"^[a-zA-Z0-9]{20,}@[a-zA-Z0-9]+\.[a-zA-Z]+$", ErrorMessage = "Ungültige E-Mail")]
+    //^[a-zA-Z0-9._]+@[a-zA-Z0-9._]+\.[a-zA-Z]+$
+    [RegularExpression(@"^[a-zA-Z0-9._]+@[a-zA-Z0-9._]+\.[a-zA-Z]+$", ErrorMessage = "Ungültige E-Mail")]
     public string? Email { get; set; }
 
     [InverseProperty("UserNameNavigation")]
