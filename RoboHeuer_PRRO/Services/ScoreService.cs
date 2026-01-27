@@ -17,7 +17,40 @@ namespace RoboHeuer_PRRO.Services
             _user = user;
             _memory = memory;
         }
+        public async Task PutScore(ScoreBlackjackDto scoreBlackjack)
+        {
+            string currentId = _memory.Get("CurrentUser").ToString();
+            Console.WriteLine("----------------------------------------- " + currentId);
 
+            var userBlackjack = await _context.ScoreBlackjacks
+               .FirstOrDefaultAsync(u => u.UserName == currentId);
+
+            var entity = new ScoreBlackjack
+            {
+                UserName = currentId,
+                Win = 0,
+                Lose = 0,
+
+
+            };
+            Console.WriteLine($"------------------------------------ current before insert to db");
+
+            if (userBlackjack == null)
+            {
+                CheckWinnerState(scoreBlackjack.Win, entity);
+
+                _context.ScoreBlackjacks.Add(entity);
+
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                var scoreBlackjackEntity = await _context.ScoreBlackjacks.FirstOrDefaultAsync(s => s.UserName == currentId);
+                CheckWinnerState(scoreBlackjack.Win, scoreBlackjackEntity);
+
+                await _context.SaveChangesAsync();
+            }
+        }
         public async Task PutScore(ScoreDiceDto scoreDice)
         {
             string currentUser = _memory.Get("CurrentUser").ToString();
@@ -53,41 +86,7 @@ namespace RoboHeuer_PRRO.Services
             }
         }
 
-        public async Task PutScore(ScoreBlackjackDto scoreBlackjack)
-        {
-            string currentId = _memory.Get("CurrentUserId").ToString();
-
-            var userDice = await _context.ScoreBlackjacks
-               .FirstOrDefaultAsync(u => u.UserName == currentId);
-
-            var entity = new ScoreBlackjack
-            {
-                UserName = currentId,
-                Win = 0,
-                Lose = 0,
-                
-
-            };
-            Console.WriteLine($"------------------------------------ current before insert to db");
-
-            /*if (userDice == null)
-            {
-                CheckWinnerState(ScoreBlackjack.Win, entity);
-
-                _context.ScoreDices.Add(entity);
-
-                await _context.SaveChangesAsync();
-            }
-            else
-            {
-                var scoreDicesEntity = await _context.ScoreDices.FirstOrDefaultAsync(s => s.UserName == currentUser);
-                CheckWinnerState(ScoreBlackjack.Win, scoreDicesEntity);
-
-                scoreDicesEntity.TotalUserscore += scoreDice.TotalUserscore;
-
-                await _context.SaveChangesAsync();
-            }*/
-        }
+        
         public void CheckWinnerState(int winnerState, ScoreDice x)
         {
             switch (winnerState)
@@ -99,6 +98,20 @@ namespace RoboHeuer_PRRO.Services
                     x.Win++;
                     break;
                 case 2:
+                    break;
+            }
+        }
+        public void CheckWinnerState(int winnerState, ScoreBlackjack x)
+        {
+            switch (winnerState)
+            {
+                case 0:
+                    x.Lose++;
+                    break;
+                case 1:
+                    x.Win++;
+                    break;
+                default:
                     break;
             }
         }

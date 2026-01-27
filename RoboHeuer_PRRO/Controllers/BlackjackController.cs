@@ -2,16 +2,19 @@
 using Microsoft.EntityFrameworkCore;
 using RoboHeuer_PRRO.Models;
 using RoboHeuer_PRRO.Data;
+using RoboHeuer_PRRO.Interfacess;
 namespace RoboHeuer_PRRO.Controllers
 {
     public class BlackjackController : Controller
     {
         private readonly ILogger<BlackjackController> _logger;
         private readonly AppDbContext _context;
-        public BlackjackController(ILogger<BlackjackController> logger, AppDbContext context)
+        private readonly IScore _score;
+        public BlackjackController(ILogger<BlackjackController> logger, AppDbContext context, IScore score)
         {
             _logger = logger;
             _context = context;
+            _score = score;
         }
 
         [HttpPost]
@@ -74,6 +77,14 @@ namespace RoboHeuer_PRRO.Controllers
         }
         public IActionResult blackjack() { 
             return View();
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<ScoreBlackjack>> PostScore(ScoreBlackjackDto scoreBlackjack)
+        {
+            Console.WriteLine("-------------------------------------------------test");
+            await _score.PutScore(scoreBlackjack);
+            return BadRequest();
         }
     }
 }

@@ -317,7 +317,8 @@ button3.addEventListener('click', async () => {
         grid1.appendChild(sumdiv);
         if (sum1 > sum && sum1 < 21 && sum < 21) {
             //setTimeout(() => {
-                help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1 );
+            help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
+            sendscore(0);
                 //alert("du hast Verloren " + sum);
                 //clearList();
             //}, 100)
@@ -435,6 +436,7 @@ const lose_win = function () {
             //setTimeout(() => {
                 //alert("du hast Verloren " + sum);
             help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
+            sendscore(0);
                 //clearList();
             //}, 100)
             //setTimeout(reload, 5000);
@@ -462,6 +464,7 @@ const lose_win2 = function () {
         if (sum1 > 21 && sum <= 21 /*|| sum > sum1 && sum < 21*/) {
             //setTimeout(() => {
             help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
+            sendscore(1);
                 //alert("du hast Gewonnen " + sum);
                 //clearList();
             //}, 100)
@@ -473,6 +476,7 @@ const lose_win3 = function () {
     if (sum < 21 && sum1 > 21) {
         //setTimeout(() => {
         help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
+        sendscore(1);
             //alert("du hast Gewonnen " + sum);
           //  clearList();
         //}, 100)
@@ -481,6 +485,7 @@ const lose_win3 = function () {
     else if (sum > 21) {
         //setTimeout(() => {
         help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
+        sendscore(0);
             //alert("du hast Verloren " + sum);
           //  clearList();
         //}, 100)
@@ -488,13 +493,11 @@ const lose_win3 = function () {
     }
 }
 const sendscore = function (winnerState) {
-    const data = {
-        
+    const data = {       
         win: winnerState,
-        
     };
 
-    fetch("/api/ScoreDices", {
+    fetch("/Blackjack/PostScore", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
