@@ -51,8 +51,6 @@ namespace RoboHeuer_PRRO.Services
                 await _context.SaveChangesAsync();
             }
         }
-<<<<<<< HEAD
-=======
         public async Task PutScore(ScoreHangmanDto scoreHangman)
         {
             string currentUser = _memory.Get("CurrentUser").ToString();
@@ -95,7 +93,6 @@ namespace RoboHeuer_PRRO.Services
             }
         }
         
->>>>>>> Develop
         public void CheckWinnerState(int winnerState, ScoreDice x)
         {
             switch (winnerState)
@@ -110,8 +107,6 @@ namespace RoboHeuer_PRRO.Services
                     break;
             }
         }
-<<<<<<< HEAD
-=======
         public void CheckWinnerState(int winnerState, ScoreBlackjack x)
         {
             switch (winnerState)
@@ -139,6 +134,5 @@ namespace RoboHeuer_PRRO.Services
                     break;
             }
         }
->>>>>>> Develop
     }
 }
