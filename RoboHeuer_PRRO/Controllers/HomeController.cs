@@ -1,16 +1,26 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using RoboHeuer_PRRO.Models;
+using RoboHeuer_PRRO.Services;
 
 namespace RoboHeuer_PRRO.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly ScoreboardService _scoreboardService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, ScoreboardService scoreboardService)
         {
             _logger = logger;
+            _scoreboardService = scoreboardService;
+        }
+
+        public async Task<ActionResult> ShowScoreboard()
+        {
+            var result = await _scoreboardService.PrintScoreboard();
+
+            return View(result);
         }
 
         public IActionResult UserDataSenden()

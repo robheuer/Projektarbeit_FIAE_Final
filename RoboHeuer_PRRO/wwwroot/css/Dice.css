@@ -74,5 +74,11 @@ h1 {
     border: 0px;
 }
 
+#ausgabe p,
+#ausgabe2 p{
+    font-size: 30px;
+    /*font-weight: bold;*/
+}
+
    
    
