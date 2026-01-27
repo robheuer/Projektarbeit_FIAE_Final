@@ -164,6 +164,27 @@ class currentUser{
 
         }
     }
+    sendScore(winnerState){
+        const data = {       
+            win: winnerState,
+        };
+
+        fetch("/Hangman/PostScore", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(async res => {
+            console.log("Status:", res.status);
+            const text = await res.text();
+            console.log("Response:", text);
+
+            if (!res.ok) throw new Error("Fehler beim Speichern");
+            return JSON.parse(text);
+        })
+        .then(result => console.log("Gespeichert:", result))
+        .catch(err => console.error(err)); 
+    }
 
     guessButtonEvent(letter){
  
@@ -280,6 +301,8 @@ function existsLetterOpen(letter){
  */
 const hangmanDraw = function(){
     if(counter > 6){
+        user.sendScore(0);
+
         Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + versuche, "Gesuchtes Wort war: " + randomWord);
     }
 
@@ -301,6 +324,7 @@ const winCheck = function(){
 
     isWin = true;
 
+    user.sendScore(1);
     Help.drawMsg(main, "New game", "Glückwunsh!", "Anzahl der Versuche: " + versuche , "Gesuchtes Wort war: " + randomWord);
 }
 const guessButtonEvent = (letter) =>{
@@ -355,6 +379,7 @@ main.addEventListener('click', (e) => {
     if (e.target.id === "rmModal")
         newGame();
 });
+<<<<<<< HEAD
 
 
     console.log("Начало вставки в дб");
@@ -382,3 +407,5 @@ main.addEventListener('click', (e) => {
 //     console.log("Конец вставки в дб");
     
 // }
+=======
+>>>>>>> Develop

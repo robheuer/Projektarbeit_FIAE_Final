@@ -18,8 +18,24 @@ public partial class ScoreHangman
     [StringLength(50)]
     public string UserName { get; set; } = null!;
 
-    [Column("score")]
-    public int? Score { get; set; }
+    [Column("win")]
+    public int? Win { get; set; }
+
+    [Column("lose")]
+    public int? Lose { get; set; }
+    
+    [Column("longest_word")]
+    public string? LongestWord { get; set;} 
+
+    [Column("fastest_guess")]
+    public decimal? FastestGuess { get; set;} 
+
+    [Column("win_streak")]
+    public int? WinStreak { get; set;} 
+
+    [Column("total_score")]
+    public int? TotalScore { get; set; }
+
 
     [ForeignKey("UserName")]
     [InverseProperty("ScoreHangmen")]
