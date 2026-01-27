@@ -487,6 +487,31 @@ const lose_win3 = function () {
         //setTimeout(reload, 5000);
     }
 }
+const sendscore = function (winnerState) {
+    const data = {
+        
+        win: winnerState,
+        
+    };
+
+    fetch("/api/ScoreDices", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+        .then(async res => {
+            console.log("Status:", res.status);
+            const text = await res.text();
+            console.log("Response:", text);
+
+            if (!res.ok) throw new Error("Fehler beim Speichern");
+            return JSON.parse(text);
+        })
+        .then(result => console.log("Gespeichert:", result))
+        .catch(err => console.error(err));
+}
+
+
 
 const clearList = function () {
     fetch('/Blackjack/ClearList', {

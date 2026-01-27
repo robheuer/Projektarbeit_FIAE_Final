@@ -43,6 +43,7 @@ namespace RoboHeuer_PRRO.Controllers
 
                 bool userExists = await _context.Usertables.AnyAsync
                     (u => u.UserName == user.UserName);
+               
 
                 if (userExists)
                 {
@@ -55,8 +56,10 @@ namespace RoboHeuer_PRRO.Controllers
                     //_user.User = user.UserName;
 
                     _myCache.Set("CurrentUser", user.UserName);
+                    _context.Usertables.Set("CurrentUserId", _context.Usertables.UserId);
 
                     Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
+                    Console.WriteLine(_myCache.Get("CurrentUserId") + "------------------------ CurrentUserId");
 
                     await _context.SaveChangesAsync();
 
