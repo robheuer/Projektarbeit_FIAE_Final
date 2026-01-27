@@ -16,6 +16,13 @@ namespace RoboHeuer_PRRO.Controllers
             _scoreboardService = scoreboardService;
         }
 
+        public async Task<ActionResult> ScoreboardOf(string scoreboard)
+        {
+            var data = await _scoreboardService.GetBoard(scoreboard);
+
+            return PartialView("_scoreboardResult", data);
+        }
+
         public async Task<ActionResult> ShowScoreboard()
         {
             var result = await _scoreboardService.PrintScoreboard();

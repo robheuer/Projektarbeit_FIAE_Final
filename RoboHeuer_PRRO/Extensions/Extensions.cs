@@ -21,10 +21,36 @@ namespace RoboHeuer_PRRO.Extensions
 
                 var tdName = new TagBuilder("td");
                 tdName.InnerHtml.Append(scoreboardDto.UserName);
-                var tdName2 = new TagBuilder("td");
-                tdName2.InnerHtml.Append(scoreboardDto.TotalUserscore.ToString());
                 row.InnerHtml.AppendHtml(tdName);
-                row.InnerHtml.AppendHtml(tdName2);
+
+
+                if (list != null)
+                {
+                    if (list[0].TotalUserscore != null)
+                    {
+                        var tdUserScore = new TagBuilder("td");
+                        tdUserScore.InnerHtml.Append(scoreboardDto.TotalUserscore.ToString());
+                        row.InnerHtml.AppendHtml(tdUserScore);
+                    }
+                    else if (list[0].Score != null)
+                    {
+                        var tdScore = new TagBuilder("td");
+                        tdScore.InnerHtml.Append(scoreboardDto.Score.ToString());
+                        row.InnerHtml.AppendHtml(tdScore);
+                    }
+
+                    if (list[0].Win != null)
+                    {
+                        var tdWin = new TagBuilder("td");
+                        tdWin.InnerHtml.Append(scoreboardDto.Win.ToString());
+                        row.InnerHtml.AppendHtml(tdWin);
+
+                        var tdLose = new TagBuilder("td");
+                        tdLose.InnerHtml.Append(scoreboardDto.Lose.ToString());
+                        row.InnerHtml.AppendHtml(tdLose);
+                    }
+
+                }
 
                 table.InnerHtml.AppendHtml(row);
             }

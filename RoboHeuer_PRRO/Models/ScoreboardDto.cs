@@ -13,5 +13,7 @@ namespace RoboHeuer_PRRO.Models
         public int? Lose { get; set; }
 
         public int? TotalUserscore { get; set; }
+
+        public int? Score { get; set; }
     }
 }

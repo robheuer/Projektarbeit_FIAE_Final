@@ -6,12 +6,24 @@
 @model List<ScoreboardDto>
 @*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
 
-@foreach(var x in Model)
+    @foreach(var x in Model)
 {
     <p>Name : @x.UserName - Win : @x.Win - Lose:  @x.Lose - Total @x.TotalUserscore</p> 
     
 }
+*@
+@{
+}
+
+<div class="scoreboard">
+    <div class="scoreboardMenu">
+        <a asp-controller="Home" asp-action="ScoreboardOf" asp-route-scoreboard="Dice" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
+        <a asp-controller="Home" asp-action="ScoreboardOf" asp-route-scoreboard="Blackjack" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Blackjack</a>
+        <a asp-controller="Home" asp-action="ScoreboardOf" asp-route-scoreboard="Hangman" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Hangman</a>
+    </div>
+    <div id="scoreboard"></div>
+</div>
+
+<script src="/lib/jquery/dist/jquery.js"></script>
+<script src="/lib/jquery-ajax-unobtrusive/jquery.unobtrusive-ajax.js"></script>
