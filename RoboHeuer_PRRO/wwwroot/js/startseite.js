@@ -106,7 +106,6 @@ let zufall_button = document.getElementById('zufall');
 zufall_button.addEventListener('click', async () => {
     let index = Math.floor(Math.random() * 101);
     let random_number = Math.floor(Math.random() * 1001);
-    let random_name = liste[index] + " " + random_number;
-    let user_form = document.getElementById('UserName');
-    
+    let random_name = liste[index] + "#" + random_number;
+    document.getElementById('UserName').value = random_name; 
 });

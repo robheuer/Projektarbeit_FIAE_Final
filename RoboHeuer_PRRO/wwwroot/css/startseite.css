@@ -1,14 +1,16 @@
 ﻿.willkommen {
     width: 450px;
-    height: 500px;
+    height: 550px;
     background-color: rgba(255, 255, 255, 0.7);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-content: center;
+    align-items: center;
     text-align: center;
-    margin: 50px;
+    margin-left: 120px;
     border-radius: 15px;
+    gap: 30px;
 }
 
 main {
@@ -16,37 +18,60 @@ main {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    align-content: center;
 }
 
 .list-group {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
     input
-    {
-        border-radius: 20px;
-        padding-left: 5px;
-        height: 50px;
-        width: 350px;
-        font-size: 25px;
-    }
+{
+    border-radius: 50px;
+    padding-left: 30px;
+    height: 80px;
+    width: 350px;
+    font-size: 25px;
+    background-color: #F8E7E7;
+    border:2px solid #BA2B2A;
+}
 }
 
 label {
     font-size: 25px;
 }
 .btn-primary {
-    margin-top: 25px;
-    height: 50px;
+    height: 80px;
     width: 350px;
     display: inline-flex;
     align-items: center;
     text-align: center;
-    justify-content: center
+    justify-content: center;
+    border-radius: 50px;
+
 }
 
-#UserName-error {
+#UserName-error, #Email-error {
     font-size: 20px;
+    color: red;
     display: block;
+    position: absolute;
+    padding-left: 50px;
 }
 
-h1 {
-    padding-bottom: 30px;
+.editor-label {
+    display: none;
+}
+.navbar {
+    display: none;
+}
+header {
+    position: absolute;
+    z-index: 100;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.39);
+}
+
+body {
+    grid-template-rows: 1fr 100px;
 }

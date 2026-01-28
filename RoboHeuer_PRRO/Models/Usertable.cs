@@ -18,8 +18,8 @@ public partial class Usertable
     public int UserId { get; set; }
 
     [Required]
-    [Remote(action: "CheckUserName", controller: "User")]
-    [Display(Name = "User", Prompt = "Username")]
+    [Remote(action: "CheckUserName", controller: "User", ErrorMessage = "User ungültig")]
+    [Display(Name = " ", Prompt = "Username")]
     [Column("user_name")]
     [StringLength(50)]
     public string UserName { get; set; } = null!;
@@ -27,7 +27,7 @@ public partial class Usertable
     [Column("email")]
     [StringLength(50)]
     [UIHint("Email")]
-    [Display(Name = "E-Mail", Prompt = "E-mail:(optional)")]
+    [Display(Name = " ", Prompt = "E-mail (optional)")]
     //^[a-zA-Z0-9._]+@[a-zA-Z0-9._]+\.[a-zA-Z]+$
     [RegularExpression(@"^[a-zA-Z0-9._]+@[a-zA-Z0-9._]+\.[a-zA-Z]+$", ErrorMessage = "Ungültige E-Mail")]
     public string? Email { get; set; }
