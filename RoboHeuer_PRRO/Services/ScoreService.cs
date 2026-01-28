@@ -91,7 +91,9 @@ namespace RoboHeuer_PRRO.Services
         public async Task PutScore(ScoreHangmanDto scoreHangman)
         {
 
-            Console.WriteLine("ScoreService: ------------------------------------ WinnerState: " + scoreHangman.WinnerState);
+            Console.WriteLine("ScoreService - start: ------------------------------------ WinnerState: " + scoreHangman.WinnerState);
+            Console.WriteLine("ScoreService - start: ------------------------------------ Word: " + scoreHangman.Word);
+
 
             string currentUser = _memory.Get("CurrentUser").ToString();
 

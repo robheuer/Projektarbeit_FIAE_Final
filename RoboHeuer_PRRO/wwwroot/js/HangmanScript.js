@@ -164,32 +164,6 @@ class currentUser{
 
         }
     }
-    sendScore(winnerState){
-        const data = {       
-            WinnerState: winnerState,
-        };
-
-        console.log("Type of winnerstate: " + typeof data.WinnerState + " - " + data.WinnerState);
-
-        alert();
-
-
-        fetch("/Hangman/PostScore", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
-        })
-        .then(async res => {
-            console.log("Status:", res.status);
-            const text = await res.text();
-            console.log("Response:", text);
-
-            if (!res.ok) throw new Error("Fehler beim Speichern");
-            return JSON.parse(text);
-        })
-        .then(result => console.log("Gespeichert:", result))
-        .catch(err => console.error(err)); 
-    }
 
     guessButtonEvent(letter){
  
@@ -221,7 +195,33 @@ class currentUser{
 
     //------------------------ public metoden ende ----------------------------//
 
+    #sendScore(winnerState){
+        const data = {       
+            WinnerState: winnerState,
+            Word: this.#randomWord
+        };
 
+        console.log("Type of winnerstate: " + typeof data.WinnerState + " - " + data.WinnerState + " Word: " + data.Word );
+
+        alert();
+
+
+        fetch("/Hangman/PostScore", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(async res => {
+            console.log("Status:", res.status);
+            const text = await res.text();
+            console.log("Response:", text);
+
+            if (!res.ok) throw new Error("Fehler beim Speichern");
+            return JSON.parse(text);
+        })
+        .then(result => console.log("Gespeichert:", result))
+        .catch(err => console.error(err)); 
+    }
     /**
     * Mallt ein teil fon Hangman wenn eingegebene Buchstabe nicht im Wort gibt.
     * Uberprüft ob die Anzahl der versuche nicht mehr als 6. Wenn nicht - GameOver.
@@ -231,7 +231,7 @@ class currentUser{
 
             console.log("Lose. score will be sent");
 
-            user.sendScore(0);
+            user.#sendScore(0);
 
             Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + this.#versuche, "Gesuchtes Wort war: " + this.#randomWord);
         }
@@ -265,7 +265,7 @@ class currentUser{
 
         alert("scoresend win");
 
-        user.sendScore(1);
+        user.#sendScore(1);
 
         this.#isWin = true;
 
@@ -290,49 +290,6 @@ window.newGame = function(){
     user.newGame(); 
 }
 
-/**
- * Öffnet eine Buchstabe die übergeben wird im block "Word" 
- * @param {char} letter - letter as text.
- */
-function existsLetterOpen(letter){
-    for(let i = 0; i < alphabet.childElementCount; i++){
-        if (alphabet.children[i].firstChild.textContent === letter){
-            alphabet.children[i].firstChild.classList.add('cross');
-
-        }
-    }
-
-}
-
-const guessButtonEvent = (letter) =>{
-
-    existsLetterOpen(letter);
-
-    for(let i in randomWord){
-        if(randomWord[i] === letter){
-            letters[i].firstChild.classList.remove('dn');
-            isGuess = true;
-        }
-    }
-
-    for(let i = 0; i < alphabet.childElementCount; i++){
-        if (alphabet.children[i].firstChild.textContent === letter){
-            alphabet.children[i].firstChild.classList.add('cross');
-        }
-    }
-
-
-
-    ++versuche;
-
-    winCheck();
-
-    if (!isGuess){
-        hangmanDraw();
-    };
-
-    isGuess = false;
-};
 newGamebtn.addEventListener('click', () =>{
     user.newGame();
 });
