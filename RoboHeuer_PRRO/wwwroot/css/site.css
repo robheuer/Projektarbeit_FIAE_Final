@@ -152,3 +152,9 @@ footer{
     left: calc(50% - 15vw);
     top: calc(50% - 15vh);
 }
+.table 
+{
+    color :orangered;
+    font-size :larger;
+    
+}
