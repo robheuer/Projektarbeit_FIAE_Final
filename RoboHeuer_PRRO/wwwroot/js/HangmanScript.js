@@ -56,7 +56,7 @@ window.addEventListener("click", () => {
     navigator.sendBeacon("/Hangman/BeforeLeave", blob);
 });
 */
-window.onbeforeunload = () => {
+/*window.onbeforeunload = () => {
     const data = {
         value: "строка, которую нужно сохранить"
     };
@@ -67,7 +67,7 @@ window.onbeforeunload = () => {
     );
 
     navigator.sendBeacon("/Hangman/BeforeLeave", blob);
-}
+}*/
 
 // должно перенестись на сервер и прилетать от него.
 /**
@@ -165,12 +165,14 @@ class currentUser{
         }
     }
     sendScore(winnerState){
-        
-        console.log("WinnerState wird geschickt");
-
         const data = {       
-            win: winnerState,
+            WinnerState: winnerState,
         };
+
+        console.log("Type of winnerstate: " + typeof data.WinnerState + " - " + data.WinnerState);
+
+        alert();
+
 
         fetch("/Hangman/PostScore", {
             method: "POST",
@@ -226,12 +228,11 @@ class currentUser{
     */
     #hangmanDraw(){
         if(this.#counter > 6){
-            // alert("GameOver\nDas Wort war: " + randomWord + ".\nGl next time.");
-            // setTimeout(() => {
-            //     window.location.reload();
-            // }, 2000);
 
-            // p.textContent = "Anzahl der Versuche: " + versuche + "\n\n" + "Gesuchtes Wort war: " + randomWord; 
+            console.log("Lose. score will be sent");
+
+            user.sendScore(0);
+
             Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + this.#versuche, "Gesuchtes Wort war: " + this.#randomWord);
         }
 
@@ -261,6 +262,10 @@ class currentUser{
                 return;
             }
         }
+
+        alert("scoresend win");
+
+        user.sendScore(1);
 
         this.#isWin = true;
 
@@ -298,38 +303,7 @@ function existsLetterOpen(letter){
     }
 
 }
-/**
- * Mallt ein teil fon Hangman wenn eingegebene Buchstabe nicht im Wort gibt.
- * Uberprüft ob die Anzahl der versuche nicht mehr als 6. Wenn nicht - GameOver.
- */
-const hangmanDraw = function(){
-    if(counter > 6){
-        user.sendScore(0);
 
-        Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + versuche, "Gesuchtes Wort war: " + randomWord);
-    }
-
-    hanger.children[counter].classList.remove("dn");
-    counter++;
-}
-
-/**
- * Checkt ob alle Buchstaben "Guesst" wurden. if has class "dn". Reload page if win.
- */
-const winCheck = function(){
-    for(let i of letters)
-    {
-        if(i.firstChild.classList.contains('dn')){
-            isWin = false;
-            return;
-        }
-    }
-
-    isWin = true;
-
-    user.sendScore(1);
-    Help.drawMsg(main, "New game", "Glückwunsh!", "Anzahl der Versuche: " + versuche , "Gesuchtes Wort war: " + randomWord);
-}
 const guessButtonEvent = (letter) =>{
 
     existsLetterOpen(letter);

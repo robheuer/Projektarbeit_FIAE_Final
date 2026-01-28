@@ -19,7 +19,10 @@ namespace RoboHeuer_PRRO.Services
         }       
         public async Task PutScore(ScoreDiceDto scoreDice)
         {
+            Console.WriteLine("ScoreService: ------------------------------------ WinnerState: " + scoreDice.Win);
+
             string currentUser = _memory.Get("CurrentUser").ToString();
+
             var userDice = await _context.ScoreDices
                .FirstOrDefaultAsync(u => u.UserName == currentUser);
 
@@ -85,9 +88,11 @@ namespace RoboHeuer_PRRO.Services
                 await _context.SaveChangesAsync();
             }
         }
-        
         public async Task PutScore(ScoreHangmanDto scoreHangman)
         {
+
+            Console.WriteLine("ScoreService: ------------------------------------ WinnerState: " + scoreHangman.WinnerState);
+
             string currentUser = _memory.Get("CurrentUser").ToString();
 
             Console.WriteLine("ScoreService: ----------------------------------------- " + currentUser);
@@ -108,7 +113,7 @@ namespace RoboHeuer_PRRO.Services
                     Lose = 0,
                 };  
 
-                CheckWinnerState(scoreHangman.Win, entity);
+                CheckWinnerState(scoreHangman.WinnerState, entity);
 
                 _context.ScoreHangmen.Add(entity);
 
@@ -122,7 +127,7 @@ namespace RoboHeuer_PRRO.Services
 
                 Console.WriteLine("ScoreService: --------------------------- Response from database currentUser: " + scoreHangmanEntity);
 
-                CheckWinnerState(scoreHangman.Win, scoreHangmanEntity);
+                CheckWinnerState(scoreHangman.WinnerState, scoreHangmanEntity);
 
                 await _context.SaveChangesAsync();
             }
@@ -160,12 +165,13 @@ namespace RoboHeuer_PRRO.Services
         {
             switch (winnerState)
             {
-
-                case 1:
-                    x.Win++;
-                    break;
-                default:
+                case 0:
+                    Console.WriteLine("ScoreService - CheckWinnerState: --------------------- Winerstate is - 0. LOSE");
                     x.Lose++;
+                    break;
+                case 1:
+                    Console.WriteLine("ScoreService: - CheckWinnerState: --------------------- Winerstate is - 1. WIN");
+                    x.Win++;
                     break;
             }
         }

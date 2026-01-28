@@ -2,6 +2,9 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using RoboHeuer_PRRO.Interfacess;
 using RoboHeuer_PRRO.Models;
+using System.Text.Json;
+using Humanizer;
+
 
 namespace RoboHeuer_PRRO.Controllers
 {
@@ -21,9 +24,8 @@ namespace RoboHeuer_PRRO.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<ScoreHangman>> PostScore(ScoreHangmanDto ScoreHangman)
+        public async Task<ActionResult<ScoreHangman>> PostScore([FromBody] ScoreHangmanDto ScoreHangman)
         {
-            Console.WriteLine("-------------------------------------------------test");
             await _score.PutScore(ScoreHangman);
             return BadRequest();
         }
