@@ -18,11 +18,11 @@
 
 <div class="scoreboard">
     <div class="scoreboardMenu">
-        <a asp-controller="Home" asp-action="ScoreboardOf" asp-route-scoreboard="Dice" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
+        <a asp-controller="Home" asp-action="SortBoard" asp-route-scoreboard="Dice" asp-route-property="Username" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
         <a asp-controller="Home" asp-action="ScoreboardOf" asp-route-scoreboard="Blackjack" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Blackjack</a>
         <a asp-controller="Home" asp-action="ScoreboardOf" asp-route-scoreboard="Hangman" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Hangman</a>
     </div>
-    <div id="scoreboard"></div>
+    <div id="scoreboard" class="scoreboard"></div>
 </div>
 
 <script src="/lib/jquery/dist/jquery.js"></script>

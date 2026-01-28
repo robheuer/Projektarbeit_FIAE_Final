@@ -21,8 +21,26 @@ namespace RoboHeuer_PRRO.Controllers
         }
         public async Task<ActionResult> SortBoard(string scoreboard, string property)
         {
+            ViewBag.currentScoreboard = scoreboard;
+
+            if(_memoryCache.Get("ScoreboardList") != null)
+            {
+                return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
+            }
+
+            
+                _memoryCache.Set("ScoreboardList", await _scoreboardService.GetBoard(scoreboard));
+                return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
+
+            /*
             var data = await _scoreboardService.SortBoards(scoreboard, property);
-            var dat = _memoryCache.Get("ScoreboardList");
+            if(data == null)
+            {
+                data = await _scoreboardService.GetBoard(scoreboard);
+            }
+            
+            
+            //var dat = _memoryCache.Get("ScoreboardList");
 
             if(scoreboard == "Dice")
             {
@@ -32,8 +50,8 @@ namespace RoboHeuer_PRRO.Controllers
             {
                 return PartialView("_scoreboardResultBlackjack", data);
             }
-
-            return NoContent();
+            */
+            
 
                 
         }

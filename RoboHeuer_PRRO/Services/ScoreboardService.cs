@@ -18,23 +18,24 @@ namespace RoboHeuer_PRRO.Services
             _context = context;
             _memory = memory;
         }
-
         public async Task<List<ScoreboardDto>> SortBoards(string board, string property)
         {
             var original = _memory.Get("ScoreboardList") as List<ScoreboardDto> ?? new List<ScoreboardDto>();
             var scoreboard = original.ToList();
 
-            if(board == "Dice") { 
+            if (board == "Dice")
+            {
                 scoreboard = property switch
                 {
                     "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
-                     "Win" => scoreboard.OrderByDescending(x => x.Win).ToList(),
-                     "Lose" => scoreboard.OrderByDescending(x => x.Lose).ToList(),
+                    "Win" => scoreboard.OrderByDescending(x => x.Win).ToList(),
+                    "Lose" => scoreboard.OrderByDescending(x => x.Lose).ToList(),
                     "Score" => scoreboard.OrderByDescending(x => x.TotalUserscore).ToList(),
                     _ => scoreboard
                 };
-            }else if (board == "Blackjack"){
-                
+            }
+            else if (board == "Blackjack")
+            {
                 scoreboard = property switch
                 {
                     "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
@@ -42,13 +43,20 @@ namespace RoboHeuer_PRRO.Services
                     "Lose" => scoreboard.OrderByDescending(x => x.Lose).ToList(),
                     _ => scoreboard
                 };
-
+            }
+            else if (board == "Hangman")
+            {
+                scoreboard = property switch
+                {
+                    "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
+                    "Win" => scoreboard.OrderByDescending(x => x.Win).ToList(),
+                    "Lose" => scoreboard.OrderByDescending(x => x.Lose).ToList(),
+                    _ => scoreboard
+                };
             }
 
-
-                return scoreboard;
+            return scoreboard;
         }
-
         public async Task<List<ScoreboardDto>> GetBoard(string board)
         {
             if(board == "Dice")
@@ -61,9 +69,9 @@ namespace RoboHeuer_PRRO.Services
                     TotalUserscore = x.TotalUserscore
 
                 }).ToListAsync();
-                _memory.Set("ScoreboardList", scoreboardList);
-                return (List<ScoreboardDto>)_memory.Get("ScoreboardList");
-
+                //_memory.Set("ScoreboardList", scoreboardList);
+                //return (List<ScoreboardDto>)_memory.Get("ScoreboardList");
+                return scoreboardList;
             }
             else if (board == "Blackjack")
             {
