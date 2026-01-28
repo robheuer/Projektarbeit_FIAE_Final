@@ -25,12 +25,27 @@ namespace RoboHeuer_PRRO.Controllers
 
             if(_memoryCache.Get("ScoreboardList") != null)
             {
+                if (property.ToString() == "Username")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }else if (property.ToString() == "Win")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }
+                else if (property.ToString() == "Lose")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }
+                else if (property.ToString() == "Score")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }
+
                 return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
             }
 
-            
-                _memoryCache.Set("ScoreboardList", await _scoreboardService.GetBoard(scoreboard));
-                return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
+            _memoryCache.Set("ScoreboardList", await _scoreboardService.GetBoard(scoreboard));
+            return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
 
             /*
             var data = await _scoreboardService.SortBoards(scoreboard, property);
