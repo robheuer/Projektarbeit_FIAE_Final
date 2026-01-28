@@ -63,7 +63,7 @@ namespace RoboHeuer_PRRO.Controllers
 
             Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
 
-            return View("~/Views/Home/Danke.cshtml", _myCache.Get("CurrentUser"));
+            return View("~/Views/Home/danke.cshtml", _myCache.Get("CurrentUser"));
         }
     }
 }
