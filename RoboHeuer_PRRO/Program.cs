@@ -17,6 +17,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IUser, UserService>();
 builder.Services.AddScoped<IScore, ScoreService>();
 builder.Services.AddMemoryCache();
+builder.Services.AddScoped<ScoreboardService>();
 
 var cs = builder.Configuration.GetConnectionString("DefaultConnection");
 

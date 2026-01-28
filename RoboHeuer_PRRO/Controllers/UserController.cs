@@ -44,27 +44,24 @@ namespace RoboHeuer_PRRO.Controllers
 
             if (userExists)
             {
-                //return View("~/Views/Home/UserDataSenden.cshtml");
                 return PartialView("~/Views/Home/SameUser.cshtml", user);
             }
 
             Console.WriteLine("UserAction Add: ------------------------- User NOT exists: " + user.UserName);
 
             _context.Usertables.Add(user);
-            //_user.User = user.UserName;
-
-            _myCache.Set("CurrentUser", user.UserName);
-
-            Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
 
             await _context.SaveChangesAsync();
-
 
             //getting user id from new user from tabel
             var getTmpUser = _context.Usertables.FirstOrDefault(u => u.UserName == user.UserName);
             Console.WriteLine("UserAction Add: ------------------------- New User id: " + getTmpUser.UserId);
+
+
+            _myCache.Set("CurrentUser", user.UserName);
             _myCache.Set("CurrentUserId", getTmpUser.UserId);
 
+            Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
 
             return View("~/Views/Home/danke.cshtml", _myCache.Get("CurrentUser"));
         }

@@ -3,58 +3,52 @@ CREATE DATABASE IF NOT EXISTS RoboHeuer ;
 USE RoboHeuer ;
 
 CREATE TABLE IF NOT EXISTS Karten(
-	karten_id INT AUTO_INCREMENT,
+	karten_id INT UNSIGNED AUTO_INCREMENT,
 	form VARCHAR(50) NOT NULL,
-	wert INT NOT NULL,
+	wert INT UNSIGNED NOT NULL,
 	bezeichnung VARCHAR(50) NOT NULL,
 	bild VARCHAR(255) NOT NULL,
 	PRIMARY KEY (karten_id)
 );
 
 CREATE TABLE IF NOT EXISTS usertable(
-	user_id INT AUTO_INCREMENT,
-	user_name VARCHAR(50) UNIQUE NOT NULL,
+	user_id INT UNSIGNED AUTO_INCREMENT,
+	user_name VARCHAR(50) NOT NULL,
 	email VARCHAR(50),
 	PRIMARY KEY (user_id)
 );
 
 CREATE TABLE IF NOT EXISTS Score_blackjack(
-	id INT AUTO_INCREMENT,
-	user_name VARCHAR(50) UNIQUE NOT NULL,
+	id INT UNSIGNED AUTO_INCREMENT,
+	user_id INT UNSIGNED NOT NULL,
 	win INT,
 	lose INT,
 	PRIMARY KEY (id),
-	FOREIGN KEY (user_name)
-		REFERENCES usertable (user_name)
+	FOREIGN KEY (user_id)
+		REFERENCES usertable (user_id)
 		ON UPDATE CASCADE
 		ON DELETE RESTRICT
 );
 
 CREATE TABLE IF NOT EXISTS Score_hangman(
-	id INT AUTO_INCREMENT,
-	user_name VARCHAR(50) UNIQUE NOT NULL,
-	win INT,
-	lose INT,
-	longest_word VARCHAR(50),
-	fastest_guess DECIMAL,
-	win_streak INT,
-	total_score INT,
+	id INT UNSIGNED AUTO_INCREMENT,
+	user_id INT UNSIGNED NOT NULL,
+	score INT,
 	PRIMARY KEY (id),
-	FOREIGN KEY (user_name)
-		REFERENCES usertable (user_name)
+	FOREIGN KEY (user_id)
+		REFERENCES usertable (user_id)
 		ON UPDATE CASCADE
 		ON DELETE RESTRICT
 );
 
 CREATE TABLE IF NOT EXISTS Score_dice(
-	id INT AUTO_INCREMENT,
-	user_name VARCHAR(50) UNIQUE NOT NULL,
+	id INT UNSIGNED AUTO_INCREMENT,
+	user_id INT UNSIGNED NOT NULL,
 	win INT,
 	lose INT,
-	total_user_score INT,
 	PRIMARY KEY (id),
-	FOREIGN KEY (user_name)
-		REFERENCES usertable (user_name)
+	FOREIGN KEY (user_id)
+		REFERENCES usertable (user_id)
 		ON UPDATE CASCADE
 		ON DELETE RESTRICT
 );
