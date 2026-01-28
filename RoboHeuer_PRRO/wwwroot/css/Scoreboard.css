@@ -1,7 +1,7 @@
 ﻿/*   Style for the Table */
 table.table {
     width: 90%;
-    margin: 20px auto;
+    margin: 0 auto 20px auto;
     background-color: #d94c4c; /* boarder color :Red  */
     border-radius: 15px;
     padding: 10px;
@@ -49,32 +49,25 @@ table.table {
 
 .scoreboardMenu {
     display: flex;
-    justify-content:;
-    gap: 5px;
-    margin:0;
+    justify-content:center;
+    gap: 15px;
+    
     /*padding: 10px 10px 0 10px;*/
 }
 
-/* Aba */
-/*    .scoreboardMenu a {
+
+    .scoreboardMenu a {
         padding: 10px 25px;
         background-color: #BA2B2A;
         color: white;
         text-decoration: none;
         font-weight: bold;
-        border-radius: 10px 10px 0 0;
-        transition: all 0.3s ease;
-    }*/
+        border-radius: 10px 10px 0px 0;
+       
+        
 
-    .scoreboardMenu a {
-        padding: 12px 30px;
-        background-color: #ff7f7f;
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-        border-radius: 15px 15px 0 0;
-        border-bottom: 2px solid #d94c4c;
-        transition: all 0.2s ease;
     }
+
+  
 
     
