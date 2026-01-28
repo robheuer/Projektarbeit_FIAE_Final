@@ -13,4 +13,6 @@
     <link rel="stylesheet" href="~/css/Scoreboard.css" />
 }
 
-@Html.DiceToTable(Model, UrlHelperFactory)
+<div id="scoreboard" class="table-container">
+    @Html.DiceToTable(Model, UrlHelperFactory)
+</div>
