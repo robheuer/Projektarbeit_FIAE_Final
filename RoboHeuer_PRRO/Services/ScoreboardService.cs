@@ -25,8 +25,19 @@ namespace RoboHeuer_PRRO.Services
 
             if (board == "Dice")
             {
+                scoreboard = await _context.ScoreDices.Select(x => new ScoreboardDto()
+                {
+                    UserName = x.UserName,
+                    Win = x.Win,
+                    Lose = x.Lose,
+                    TotalUserscore = x.TotalUserscore
+
+                }).ToListAsync();
+
                 scoreboard = property switch
                 {
+                    
+
                     "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
                     "Win" => scoreboard.OrderByDescending(x => x.Win).ToList(),
                     "Lose" => scoreboard.OrderByDescending(x => x.Lose).ToList(),
@@ -36,6 +47,14 @@ namespace RoboHeuer_PRRO.Services
             }
             else if (board == "Blackjack")
             {
+                scoreboard = await _context.ScoreBlackjacks.Select(x => new ScoreboardDto()
+                {
+                    UserName = x.UserName,
+                    Win = x.Win,
+                    Lose = x.Lose,
+
+                }).ToListAsync();
+
                 scoreboard = property switch
                 {
                     "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
@@ -46,6 +65,13 @@ namespace RoboHeuer_PRRO.Services
             }
             else if (board == "Hangman")
             {
+                scoreboard = await _context.ScoreHangmen.Select(x => new ScoreboardDto()
+                {
+                    UserName = x.UserName,
+                    Score = x.Score
+
+                }).ToListAsync();
+
                 scoreboard = property switch
                 {
                     "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
