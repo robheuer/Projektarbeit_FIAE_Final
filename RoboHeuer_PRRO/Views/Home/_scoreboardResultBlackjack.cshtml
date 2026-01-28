@@ -1,0 +1,17 @@
+﻿@using Microsoft.AspNetCore.Mvc.Routing;
+@inject IUrlHelperFactory UrlHelperFactory
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@using RoboHeuer_PRRO.Models;
+@using RoboHeuer_PRRO.Extensions;
+@model List<ScoreboardDto>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/BlackjackStyle.css" />
+}
+
+@Html.BlackjackToTable(Model, UrlHelperFactory)
+

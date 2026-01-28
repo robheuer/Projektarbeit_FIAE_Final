@@ -1,7 +1,9 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using RoboHeuer_PRRO.Models;
 using RoboHeuer_PRRO.Services;
+using System.Diagnostics;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RoboHeuer_PRRO.Controllers
 {
@@ -9,11 +11,37 @@ namespace RoboHeuer_PRRO.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly ScoreboardService _scoreboardService;
+        private readonly IMemoryCache _memoryCache;
 
-        public HomeController(ILogger<HomeController> logger, ScoreboardService scoreboardService)
+        public HomeController(ILogger<HomeController> logger, ScoreboardService scoreboardService, IMemoryCache memoryCache)
         {
             _logger = logger;
             _scoreboardService = scoreboardService;
+            _memoryCache = memoryCache;
+        }
+        public async Task<ActionResult> SortBoard(string scoreboard, string property)
+        {
+            var data = await _scoreboardService.SortBoards(scoreboard, property);
+            var dat = _memoryCache.Get("ScoreboardList");
+
+            if(scoreboard == "Dice")
+            {
+                return PartialView("_scoreboardResultDice", data);
+            }
+            else if (scoreboard == "Blackjack")
+            {
+                return PartialView("_scoreboardResultBlackjack", data);
+            }
+
+            return NoContent();
+
+                
+        }
+
+        public async Task<ActionResult> ScoreboardOf(string scoreboard)
+        {
+            var data = await _scoreboardService.GetBoard(scoreboard);
+            return PartialView("_scoreboardResult", data);
         }
 
         public async Task<ActionResult> ScoreboardOf(string scoreboard)
@@ -37,9 +65,9 @@ namespace RoboHeuer_PRRO.Controllers
 
         public IActionResult Index()
         {
+            
             return View();
         }
-
         public IActionResult Privacy()
         {
             return View();

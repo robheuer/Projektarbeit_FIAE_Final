@@ -73,9 +73,10 @@ body{
 header{
     background-color: var(--mainSchriftColor);
 }
-main{
+main {
     background-color: var(--secBgColor);
     position: relative;
+    
 }
 footer{
     cursor: default;
@@ -152,3 +153,4 @@ footer{
     left: calc(50% - 15vw);
     top: calc(50% - 15vh);
 }
+
