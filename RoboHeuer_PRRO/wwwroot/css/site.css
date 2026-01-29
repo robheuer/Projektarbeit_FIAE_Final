@@ -39,18 +39,22 @@ button {
 
 nav{
   display: flex;
-  padding: 12px 120px;
+  padding: 12px 30px 12px 120px;
 
   align-items: center;
 }
 
 .navbar{
     margin-left: 42px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
   ul{
     display: flex;
     list-style-type: none;
 
     li{
+        align-content: center;
         a{
             display: block;
             padding: 17px 15px;
@@ -64,6 +68,12 @@ nav{
         }
     }
   }
+}
+.nav_inner-right{
+    gap: 20px;
+}
+.username{
+    font-size: 25px;
 }
 body{
     display: grid;
