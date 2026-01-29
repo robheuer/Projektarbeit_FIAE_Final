@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using RoboHeuer_PRRO.Interfacess;
 using RoboHeuer_PRRO.Models;
 using RoboHeuer_PRRO.Services;
 using System.Diagnostics;
@@ -57,6 +58,7 @@ namespace RoboHeuer_PRRO.Controllers
                 }
             }
 
+            ViewBag.UserName = _memoryCache.Get("CurrentUser");
             _memoryCache.Set("ScoreboardList", await _scoreboardService.GetBoard(scoreboard));
             return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));     
         }

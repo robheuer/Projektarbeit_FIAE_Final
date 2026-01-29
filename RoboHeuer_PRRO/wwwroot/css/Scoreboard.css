@@ -65,5 +65,9 @@ table.table {
         transition: all 0.3s ease;
     }
 
-
+/* User Row */
+table.table tr.user td {
+    background-color: green;
+    color: white;
+}
     

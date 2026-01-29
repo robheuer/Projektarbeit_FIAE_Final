@@ -8,7 +8,7 @@ namespace RoboHeuer_PRRO.Extensions
 {
     public static class Extensions  
     {
-        public static IHtmlContent ToTable(this IHtmlHelper htmlHelper, List<ScoreboardDto> list, IUrlHelperFactory urlHelperFactory, object currentScoreboard) 
+        public static IHtmlContent ToTable(this IHtmlHelper htmlHelper, List<ScoreboardDto> list, IUrlHelperFactory urlHelperFactory, object currentScoreboard, object username) 
         {
             // In der View wird ein ViewBag.currentScoreboard übergeben an diess Methode
             var cs = currentScoreboard as string;
@@ -113,6 +113,7 @@ namespace RoboHeuer_PRRO.Extensions
             { 
                 var row = new TagBuilder("tr");
                 var scoreboardDto = list[i];
+                string uname = (string)username;
 
                 var tdName = new TagBuilder("td");
                 tdName.InnerHtml.Append(scoreboardDto.UserName);
@@ -124,10 +125,14 @@ namespace RoboHeuer_PRRO.Extensions
                     {
                         var tdWin = new TagBuilder("td");
                         tdWin.InnerHtml.Append(scoreboardDto.Win.ToString());
+                        if (scoreboardDto.UserName == uname)
+                            tdWin.Attributes["class"] = "user";
                         row.InnerHtml.AppendHtml(tdWin);
 
                         var tdLose = new TagBuilder("td");
                         tdLose.InnerHtml.Append(scoreboardDto.Lose.ToString());
+                        if (scoreboardDto.UserName == uname)
+                            tdLose.Attributes["class"] = "user";
                         row.InnerHtml.AppendHtml(tdLose);
                     }
 
@@ -149,8 +154,6 @@ namespace RoboHeuer_PRRO.Extensions
                         tdScore.InnerHtml.Append(scoreboardDto.WinRate.ToString());
                         row.InnerHtml.AppendHtml(tdScore);
                     }
-
-
                 }
                 table.InnerHtml.AppendHtml(row);
             }
