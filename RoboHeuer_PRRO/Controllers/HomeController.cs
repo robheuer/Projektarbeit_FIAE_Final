@@ -25,10 +25,11 @@ namespace RoboHeuer_PRRO.Controllers
 
             if(_memoryCache.Get("ScoreboardList") != null)
             {
-                if (property == "Username")
+                if (property.ToString() == "Username")
                 {
                     return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
-                }else if (property.ToString() == "Win")
+                }
+                else if (property.ToString() == "Win")
                 {
                     return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
                 }
@@ -40,43 +41,24 @@ namespace RoboHeuer_PRRO.Controllers
                 {
                     return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
                 }
+                else if (property.ToString() == "Ratio")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }
+                else if (property.ToString() == "Main")
+                {
+                    Console.WriteLine("--------------------------------------------------------------MAIN DAS IST ");
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, "Username"));
+                }
                 else 
-                { 
+                {
+                    Console.WriteLine("------------------------------------------------------------ELSE IST ");
                     return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
                 }
             }
 
             _memoryCache.Set("ScoreboardList", await _scoreboardService.GetBoard(scoreboard));
-            return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
-
-            /*
-            var data = await _scoreboardService.SortBoards(scoreboard, property);
-            if(data == null)
-            {
-                data = await _scoreboardService.GetBoard(scoreboard);
-            }
-            
-            
-            //var dat = _memoryCache.Get("ScoreboardList");
-
-            if(scoreboard == "Dice")
-            {
-                return PartialView("_scoreboardResultDice", data);
-            }
-            else if (scoreboard == "Blackjack")
-            {
-                return PartialView("_scoreboardResultBlackjack", data);
-            }
-            */
-            
-
-                
-        }
-
-        public async Task<ActionResult> ScoreboardOf(string scoreboard)
-        {
-            var data = await _scoreboardService.GetBoard(scoreboard);
-            return PartialView("_scoreboardResult", data);
+            return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));     
         }
 
         public async Task<ActionResult> ShowScoreboard()
@@ -84,6 +66,7 @@ namespace RoboHeuer_PRRO.Controllers
             var result = await _scoreboardService.PrintScoreboard();
 
             return View(result);
+            //return RedirectToAction("SortBoard", new {scoreboard = "Dice", property = "Username"});
         }
 
         public IActionResult UserDataSenden()
