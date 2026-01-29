@@ -62,11 +62,46 @@ function playLoseSound() {
     const lose_sound = new Audio("/mp3/lose_sound.mp3");
     lose_sound.play();
 }
+//////robo
+// Nachricht an Android senden
+function sendMessageToAndroid(topic, message) {
+    if (window.androidApp && window.androidApp.postMessage) {
+        const data = JSON.stringify({ topic: topic, message: message });
+        window.androidApp.postMessage(data);
+        console.log("Message sent to Android:", data);
+    } else {
+        console.error("Android interface is not available.");
+    }
+}
+
+// Composition starten
+function startCompositionByName(name) {
+    const data = JSON.stringify({ action: "startCompositionByName", name: name });
+    window.androidApp.postMessage(data);
+}
+
+
+
+// Nachricht von Android empfangen
+function receiveMessageFromAndroid(message) {
+    console.log("Message received from Android:", message);
+    document.getElementById("output").innerText = message;
+}
+
+// MQTT-Nachricht im Feld aktualisieren
+function updateFieldFromMQTT(message) {
+    console.log("MQTT message received:", message);
+    document.getElementById("mqttData").innerText = message;
+}
+///////robo ende 
+
+
 
 export{
     done,
     drawMsg,
     removeMassageBlock,
     playWinSound,
-    playLoseSound
+    playLoseSound,
+    startCompositionByName
 }

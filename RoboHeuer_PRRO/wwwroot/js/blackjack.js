@@ -322,6 +322,7 @@ button3.addEventListener('click', async () => {
             //setTimeout(() => {
             help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playLoseSound();
+            
             sendscore(0);
                 //alert("du hast Verloren " + sum);
                 //clearList();
@@ -470,6 +471,7 @@ const lose_win2 = function () {
             //setTimeout(() => {
             help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playWinSound();
+            help.startCompositionByName(win_spieler);
             sendscore(1);
                 //alert("du hast Gewonnen " + sum);
                 //clearList();
@@ -483,6 +485,7 @@ const lose_win3 = function () {
         //setTimeout(() => {
         help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
         help.playWinSound();
+        help.startCompositionByName(win_spieler);
         sendscore(1);
             //alert("du hast Gewonnen " + sum);
           //  clearList();
