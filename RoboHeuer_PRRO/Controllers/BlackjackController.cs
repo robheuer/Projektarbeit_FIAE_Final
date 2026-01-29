@@ -80,7 +80,7 @@ namespace RoboHeuer_PRRO.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<ScoreBlackjack>> PostScore(ScoreBlackjackDto scoreBlackjack)
+        public async Task<ActionResult<ScoreBlackjack>> PostScore([FromBody] ScoreBlackjackDto scoreBlackjack)
         {
             Console.WriteLine("-------------------------------------------------test");
             await _score.PutScore(scoreBlackjack);
