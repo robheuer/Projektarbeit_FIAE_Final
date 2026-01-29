@@ -13,17 +13,22 @@
     
 }
 *@
-@{
+@section Styles{
+    <link rel="stylesheet" href="~/css/Scoreboard.css" />
 }
-@section Styles{<link rel="stylesheet" href="~/css/Scoreboard.css" />}
-<div class="scoreboard">
-    <div class="scoreboardMenu">
-        <a asp-controller="Home" asp-action="SortBoard" asp-route-scoreboard="Dice" asp-route-property="Main" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
-        <a asp-controller="Home" asp-action="SortBoard" asp-route-scoreboard="Blackjack" asp-route-property="Main" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Blackjack</a>
-        <a asp-controller="Home" asp-action="SortBoard" asp-route-scoreboard="Hangman" asp-route-property="Main" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Hangman</a>
+<div class="scoreboard_wrapper">
+    <div class="scoreboardMenu" id="scoreboardMenu">
+        <a class="" asp-controller="Home" asp-action="SortBoard" asp-route-scoreboard="Dice" asp-route-property="Main" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
+        <a class="inactive" asp-controller="Home" asp-action="SortBoard" asp-route-scoreboard="Blackjack" asp-route-property="Main" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Blackjack</a>
+        <a class="inactive" asp-controller="Home" asp-action="SortBoard" asp-route-scoreboard="Hangman" asp-route-property="Main" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Hangman</a>
     </div>
-    <div id="scoreboard"></div>
+    <div class="scoreboard_inner">
+        <div id="scoreboard"></div>
+    </div>
 </div>
 
 <script src="/lib/jquery/dist/jquery.js"></script>
 <script src="/lib/jquery-ajax-unobtrusive/jquery.unobtrusive-ajax.js"></script>
+@section Scripts{
+    <script src="~/js/scoreboard.js"></script>
+}
