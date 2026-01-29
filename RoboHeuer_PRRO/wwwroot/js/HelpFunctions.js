@@ -1,3 +1,5 @@
+
+
 /**
  * "Errstellt ein Endgame-Messege Window mit übergebenen texten." 
  * @param {HTMLElement} main - Verweis auf main block.
@@ -50,8 +52,21 @@ function removeMassageBlock(){
 function done(){
     alert("Done");
 }
+
+function playWinSound() {
+    const win_sound = new Audio("/mp3/win_sound.mp3");
+    win_sound.play();
+}
+
+function playLoseSound() {
+    const lose_sound = new Audio("/mp3/lose_sound.mp3");
+    lose_sound.play();
+}
+
 export{
     done,
     drawMsg,
-    removeMassageBlock
+    removeMassageBlock,
+    playWinSound,
+    playLoseSound
 }

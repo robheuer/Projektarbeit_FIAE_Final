@@ -1,4 +1,4 @@
-﻿//import drawMsg from "./HelpFunctions.js";
+﻿
 import * as help from "./HelpFunctions.js";
 //für das fenster bei spiel ende 
 let main = document.getElementById('main');
@@ -25,6 +25,7 @@ let bild;
 let playerCardsCounter = 0;
 let cpuCardsCounter = 0;
 let rueckseite = "/img/playingCards/kartenruecken.png";
+const card_draw_sound = new Audio("/mp3/carddraw.mp3");
 
 function cardFadeInAnimation(kartenmaenge, counter) {
     //console.log(kartenmaenge.lastElementChild.firstElementChild);
@@ -100,6 +101,7 @@ button2.addEventListener('click', async () => {
         sum += count;
 
         playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
+        card_draw_sound.play();
 
         let front = km.lastChild.firstChild.firstChild;
         let back = km.lastChild.firstChild.lastChild;
@@ -163,6 +165,7 @@ button2.addEventListener('click', async () => {
     item1.appendChild(rimg);
     sum1 += count1
     cpuCardsCounter = cardFadeInAnimation(km1, cpuCardsCounter);
+    card_draw_sound.play();
 
         let front = km1.lastChild.firstChild.firstChild;
         let back = km1.lastChild.firstChild.lastChild;
@@ -247,7 +250,7 @@ button.addEventListener('click', async () => {
     sumdiv.textContent = sum;
     grid.appendChild(sumdiv);
     playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
-
+    card_draw_sound.play();
     let front = km.lastChild.firstChild.firstChild;
     let back = km.lastChild.firstChild.lastChild;
     back.animate(
@@ -318,6 +321,7 @@ button3.addEventListener('click', async () => {
         if (sum1 > sum && sum1 < 21 && sum < 21) {
             //setTimeout(() => {
             help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
+            help.playLoseSound();
             sendscore(0);
                 //alert("du hast Verloren " + sum);
                 //clearList();
@@ -436,6 +440,7 @@ const lose_win = function () {
             //setTimeout(() => {
                 //alert("du hast Verloren " + sum);
             help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
+            help.playLoseSound();
             sendscore(0);
                 //clearList();
             //}, 100)
@@ -464,6 +469,7 @@ const lose_win2 = function () {
         if (sum1 > 21 && sum <= 21 /*|| sum > sum1 && sum < 21*/) {
             //setTimeout(() => {
             help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
+            help.playWinSound();
             sendscore(1);
                 //alert("du hast Gewonnen " + sum);
                 //clearList();
@@ -476,6 +482,7 @@ const lose_win3 = function () {
     if (sum < 21 && sum1 > 21) {
         //setTimeout(() => {
         help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
+        help.playWinSound();
         sendscore(1);
             //alert("du hast Gewonnen " + sum);
           //  clearList();
@@ -485,6 +492,7 @@ const lose_win3 = function () {
     else if (sum > 21) {
         //setTimeout(() => {
         help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
+        help.playLoseSound();
         sendscore(0);
             //alert("du hast Verloren " + sum);
           //  clearList();
