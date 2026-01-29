@@ -96,6 +96,7 @@ namespace RoboHeuer_PRRO.Services
 
 
             string currentUser = _memory.Get("CurrentUser").ToString();
+            decimal cofizient = scoreHangman.Word.Length * 0.9m;
 
             Console.WriteLine("ScoreService: ----------------------------------------- " + currentUser);
 
@@ -113,9 +114,12 @@ namespace RoboHeuer_PRRO.Services
                     UserName = currentUser,
                     Win = 0,
                     Lose = 0,
+                    LongestWord = scoreHangman.Word,
+                    WinStreak = 0,
+                    TotalScore = 0
                 };  
 
-                CheckWinnerState(scoreHangman.WinnerState, entity);
+                CheckWinnerState(scoreHangman.WinnerState, entity, cofizient);
 
                 _context.ScoreHangmen.Add(entity);
 
@@ -127,9 +131,13 @@ namespace RoboHeuer_PRRO.Services
 
                 var scoreHangmanEntity = await _context.ScoreHangmen.FirstOrDefaultAsync(s => s.UserName == currentUser);
 
-                Console.WriteLine("ScoreService: --------------------------- Response from database currentUser: " + scoreHangmanEntity);
+                Console.WriteLine("ScoreService: --------------------------- current longest word: " + scoreHangmanEntity.LongestWord.Length);
 
-                CheckWinnerState(scoreHangman.WinnerState, scoreHangmanEntity);
+                //Übershreibt längste erratenes Wort wen diese länger als vor War
+                if ( scoreHangman.Word.Length > scoreHangmanEntity.LongestWord.Length)
+                    scoreHangmanEntity.LongestWord = scoreHangman.Word;
+
+                CheckWinnerState(scoreHangman.WinnerState, scoreHangmanEntity, cofizient);
 
                 await _context.SaveChangesAsync();
             }
@@ -163,19 +171,23 @@ namespace RoboHeuer_PRRO.Services
                     break;
             }
         }
-        public void CheckWinnerState(int winnerState, ScoreHangman x)
+        public void CheckWinnerState(int winnerState, ScoreHangman x, decimal cofizient)
         {
             switch (winnerState)
             {
                 case 0:
                     Console.WriteLine("ScoreService - CheckWinnerState: --------------------- Winerstate is - 0. LOSE");
                     x.Lose++;
+                    x.WinStreak = 0;
                     break;
                 case 1:
                     Console.WriteLine("ScoreService: - CheckWinnerState: --------------------- Winerstate is - 1. WIN");
+                    x.WinStreak++;
                     x.Win++;
+                    x.TotalScore += (int)(100 * cofizient);
                     break;
             }
         }
+
     }
 }
