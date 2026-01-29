@@ -1,8 +1,5 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
-using Org.BouncyCastle.Security;
 using RoboHeuer_PRRO.Data;
 using RoboHeuer_PRRO.Models;
 
@@ -18,6 +15,14 @@ namespace RoboHeuer_PRRO.Services
             _context = context;
             _memory = memory;
         }
+        /// <summary>
+        /// Service : nimmt zwei asp-route-[variablen] "board" und "property" entgegen. 
+        /// Board ist ein string der die Score-Tabelle (ScoreDices, ScoreBlackjack,...) repräsentiert. 
+        /// Property ist die Spalte in der Tabelle. 
+        /// </summary>
+        /// <param name="board"></param>
+        /// <param name="property"></param>
+        /// <returns></returns>
         public async Task<List<ScoreboardDto>> SortBoards(string board, string property)
         {
             var original = _memory.Get("ScoreboardList") as List<ScoreboardDto> ?? new List<ScoreboardDto>();
@@ -36,8 +41,6 @@ namespace RoboHeuer_PRRO.Services
 
                 scoreboard = property switch
                 {
-                    
-
                     "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
                     "Win" => scoreboard.OrderByDescending(x => x.Win).ToList(),
                     "Lose" => scoreboard.OrderByDescending(x => x.Lose).ToList(),
@@ -52,7 +55,8 @@ namespace RoboHeuer_PRRO.Services
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
-
+                    WinRate = (x.Win / (x.Win + x.Lose))
+                    
                 }).ToListAsync();
 
                 scoreboard = property switch
@@ -60,6 +64,7 @@ namespace RoboHeuer_PRRO.Services
                     "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
                     "Win" => scoreboard.OrderByDescending(x => x.Win).ToList(),
                     "Lose" => scoreboard.OrderByDescending(x => x.Lose).ToList(),
+                    "WinRate" => scoreboard.OrderByDescending(x => x.WinRate).ToList(),
                     _ => scoreboard
                 };
             }
@@ -75,12 +80,10 @@ namespace RoboHeuer_PRRO.Services
                 scoreboard = property switch
                 {
                     "Username" => scoreboard.OrderBy(x => x.UserName).ToList(),
-                    "Win" => scoreboard.OrderByDescending(x => x.Win).ToList(),
-                    "Lose" => scoreboard.OrderByDescending(x => x.Lose).ToList(),
+                    "Score" => scoreboard.OrderByDescending(x => x.Score).ToList(),
                     _ => scoreboard
                 };
             }
-
             return scoreboard;
         }
         public async Task<List<ScoreboardDto>> GetBoard(string board)
@@ -95,8 +98,6 @@ namespace RoboHeuer_PRRO.Services
                     TotalUserscore = x.TotalUserscore
 
                 }).ToListAsync();
-                //_memory.Set("ScoreboardList", scoreboardList);
-                //return (List<ScoreboardDto>)_memory.Get("ScoreboardList");
                 return scoreboardList;
             }
             else if (board == "Blackjack")
@@ -106,6 +107,7 @@ namespace RoboHeuer_PRRO.Services
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
+                    WinRate = (x.Win / (x.Win + x.Lose))
 
                 }).ToListAsync();
             }
@@ -118,14 +120,10 @@ namespace RoboHeuer_PRRO.Services
 
                 }).ToListAsync();
             }
-
             return null;
         }
-
-
         public async Task<List<ScoreboardDto>> PrintScoreboard()
         {
-
             return await _context.ScoreDices.
                 Select(x => new ScoreboardDto() 
                 { 

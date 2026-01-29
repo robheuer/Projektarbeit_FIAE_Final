@@ -1,23 +1,36 @@
 ﻿/*   Style for the Table */
 table.table {
     width: 90%;
-    margin: 20px auto;
-    background-color: #d94c4c; /* boarder color :Red  */
+    margin: 0 auto 20px auto;
+    background-color: #d94c4c;  boarder color :Red  
     border-radius: 15px;
     padding: 10px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    overflow-x: auto;
+    
+    
     
 }
+#scoreboard {
+    max-height: 600px; /* altura máxima */
+    overflow-y: scroll; /* scroll vertical */
+}
+
+
+
+    
+    
 
     /* Header */
-    table.table th {
-        background-color: #BA2B2A; /* red more ligther  */
-        color: white;
-        font-weight: bold;
-        padding: 12px;
-        text-align: center;
-    }
+table.table th {
+    background-color: #BA2B2A; /* red more ligther  */
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
 
     /* Lines for the table*/
     table.table td {
@@ -49,21 +62,25 @@ table.table {
 
 .scoreboardMenu {
     display: flex;
-    justify-content:flex-start;
-    gap: 5px;
+    justify-content:center;
+    gap: 15px;
+    
     /*padding: 10px 10px 0 10px;*/
 }
 
-/* Aba */
+
     .scoreboardMenu a {
         padding: 10px 25px;
         background-color: #BA2B2A;
         color: white;
         text-decoration: none;
         font-weight: bold;
-        border-radius: 10px 10px 0 0;
-        transition: all 0.3s ease;
+        border-radius: 10px 10px 0px 0;
+       
+        
+
     }
 
+  
 
     
