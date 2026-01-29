@@ -2,22 +2,32 @@
 table.table {
     width: 90%;
     margin: 0 auto 20px auto;
-    background-color: #d94c4c; /* boarder color :Red  */
+    background-color: #d94c4c;  boarder color :Red  
     border-radius: 15px;
     padding: 10px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    overflow-x: auto;
+    
+    
     
 }
+#scoreboard {
+    max-height: 600px; /* altura máxima */
+    overflow-y: scroll; /* scroll vertical */
+}
+    
+    
 
     /* Header */
-    table.table th {
-        background-color: #BA2B2A; /* red more ligther  */
-        color: white;
-        font-weight: bold;
-        padding: 12px;
-        text-align: center;
-    }
+table.table th {
+    background-color: #BA2B2A; /* red more ligther  */
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
 
     /* Lines for the table*/
     table.table td {
