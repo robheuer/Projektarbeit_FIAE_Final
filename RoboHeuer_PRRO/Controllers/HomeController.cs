@@ -1,7 +1,9 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using RoboHeuer_PRRO.Models;
 using RoboHeuer_PRRO.Services;
+using System.Diagnostics;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RoboHeuer_PRRO.Controllers
 {
@@ -9,17 +11,71 @@ namespace RoboHeuer_PRRO.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly ScoreboardService _scoreboardService;
+        private readonly IMemoryCache _memoryCache;
 
-        public HomeController(ILogger<HomeController> logger, ScoreboardService scoreboardService)
+        public HomeController(ILogger<HomeController> logger, ScoreboardService scoreboardService, IMemoryCache memoryCache)
         {
             _logger = logger;
             _scoreboardService = scoreboardService;
+            _memoryCache = memoryCache;
+        }
+        public async Task<ActionResult> SortBoard(string scoreboard, string property)
+        {
+            ViewBag.currentScoreboard = scoreboard;
+
+            if(_memoryCache.Get("ScoreboardList") != null)
+            {
+                if (property == "Username")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }else if (property.ToString() == "Win")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }
+                else if (property.ToString() == "Lose")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }
+                else if (property.ToString() == "Score")
+                {
+                    return PartialView("_scoreboardResult", await _scoreboardService.SortBoards(scoreboard, property));
+                }
+                else 
+                { 
+                    return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
+                }
+            }
+
+            _memoryCache.Set("ScoreboardList", await _scoreboardService.GetBoard(scoreboard));
+            return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));
+
+            /*
+            var data = await _scoreboardService.SortBoards(scoreboard, property);
+            if(data == null)
+            {
+                data = await _scoreboardService.GetBoard(scoreboard);
+            }
+            
+            
+            //var dat = _memoryCache.Get("ScoreboardList");
+
+            if(scoreboard == "Dice")
+            {
+                return PartialView("_scoreboardResultDice", data);
+            }
+            else if (scoreboard == "Blackjack")
+            {
+                return PartialView("_scoreboardResultBlackjack", data);
+            }
+            */
+            
+
+                
         }
 
         public async Task<ActionResult> ScoreboardOf(string scoreboard)
         {
             var data = await _scoreboardService.GetBoard(scoreboard);
-
             return PartialView("_scoreboardResult", data);
         }
 
@@ -40,7 +96,6 @@ namespace RoboHeuer_PRRO.Controllers
             
             return View();
         }
-
         public IActionResult Privacy()
         {
             return View();
