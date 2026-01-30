@@ -7,20 +7,37 @@ using Microsoft.EntityFrameworkCore;
 namespace RoboHeuer_PRRO.Models;
 
 [Table("score_hangman")]
-[Index("UserId", Name = "user_id")]
+[Index("UserName", Name = "user_name_hangman")]
 public partial class ScoreHangman
 {
     [Key]
     [Column("id")]
-    public uint Id { get; set; }
+    public int Id { get; set; }
 
-    [Column("user_id")]
-    public uint UserId { get; set; }
+    [Column("user_name")]
+    [StringLength(50)]
+    public string UserName { get; set; } = null!;
 
-    [Column("score")]
-    public int? Score { get; set; }
+    [Column("win")]
+    public int? Win { get; set; }
 
-    [ForeignKey("UserId")]
+    [Column("lose")]
+    public int? Lose { get; set; }
+    
+    [Column("longest_word")]
+    public string? LongestWord { get; set;} 
+
+    [Column("fastest_guess")]
+    public decimal? FastestGuess { get; set;} 
+
+    [Column("win_streak")]
+    public int? WinStreak { get; set;} 
+
+    [Column("total_score")]
+    public int? TotalScore { get; set; }
+
+
+    [ForeignKey("UserName")]
     [InverseProperty("ScoreHangmen")]
-    public virtual Usertable User { get; set; } = null!;
+    public virtual Usertable UserNameNavigation { get; set; } = null!;
 }

@@ -1,4 +1,21 @@
-﻿@using RoboHeuer_PRRO.Models;
-@model UserViewModel;
+﻿@model string
+@*<p>@Model Hallo!</p>*@
 
-<h1>Danke! @Model.user_name</h1>
+@section Scripts {
+	@{
+		<link rel="stylesheet" href="~/css/danke.css" />
+	}
+}
+
+<div class="spiele">
+	<p>Hi, @Model!</p>
+	<p>Wir haben ein paar Spiele für dich vorbereitet – leg direkt los!</p>
+	<p>Deine Ergebnisse kannst du danach im Scoreboard vergleichen.</p>
+	<p>Klicke auf einen der Buttons, um ein Spiel zu starten.</p>
+	<p>Welches willst du zuerst spielen?</p>
+	<div class="wrapper_gamebutton">
+		<button type="button" onclick="location.href='/blackjack/blackjack'" class="gamebutton">Blackjack <img src="~/img/Icons_Spieleauswahl/Blackjack_Icon.png" /></button> 
+		<button type="button" onclick="location.href='/Hangman/Index'" class="gamebutton">Hangman <img src="~/img/Icons_Spieleauswahl/Hangman_Icon.png" /></button>
+		<button type="button" onclick="location.href='/Dice/DiceRol'" class="gamebutton">Dice <img src="~/img/Icons_Spieleauswahl/Dice_icon.png" /></button>
+	</div>
+</div>

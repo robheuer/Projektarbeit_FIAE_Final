@@ -1,4 +1,10 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.Extensions.Caching.Memory
+@inject IMemoryCache _myCache
+@{
+    object? currentUser = _myCache.Get("CurrentUser");
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
@@ -8,7 +14,7 @@
 
     <link rel="stylesheet" href="~/css/site.css"/>
     @* <link rel="stylesheet" href="~/RoboHeuer_PRRO.styles.css" asp-append-version="true" /> *@
-
+    
     @RenderSection("Styles", required: false) 
 
 </head>
@@ -21,7 +27,7 @@
                 <img src="~/img/logo.png" alt="Dr.Heuer Logo">
             </a>
             <div class="navbar">
-                <ul>
+                <ul class="nav_inner-left">
                     <li>
                         <a asp-area="" asp-controller="Blackjack" asp-action="Blackjack">BlackJack</a>
                     </li>
@@ -30,6 +36,17 @@
                     </li>
                     <li>
                         <a asp-area="" asp-controller="Dice" asp-action="DiceRol">Dice</a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-controller="Home" asp-action="ShowScoreboard">Scoreboard</a>
+                    </li>
+                </ul>
+                <ul class="nav_inner-right">
+                    <li class="username">
+                        @currentUser
+                    </li>
+                    <li>
+                        <a asp-area="" asp-controller="Home" asp-action="index">LogOut</a>
                     </li>
                 </ul>
             </div>
@@ -41,9 +58,11 @@
     <footer>
         <p>IT-Akademie Dr. Heuer GmbH</p>
     </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @* <script src="~/js/HelpFunctions.js" asp-append-version="true" type="module"></script> *@
-
+    
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

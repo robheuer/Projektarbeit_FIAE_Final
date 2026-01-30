@@ -1,0 +1,17 @@
+﻿@using Microsoft.AspNetCore.Mvc.Routing;
+@inject IUrlHelperFactory UrlHelperFactory
+@{
+    string sb = ViewBag.currentScoreboard;
+    string un = ViewBag.UserName;
+}
+
+@using RoboHeuer_PRRO.Models;
+@using RoboHeuer_PRRO.Extensions;
+@model List<ScoreboardDto>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/BlackjackStyle.css" />
+    <link rel="stylesheet" href="~/css/Scoreboard.css" />
+}
+
+@Html.ToTable(Model, UrlHelperFactory, sb, un)

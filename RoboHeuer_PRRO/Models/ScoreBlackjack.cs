@@ -7,15 +7,16 @@ using Microsoft.EntityFrameworkCore;
 namespace RoboHeuer_PRRO.Models;
 
 [Table("score_blackjack")]
-[Index("UserId", Name = "user_id")]
+[Index("UserName", Name = "user_name_idx")]
 public partial class ScoreBlackjack
 {
     [Key]
     [Column("id")]
-    public uint Id { get; set; }
+    public int Id { get; set; }
 
-    [Column("user_id")]
-    public uint UserId { get; set; }
+    [Column("user_name")]
+    [StringLength(50)]
+    public string UserName { get; set; } = null!;
 
     [Column("win")]
     public int? Win { get; set; }
@@ -23,7 +24,7 @@ public partial class ScoreBlackjack
     [Column("lose")]
     public int? Lose { get; set; }
 
-    [ForeignKey("UserId")]
+    [ForeignKey("UserName")]
     [InverseProperty("ScoreBlackjacks")]
-    public virtual Usertable User { get; set; } = null!;
+    public virtual Usertable UserNameNavigation { get; set; } = null!;
 }

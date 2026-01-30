@@ -1,11 +1,26 @@
 using Microsoft.EntityFrameworkCore;
 using RoboHeuer_PRRO.Data;
 using RoboHeuer_PRRO.Controllers;
+using RoboHeuer_PRRO.Interfacess;
+using RoboHeuer_PRRO.Services;
+
+//Bitte nicht löchen
+//"DefaultConnection": "Server=172.19.0.15;Port=3306;Database=roboheuer;User=frankie;Password=123123!Aa;"
+//"DefaultConnection": "Server=127.0.0.1;Port=3306;Database=roboheuer;User=root;Password=1234;"
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IUser, UserService>();
+builder.Services.AddScoped<IScore, ScoreService>();
+builder.Services.AddMemoryCache();
+builder.Services.AddScoped<ScoreboardService>();
+
+
+
 
 var cs = builder.Configuration.GetConnectionString("DefaultConnection");
 
@@ -29,6 +44,8 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
+
+app.MapControllers();
 
 app.MapControllerRoute(
     name: "default",

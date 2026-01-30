@@ -1,14 +1,1 @@
-﻿@model RoboHeuer_PRRO.Models.UserViewModel;
-
-@{
-	ViewData["Title"] = "User in Datenbank einpflegen";
-	var form = Html.BeginForm("InsertToUserTable", "Database", FormMethod.Post);
-}
-
-@using (form)
-{
-	<div class="list-group">
-		@Html.EditorForModel()
-		<button type="submit" class="btn btn-primary">Auf geht's!'</button>
-	</div>
-}
+﻿
