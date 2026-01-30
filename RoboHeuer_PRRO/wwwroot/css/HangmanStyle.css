@@ -78,39 +78,40 @@ button:active{
     justify-content: space-evenly;
     font-size: 50px;
     width: 750px;
-    span{
-        padding: 5px;
-        position: relative;
-        p{
-            transition: all 0.3s ease-in-out;
-            border-radius: 25%;
-            padding: 2px;
-            cursor: pointer;
-            text-transform: uppercase;
-        }
-        p::before{
-            content: "";
-            display: block;
-            position: absolute;
+}
 
-            rotate: -32deg;
+.alphabet span{
+    padding: 5px;
+    position: relative;
+}
+.alphabet span p{
+    transition: all 0.3s ease-in-out;
+    border-radius: 25%;
+    padding: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+.alphabet span p::before{
+    content: "";
+    display: block;
+    position: absolute;
 
-            transition: 1s;
-            transform-origin: bottom left;
+    rotate: -32deg;
 
-            height: 6px;
-            width: 0%;
+    transition: 1s;
+    transform-origin: bottom left;
 
-            left: 6px;
-            top: calc(50% + 9px);
+    height: 6px;
+    width: 0%;
 
-            background-color: var(--mainColorDarker);
+    left: 6px;
+    top: calc(50% + 9px);
 
-        }
-        p:hover{
-            background-color: #00695256;
-        }
-    }
+    background-color: var(--mainColorDarker);
+
+}
+.alphabet span p:hover{
+    background-color: #00695256;
 }
 .cross{
     color: var(--mainColor);
@@ -125,9 +126,9 @@ button:active{
     align-items: center;
 
     padding: 0px 120px;
-    p{
-        font-size: 27px;
-    }
+}
+.navBlock p{
+    font-size: 27px;
 }
 main{
     display: flex;
