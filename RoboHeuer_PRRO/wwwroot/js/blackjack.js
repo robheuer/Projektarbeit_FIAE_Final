@@ -305,6 +305,7 @@ button3.addEventListener('click', async () => {
         item.appendChild(img);
         item.appendChild(rimg);
         sum1 += count;
+        card_draw_sound.play();
         for (let ass = 0; ass < asse.length; ass++) {
             if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 < 21) {
                 asse[ass].setAttribute("kvalue", "11");
@@ -471,7 +472,7 @@ const lose_win2 = function () {
             //setTimeout(() => {
             help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playWinSound();
-            help.startCompositionByName("win_spieler");
+            //help.startCompositionByName("win_spieler");
             sendscore(1);
                 //alert("du hast Gewonnen " + sum);
                 //clearList();
@@ -485,7 +486,7 @@ const lose_win3 = function () {
         //setTimeout(() => {
         help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
         help.playWinSound();
-        help.startCompositionByName("win_spieler");
+        //help.startCompositionByName("win_spieler");
         sendscore(1);
             //alert("du hast Gewonnen " + sum);
           //  clearList();
