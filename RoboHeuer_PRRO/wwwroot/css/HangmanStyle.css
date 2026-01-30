@@ -44,18 +44,20 @@ button:active{
 }
 #word{
     display: flex;
-    p{
-        font-size: 50px;
-    }
-    span{
-
-        border-bottom: 4px solid black;
-        margin-right: 10px;
-        width: 43px;
-        text-align: center;
-        font-size: 34px;
-    }
+    
+   
 }
+#word p {
+    font-size: 50px;
+}
+#word span {
+    border-bottom: 4px solid black;
+    margin-right: 10px;
+    width: 43px;
+    text-align: center;
+    font-size: 34px;
+}
+
 .wortEingabe_wrapper, .letter-guess_wrapper{
     position: relative;
 }
@@ -96,7 +98,7 @@ button:active{
     display: block;
     position: absolute;
 
-    rotate: -32deg;
+    transform: rotate(-32deg);
 
     transition: 1s;
     transform-origin: bottom left;
