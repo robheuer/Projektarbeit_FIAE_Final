@@ -323,8 +323,10 @@ button3.addEventListener('click', async () => {
             //setTimeout(() => {
             help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playLoseSound();
-            
             sendscore(0);
+            /*setTimeout(() => {
+                alert("test");
+            }, 4000);*/
                 //alert("du hast Verloren " + sum);
                 //clearList();
             //}, 100)
@@ -444,6 +446,9 @@ const lose_win = function () {
             help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playLoseSound();
             sendscore(0);
+           /* setTimeout(() => {
+                alert("test");
+            }, 4000);*/
                 //clearList();
             //}, 100)
             //setTimeout(reload, 5000);
@@ -472,8 +477,11 @@ const lose_win2 = function () {
             //setTimeout(() => {
             help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playWinSound();
-            //help.startCompositionByName("win_spieler");
+            
             sendscore(1);
+            setTimeout(() => {
+                help.startCompositionByName("win_spieler");
+            }, 4000);
                 //alert("du hast Gewonnen " + sum);
                 //clearList();
             //}, 100)
@@ -486,8 +494,12 @@ const lose_win3 = function () {
         //setTimeout(() => {
         help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
         help.playWinSound();
+        //setTimeout(help.startCompositionByName("win_spieler"), 4000);
         //help.startCompositionByName("win_spieler");
         sendscore(1);
+        setTimeout(() => {
+            help.startCompositionByName("win_spieler");
+        }, 4000);
             //alert("du hast Gewonnen " + sum);
           //  clearList();
         //}, 100)
@@ -498,6 +510,9 @@ const lose_win3 = function () {
         help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
         help.playLoseSound();
         sendscore(0);
+       /* setTimeout(() => {
+            alert("test");
+        }, 4000);*/
             //alert("du hast Verloren " + sum);
           //  clearList();
         //}, 100)
@@ -511,7 +526,7 @@ const sendscore = function (winnerState) {
         
     };
 
-    fetch("/api/ScoreDices", {
+    fetch("/blackjack/PostScore", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)

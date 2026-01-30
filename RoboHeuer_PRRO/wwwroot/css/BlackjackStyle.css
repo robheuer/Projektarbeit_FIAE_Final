@@ -118,7 +118,7 @@ main {
     top: calc(50% - 100px);
 }
 
-input[type="submit"]:disabled {
+input[type="submit"]:disabled, #rmModal:disabled {
     background-color: #ccc;
     cursor: not-allowed;
 }
