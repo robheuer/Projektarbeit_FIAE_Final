@@ -3,7 +3,7 @@ const timeoutWindow = document.getElementById("timeout");
 const resetTimeoutButton = document.getElementById("resetTimeout");
 const secCounter = document.getElementById("secCounter");
 
-const timeOutLimit = 6000;
+const timeOutLimit = 60000;
 
 let timer = setTimeout(isUserActive, timeOutLimit);
 let interval;
