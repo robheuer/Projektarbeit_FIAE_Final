@@ -116,7 +116,7 @@ namespace RoboHeuer_PRRO.Services
                 return await _context.ScoreHangmen.Select(x => new ScoreboardDto()
                 {
                     UserName = x.UserName,
-                    Score = x.Score,
+                    Score = x.TotalScore,
 
                 }).ToListAsync();
             }

@@ -504,11 +504,13 @@ const lose_win3 = function () {
     }
 }
 const sendscore = function (winnerState) {
-    const data = {       
+    const data = {
+        
         win: winnerState,
+        
     };
 
-    fetch("/Blackjack/PostScore", {
+    fetch("/api/ScoreDices", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)

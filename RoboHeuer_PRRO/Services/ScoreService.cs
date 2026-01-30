@@ -16,6 +16,43 @@ namespace RoboHeuer_PRRO.Services
             _context = context;
             _user = user;
             _memory = memory;
+        }       
+        public async Task PutScore(ScoreDiceDto scoreDice)
+        {
+            Console.WriteLine("ScoreService: ------------------------------------ WinnerState: " + scoreDice.Win);
+
+            string currentUser = _memory.Get("CurrentUser").ToString();
+
+            var userDice = await _context.ScoreDices
+               .FirstOrDefaultAsync(u => u.UserName == currentUser);
+
+            var entity = new ScoreDice
+            {
+                UserName = currentUser,
+                Win = 0,
+                Lose = 0,
+                TotalUserscore = scoreDice.TotalUserscore
+
+            };
+            Console.WriteLine($"------------------------------------ current before insert to db");
+
+            if (userDice == null)
+            {
+                CheckWinnerState(scoreDice.Win, entity);
+
+                _context.ScoreDices.Add(entity);
+
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                var scoreDicesEntity = await _context.ScoreDices.FirstOrDefaultAsync(s => s.UserName == currentUser);
+                CheckWinnerState(scoreDice.Win, scoreDicesEntity);
+
+                scoreDicesEntity.TotalUserscore += scoreDice.TotalUserscore;
+
+                await _context.SaveChangesAsync();
+            }
         }
         public async Task PutScore(ScoreBlackjackDto scoreBlackjack)
         {
@@ -51,41 +88,60 @@ namespace RoboHeuer_PRRO.Services
                 await _context.SaveChangesAsync();
             }
         }
-        public async Task PutScore(ScoreDiceDto scoreDice)
+        public async Task PutScore(ScoreHangmanDto scoreHangman)
         {
+
+            Console.WriteLine("ScoreService - start: ------------------------------------ WinnerState: " + scoreHangman.WinnerState);
+            Console.WriteLine("ScoreService - start: ------------------------------------ Word: " + scoreHangman.Word);
+
+
             string currentUser = _memory.Get("CurrentUser").ToString();
-            var userDice = await _context.ScoreDices
+            decimal cofizient = scoreHangman.Word.Length * 0.9m;
+
+            Console.WriteLine("ScoreService: ----------------------------------------- " + currentUser);
+
+            var userHangman = await _context.ScoreHangmen
                .FirstOrDefaultAsync(u => u.UserName == currentUser);
+        
+            Console.WriteLine($"ScoreService: ------------------------------------ current before insert to db");
 
-            var entity = new ScoreDice
+            if (userHangman == null)
             {
-                UserName = currentUser,
-                Win = 0,
-                Lose = 0,
-                TotalUserscore = scoreDice.TotalUserscore
+                Console.WriteLine($"ScoreService: ------------------------------------ User NOT exists");
 
-            };
-            Console.WriteLine($"------------------------------------ current before insert to db");
+                var entity = new ScoreHangman
+                {
+                    UserName = currentUser,
+                    Win = 0,
+                    Lose = 0,
+                    LongestWord = scoreHangman.Word,
+                    WinStreak = 0,
+                    TotalScore = 0
+                };  
 
-            if (userDice == null)
-            {
-                CheckWinnerState(scoreDice.Win, entity);
+                CheckWinnerState(scoreHangman.WinnerState, entity, cofizient);
 
-                _context.ScoreDices.Add(entity);
+                _context.ScoreHangmen.Add(entity);
 
                 await _context.SaveChangesAsync();
             }
             else
             {
-                var scoreDicesEntity = await _context.ScoreDices.FirstOrDefaultAsync(s => s.UserName == currentUser);
-                CheckWinnerState(scoreDice.Win, scoreDicesEntity);
+                Console.WriteLine("ScoreService: --------------------------- User exists");
 
-                scoreDicesEntity.TotalUserscore += scoreDice.TotalUserscore;
+                var scoreHangmanEntity = await _context.ScoreHangmen.FirstOrDefaultAsync(s => s.UserName == currentUser);
+
+                Console.WriteLine("ScoreService: --------------------------- current longest word: " + scoreHangmanEntity.LongestWord.Length);
+
+                //Übershreibt längste erratenes Wort wen diese länger als vor War
+                if ( scoreHangman.Word.Length > scoreHangmanEntity.LongestWord.Length)
+                    scoreHangmanEntity.LongestWord = scoreHangman.Word;
+
+                CheckWinnerState(scoreHangman.WinnerState, scoreHangmanEntity, cofizient);
 
                 await _context.SaveChangesAsync();
             }
         }
-
         
         public void CheckWinnerState(int winnerState, ScoreDice x)
         {
@@ -115,5 +171,23 @@ namespace RoboHeuer_PRRO.Services
                     break;
             }
         }
+        public void CheckWinnerState(int winnerState, ScoreHangman x, decimal cofizient)
+        {
+            switch (winnerState)
+            {
+                case 0:
+                    Console.WriteLine("ScoreService - CheckWinnerState: --------------------- Winerstate is - 0. LOSE");
+                    x.Lose++;
+                    x.WinStreak = 0;
+                    break;
+                case 1:
+                    Console.WriteLine("ScoreService: - CheckWinnerState: --------------------- Winerstate is - 1. WIN");
+                    x.WinStreak++;
+                    x.Win++;
+                    x.TotalScore += (int)(100 * cofizient);
+                    break;
+            }
+        }
+
     }
 }
