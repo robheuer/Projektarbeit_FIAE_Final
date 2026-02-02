@@ -20,6 +20,16 @@ namespace RoboHeuer_PRRO.Controllers
             _scoreboardService = scoreboardService;
             _memoryCache = memoryCache;
         }
+
+
+
+
+
+
+
+
+
+
         public async Task<ActionResult> SortBoard(string scoreboard, string property)
         {
             ViewBag.currentScoreboard = scoreboard;
@@ -59,7 +69,7 @@ namespace RoboHeuer_PRRO.Controllers
             }
 
             ViewBag.UserName = _memoryCache.Get("CurrentUser");
-            _memoryCache.Set("ScoreboardList", await _scoreboardService.GetBoard(scoreboard));
+            //_memoryCache.Set("ScoreboardList", await _scoreboardService.GetBoard(scoreboard));
             return PartialView("_scoreboardResult", _memoryCache.Get("ScoreboardList"));     
         }
 

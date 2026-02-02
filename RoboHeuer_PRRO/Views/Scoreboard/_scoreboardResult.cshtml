@@ -1,7 +1,7 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Routing;
 @inject IUrlHelperFactory UrlHelperFactory
 @{
-    string sb = ViewBag.currentScoreboard;
+    string sb = ViewBag.Scoreboard;
     string un = ViewBag.UserName;
 }
 
@@ -10,8 +10,18 @@
 @model List<ScoreboardDto>
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/BlackjackStyle.css" />
     <link rel="stylesheet" href="~/css/Scoreboard.css" />
 }
 
-@Html.ToTable(Model, UrlHelperFactory, sb, un)
+@if(sb == "Dice")
+{
+    @Html.DiceScoreToTable(Model, un)
+}else if(sb == "Blackjack")
+{
+    @Html.BlackjackScoreToTable(Model, un)
+}
+else if (sb == "Hangman")
+{
+    @Html.HangmanScoreToTable(Model, un)
+}
+

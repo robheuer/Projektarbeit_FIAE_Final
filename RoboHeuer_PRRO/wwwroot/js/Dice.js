@@ -115,7 +115,7 @@
             document.getElementById("winnerPopup").style.display = "block";
         }, 1500);
 
-        
+        console.log("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
         const data = {
             //userName: "Spieler10",
             win: winnerState,
@@ -124,7 +124,7 @@
             
         };
 
-        fetch("/api/ScoreDices", { 
+        fetch("/dice/PostScore", { 
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)

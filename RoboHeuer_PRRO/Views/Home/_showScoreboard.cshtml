@@ -1,0 +1,34 @@
+﻿
+@using Microsoft.EntityFrameworkCore;
+@using RoboHeuer_PRRO.Data;
+@using RoboHeuer_PRRO.Models;
+
+@model List<ScoreboardDto>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+    @foreach(var x in Model)
+{
+    <p>Name : @x.UserName - Win : @x.Win - Lose:  @x.Lose - Total @x.TotalUserscore</p> 
+    
+}
+*@
+@section Styles{
+    <link rel="stylesheet" href="~/css/Scoreboard.css" />
+}
+<div class="scoreboard_wrapper">
+    <div class="scoreboardMenu" id="scoreboardMenu">
+        <a class="" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Dice"  method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
+        <a class="inactive" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Blackjack" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Blackjack</a>
+        <a class="inactive" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Hangman" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Hangman</a>
+    </div>
+    <div class="scoreboard_inner">
+        <div id="scoreboard"></div>
+    </div>
+</div>
+
+<script src="/lib/jquery/dist/jquery.js"></script>
+<script src="/lib/jquery-ajax-unobtrusive/jquery.unobtrusive-ajax.js"></script>
+@section Scripts{
+    <script src="~/js/scoreboard.js"></script>
+}
