@@ -7,17 +7,27 @@ using Microsoft.Extensions.Configuration;
 
 namespace RoboHeuer_PRRO.Controllers
 {
+    public class EmailRequest
+    {
+        public string Email { get; set; }
+        public string Username { get; set; }
+    }
     public class EmailController : Controller
     {
         private readonly IConfiguration _config;
 
+
+
         public EmailController(IConfiguration config)
         {
             _config = config; // injet the appsettings.json
+
         }
         [HttpPost]
-        public void SentEMail(string email,  string username)
+        public void SentEMail([FromBody] EmailRequest request)
         {
+            var email = request.Email;
+            var username = request.Username;
 
             try
             {
@@ -32,9 +42,10 @@ namespace RoboHeuer_PRRO.Controllers
 
                 // send the email :
 
-                new SmtpClient("smtp.mail.yahoo.com", 587)
+                new SmtpClient("smtp.gmail.com", 587)
                 {
                     EnableSsl = true,
+                    UseDefaultCredentials = false,
                     Credentials = new NetworkCredential(
                         _config["Email:User"],
                         _config["Email:Password"]
@@ -47,9 +58,10 @@ namespace RoboHeuer_PRRO.Controllers
                     ));
 
             }
-            catch 
+            catch (Exception ex)
             {
-                
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+                throw;
             }
 
         }

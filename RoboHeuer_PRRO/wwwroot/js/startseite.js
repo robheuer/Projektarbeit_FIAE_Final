@@ -113,22 +113,26 @@ zufall_button.addEventListener('click', async () => {
 const form = document.querySelector('form');
 
 form.addEventListener('submit', async (e) => {
-    e.preventDefault(); 
+    e.preventDefault(); // impede o submit imediato
 
     const emailInput = document.getElementById('Email').value.trim();
     const username = document.getElementById('UserName').value;
 
+    // 1️⃣ enviar email se houver email
     if (emailInput !== "") {
-        await fetch('/Email/SentEMail', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                Email: emailInput,
-                Username: username
-            })
-        });
+        try {
+            await fetch('/Email/SentEMail', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ Email: emailInput, Username: username })
+            });
+        } catch (err) {
+            console.error("Erro ao enviar email:", err);
+        }
     }
 
-    
+    // 2️⃣ agora sim, submete o form normalmente
+    form.submit();
+}); }
 });
 
