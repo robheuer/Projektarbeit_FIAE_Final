@@ -2,7 +2,7 @@ Hallo {Username},
 
 vielen Dank, dass du unsere Anwendung ausprobiert hast! Wir hoffen, du hattest Spaß dabei 😊
 
-Dieses Projekt wurde im Rahmen des Fachs Programmierung, unterrichtet von Herrn Mathias Hoffman, entwickelt und von Nos Olezii, Pedro Roman und Robert, Schülern der IT-DR Heuer, umgesetzt.
+Dieses Projekt wurde im Rahmen des Fachs Programmierung, unterrichtet von Herrn Hofmann Matthias, entwickelt und von uns Pedro ,Roman, Robert ,Oleksii  Schülern der IT-DR Heuer, umgesetzt.
 
 Für die Umsetzung des Projekts haben wir verschiedene Programmiersprachen und Technologien verwendet:
 
