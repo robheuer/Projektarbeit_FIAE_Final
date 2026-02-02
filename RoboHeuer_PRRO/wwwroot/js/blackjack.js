@@ -694,7 +694,40 @@ function enableTilt(grid) {
     let activeCard = null;
     let activeWrapper = null;
 
+    /* ---------------- MOUSE (HOVER) ---------------- */
+
+    grid.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== "mouse") return;
+
+        const wrapper = e.target.closest('.wrapper');
+
+        if (!wrapper) {
+            reset();
+            return;
+        }
+
+        const card = wrapper.firstElementChild;
+        if (!card) return;
+
+        if (activeCard && activeCard !== card) {
+            reset();
+        }
+
+        activeWrapper = wrapper;
+        activeCard = card;
+
+        applyTilt(e, card, wrapper);
+    });
+
+    grid.addEventListener('pointerleave', () => {
+        reset();
+    });
+
+    /* ---------------- TOUCH / PEN ---------------- */
+
     grid.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === "mouse") return;
+
         const wrapper = e.target.closest('.wrapper');
         if (!wrapper) return;
 
@@ -706,23 +739,10 @@ function enableTilt(grid) {
     });
 
     grid.addEventListener('pointermove', (e) => {
+        if (e.pointerType === "mouse") return;
         if (!activeCard || !activeWrapper) return;
 
-        const rect = activeCard.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const rotateY = (x / rect.width - 0.5) * 50;
-        const rotateX = -(y / rect.height - 0.5) * 50;
-
-        activeWrapper.style.zIndex = "999";
-        activeCard.style.transition = "transform 0.1s ease-out";
-        activeCard.style.transform = `
-            perspective(600px)
-            rotateX(${rotateX}deg)
-            rotateY(${rotateY}deg)
-            scale(1.2)
-        `;
+        applyTilt(e, activeCard, activeWrapper);
     });
 
     grid.addEventListener('pointerup', (e) => {
@@ -733,6 +753,26 @@ function enableTilt(grid) {
     });
 
     grid.addEventListener('pointercancel', reset);
+
+    /* ---------------- HELPERS ---------------- */
+
+    function applyTilt(e, card, wrapper) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateY = (x / rect.width - 0.5) * 50;
+        const rotateX = -(y / rect.height - 0.5) * 50;
+
+        wrapper.style.zIndex = "999";
+        card.style.transition = "transform 0.1s ease-out";
+        card.style.transform = `
+            perspective(600px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            scale(1.2)
+        `;
+    }
 
     function reset() {
         if (!activeCard || !activeWrapper) return;
