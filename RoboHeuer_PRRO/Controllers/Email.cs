@@ -16,7 +16,7 @@ namespace RoboHeuer_PRRO.Controllers
     {
         private readonly IConfiguration _config;
 
-
+        
 
         public EmailController(IConfiguration config)
         {
