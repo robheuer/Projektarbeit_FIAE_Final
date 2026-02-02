@@ -39,6 +39,7 @@
     font-weight: 400;
     font-style: normal;
 }
+
 button:active{
     background-color: var(--mainColorDarker);
 }
@@ -64,25 +65,24 @@ nav{
     display: flex;
     justify-content: space-between;
     width: 100%;
-  ul{
+}
+.navbar ul{
     display: flex;
     list-style-type: none;
-
-    li{
-        align-content: center;
-        a{
-            display: block;
-            padding: 17px 15px;
-            background-color: var(--mainColor);
-            border-radius: 30px;
-            margin-right: 15px; 
-            min-width: 100px;
-            text-align: center;
-            color: var(--mainSchriftColor);
-            text-decoration: none;
-        }
-    }
-  }
+}
+.navbar ul li{
+   
+}
+.navbar ul li a{
+    display: block;
+    padding: 17px 15px;
+    background-color: var(--mainColor);
+    border-radius: 30px;
+    margin-right: 15px; 
+    min-width: 100px;
+    text-align: center;
+    color: var(--mainSchriftColor);
+    text-decoration: none;
 }
 .nav_inner-right{
     gap: 20px;
@@ -109,12 +109,12 @@ footer{
     display: flex;
     justify-content: center;
     align-items: center;
-    p{
-        color: var(--mainSchriftColor);
-        font-size: 20px;
-        color: var(--mainSchriftColor);
-        font-weight: bold;
-    }
+}
+footer p{
+    color: var(--mainSchriftColor);
+    font-size: 20px;
+    color: var(--mainSchriftColor);
+    font-weight: bold;
 }
 
 .messegeWindow{
@@ -145,23 +145,21 @@ footer{
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
-    text-align: center;
-
-    h1{
-        font-weight: bold;
-        font-size: 46px;
-    }
-    p{
-        font-weight: normal;
-        width: 30vw;
-        white-space: pre-line;
-    }
-    button{
-        background-color: var(--mainColorLighter);
-        padding: 15px 70px;
-        font-size: 30px;
-    }
-    
+    text-align: center;    
+}
+.text_wrapper h1{
+    font-weight: bold;
+    font-size: 46px;
+}
+.text_wrapper p{
+    font-weight: normal;
+    width: 30vw;
+    white-space: pre-line;
+}
+.text_wrapper button{
+    background-color: var(--mainColorLighter);
+    padding: 15px 70px;
+    font-size: 30px;
 }
 .mask{
     position: absolute;
@@ -179,3 +177,7 @@ footer{
     top: calc(50% - 15vh);
 }
 
+#rmModal:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}

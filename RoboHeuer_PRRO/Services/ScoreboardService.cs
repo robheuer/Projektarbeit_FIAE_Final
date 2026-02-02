@@ -55,7 +55,7 @@ namespace RoboHeuer_PRRO.Services
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
-                    WinRate = (x.Win / (x.Win + x.Lose))
+                    WinRate = (x.Win / (x.Win + x.Lose)) * 100
                     
                 }).ToListAsync();
 
@@ -73,7 +73,7 @@ namespace RoboHeuer_PRRO.Services
                 scoreboard = await _context.ScoreHangmen.Select(x => new ScoreboardDto()
                 {
                     UserName = x.UserName,
-                    Score = x.TotalScore,
+                    Score = x.TotalScore
 
                 }).ToListAsync();
 
@@ -107,7 +107,7 @@ namespace RoboHeuer_PRRO.Services
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
-                    WinRate = (x.Win / (x.Win + x.Lose))
+                    WinRate = (x.Win / (x.Win + x.Lose)) * 100
 
                 }).ToListAsync();
             }

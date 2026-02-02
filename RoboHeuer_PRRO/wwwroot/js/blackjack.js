@@ -305,6 +305,7 @@ button3.addEventListener('click', async () => {
         item.appendChild(img);
         item.appendChild(rimg);
         sum1 += count;
+        card_draw_sound.play();
         for (let ass = 0; ass < asse.length; ass++) {
             if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 < 21) {
                 asse[ass].setAttribute("kvalue", "11");
@@ -322,8 +323,10 @@ button3.addEventListener('click', async () => {
             //setTimeout(() => {
             help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playLoseSound();
-            
             sendscore(0);
+            /*setTimeout(() => {
+                alert("test");
+            }, 4000);*/
                 //alert("du hast Verloren " + sum);
                 //clearList();
             //}, 100)
@@ -443,6 +446,9 @@ const lose_win = function () {
             help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playLoseSound();
             sendscore(0);
+           /* setTimeout(() => {
+                alert("test");
+            }, 4000);*/
                 //clearList();
             //}, 100)
             //setTimeout(reload, 5000);
@@ -471,8 +477,11 @@ const lose_win2 = function () {
             //setTimeout(() => {
             help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
             help.playWinSound();
-            help.startCompositionByName("win_spieler");
+            
             sendscore(1);
+            setTimeout(() => {
+                help.startCompositionByName("win_spieler");
+            }, 4000);
                 //alert("du hast Gewonnen " + sum);
                 //clearList();
             //}, 100)
@@ -485,8 +494,12 @@ const lose_win3 = function () {
         //setTimeout(() => {
         help.drawMsg(main, btext, Gheader, "deine Hand", sum, "Hand von der CPU", sum1);
         help.playWinSound();
-        help.startCompositionByName("win_spieler");
+        //setTimeout(help.startCompositionByName("win_spieler"), 4000);
+        //help.startCompositionByName("win_spieler");
         sendscore(1);
+        setTimeout(() => {
+            help.startCompositionByName("win_spieler");
+        }, 4000);
             //alert("du hast Gewonnen " + sum);
           //  clearList();
         //}, 100)
@@ -497,6 +510,9 @@ const lose_win3 = function () {
         help.drawMsg(main, btext, Vheader, "deine Hand", sum, "Hand von der CPU", sum1);
         help.playLoseSound();
         sendscore(0);
+       /* setTimeout(() => {
+            alert("test");
+        }, 4000);*/
             //alert("du hast Verloren " + sum);
           //  clearList();
         //}, 100)
@@ -510,7 +526,7 @@ const sendscore = function (winnerState) {
         
     };
 
-    fetch("/api/ScoreDices", {
+    fetch("/blackjack/PostScore", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
@@ -605,7 +621,8 @@ asse.addEventListener('click', (e) => {
     });
 });*/
 
-let activeCard = null;
+////////////////// alte für maus
+/*let activeCard = null;
 
 function resetCard(card) {
    // card.style.zIndex = "0";
@@ -671,9 +688,115 @@ grid.addEventListener('mouseleave', () => {
         resetCard(activeCard);
         activeCard = null;
     }
-});
+});*/
+/////////////////////////////////////////////////////////
+function enableTilt(grid) {
+    let activeCard = null;
+    let activeWrapper = null;
 
-grid1.addEventListener('mousemove', (e) => {
+    /* ---------------- MOUSE (HOVER) ---------------- */
+
+    grid.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== "mouse") return;
+
+        const wrapper = e.target.closest('.wrapper');
+
+        if (!wrapper) {
+            reset();
+            return;
+        }
+
+        const card = wrapper.firstElementChild;
+        if (!card) return;
+
+        if (activeCard && activeCard !== card) {
+            reset();
+        }
+
+        activeWrapper = wrapper;
+        activeCard = card;
+
+        applyTilt(e, card, wrapper);
+    });
+
+    grid.addEventListener('pointerleave', () => {
+        reset();
+    });
+
+    /* ---------------- TOUCH / PEN ---------------- */
+
+    grid.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === "mouse") return;
+
+        const wrapper = e.target.closest('.wrapper');
+        if (!wrapper) return;
+
+        activeWrapper = wrapper;
+        activeCard = wrapper.firstElementChild;
+        if (!activeCard) return;
+
+        wrapper.setPointerCapture(e.pointerId);
+    });
+
+    grid.addEventListener('pointermove', (e) => {
+        if (e.pointerType === "mouse") return;
+        if (!activeCard || !activeWrapper) return;
+
+        applyTilt(e, activeCard, activeWrapper);
+    });
+
+    grid.addEventListener('pointerup', (e) => {
+        if (activeWrapper) {
+            activeWrapper.releasePointerCapture(e.pointerId);
+        }
+        reset();
+    });
+
+    grid.addEventListener('pointercancel', reset);
+
+    /* ---------------- HELPERS ---------------- */
+
+    function applyTilt(e, card, wrapper) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateY = (x / rect.width - 0.5) * 50;
+        const rotateX = -(y / rect.height - 0.5) * 50;
+
+        wrapper.style.zIndex = "999";
+        card.style.transition = "transform 0.1s ease-out";
+        card.style.transform = `
+            perspective(600px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            scale(1.2)
+        `;
+    }
+
+    function reset() {
+        if (!activeCard || !activeWrapper) return;
+
+        activeCard.style.transition = "transform 0.3s ease";
+        activeCard.style.transform = `
+            perspective(600px)
+            rotateX(0deg)
+            rotateY(0deg)
+            scale(1)
+        `;
+
+        activeWrapper.style.zIndex = "";
+        activeCard = null;
+        activeWrapper = null;
+    }
+}
+enableTilt(grid);
+enableTilt(grid1);
+
+
+
+/////////////////////// alte für maus 
+/*grid1.addEventListener('mousemove', (e) => {
     const wrapper = e.target.closest('.wrapper');
 
     // Maus ist NICHT mehr über einer Karte
@@ -723,4 +846,5 @@ grid1.addEventListener('mouseleave', () => {
         resetCard(activeCard);
         activeCard = null;
     }
-});
+});*/
+///////////////////////////////////////////////////

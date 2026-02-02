@@ -64,14 +64,14 @@ main {
     justify-content: center;
     align-content: center;
     text-align: center;
-    height: 300px;
-    p {
-        font-size: 30px;
-        text-align: center;
-        min-width: 60px;
-        height: 40px;
-    }    
+    height: 300px; 
 }
+.karten p {
+    font-size: 30px;
+    text-align: center;
+    min-width: 60px;
+    height: 40px;
+}   
 #grid {
     flex-direction: column-reverse;
 }
@@ -111,14 +111,14 @@ main {
     left: -611.1px;
     top: calc(50% - 303.9px);
 }
-    .karte1 :first-child {
-    }
+.karte1 :first-child {
+}
 .cardDefault {
     left: 0px;
     top: calc(50% - 100px);
 }
 
-input[type="submit"]:disabled {
+input[type="submit"]:disabled, #rmModal:disabled {
     background-color: #ccc;
     cursor: not-allowed;
 }
@@ -228,13 +228,13 @@ button:active {
     
 }
 
-    .messegeWindowRegeln .mask {
-        opacity: 0;
-        width: 100vw;
-        height: 100%;
-        height: calc(100vw-200px);
-        display: none;
-    }
+.messegeWindowRegeln .mask {
+    opacity: 0;
+    width: 100vw;
+    height: 100%;
+    height: calc(100vw-200px);
+    display: none;
+}
 
 .card-side {
     height: 200px;
@@ -248,10 +248,14 @@ button:active {
     object-fit: cover;
 }
 
-    .card-side.back {
-        /* transform: rotateY(-180deg); */
-    }
+.card-side.back {
+    /* transform: rotateY(-180deg); */
+}
 
-    .card-side.front {
-        transform: rotateY(-180deg);
-    }
+.card-side.front {
+    transform: rotateY(-180deg);
+}
+
+.grid .grid1 {
+    touch-action: none;
+}

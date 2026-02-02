@@ -22,6 +22,7 @@ function drawMsg(main, btnText, h1, ...p){
     let btn = document.createElement('button');
         btn.textContent = btnText;
         btn.id = "rmModal";
+        btn.disabled = true;
 
     h.textContent = h1;
 
@@ -38,6 +39,9 @@ function drawMsg(main, btnText, h1, ...p){
     msgWindow.appendChild(mask);
     main.prepend(msgWindow);
 
+    setTimeout(() => {
+        btn.disabled = false;
+    }, 4000);
 }
 /**
  * Entfernt Alle messegeWindow auf der seite.
