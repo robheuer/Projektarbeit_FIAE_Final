@@ -30,16 +30,6 @@ svg{
     height: 35vh;
     width: 35vw;
 }
-button{
-    padding: 17px 15px;
-    background-color: var(--mainColor);
-    border: 0;
-    border-radius: 30px;
-    color: var(--mainSchriftColor);
-    cursor: pointer;
-    min-width: 200px;
-    font-size: 20px;
-}
 button:active{
     background-color: var(--mainColorDarker);
 }

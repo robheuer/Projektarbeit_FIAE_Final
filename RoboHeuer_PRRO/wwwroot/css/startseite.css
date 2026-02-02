@@ -33,7 +33,7 @@ main {
     padding-left: 30px;
     height: 80px;
     width: 350px;
-    font-size: 25px;
+    font-size: 30px;
     background-color: #F8E7E7;
     border: 2px solid #BA2B2A;
 }
@@ -48,11 +48,12 @@ label {
     text-align: center;
     justify-content: center;
     border-radius: 50px;
+    font-size: 30px;
 
 }
 
 #UserName-error, #Email-error {
-    font-size: 20px;
+    font-size: 25px;
     color: red;
     display: block;
     position: absolute;

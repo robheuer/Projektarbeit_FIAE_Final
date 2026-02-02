@@ -50,7 +50,7 @@ button {
     border-radius: 30px;
     color: var(--mainSchriftColor);
     cursor: pointer;
-    font-size: 20px;
+    font-size: 25px;
 }
 
 nav{
@@ -83,6 +83,8 @@ nav{
     text-align: center;
     color: var(--mainSchriftColor);
     text-decoration: none;
+
+    font-size: 23px;
 }
 .nav_inner-right{
     gap: 20px;

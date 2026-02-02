@@ -4,11 +4,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border-radius: 15px;
-    height: 500px;
-    width: 900px;
-   
-     
+    border-radius: 15px;     
 }
 
 main {
@@ -19,6 +15,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding-top: 100px;
 }
 
 .navbar {
@@ -37,7 +34,7 @@ body {
 }
 
 .spiele p {
-    font-size: 30px;
+    font-size: 40px;
     margin-bottom: 12px;
     width: 80%;
     margin: 0 auto;
@@ -51,17 +48,26 @@ body {
 
 .wrapper_gamebutton {
     display: flex;
-    margin-top: auto;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-between;
+
     gap: 10px;
     padding-bottom: 20px;
+
+    width: 80%;
+    margin-top: 20px;
 }
 .gamebutton {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 20px;
-    height: 100px;
-    width: 250px;
+    font-size: 35px;
+    padding: 30px 50px;
+    min-width: 270px;
+    border-radius: 100px;
+}
+.gamebutton img{
+    width: 50px;
+    height: 50px;
 }
