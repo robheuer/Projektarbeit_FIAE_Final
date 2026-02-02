@@ -133,6 +133,6 @@ form.addEventListener('submit', async (e) => {
 
     // 2️⃣ agora sim, submete o form normalmente
     form.submit();
-}); }
-});
+}); 
+
 
