@@ -15,6 +15,56 @@ namespace RoboHeuer_PRRO.Services
             _context = context;
             _memory = memory;
         }
+
+        public async Task<List<ScoreboardDto>> GetBoard(string game)
+        {
+            if(game == "Dice")
+            {
+                Console.WriteLine("--> Scoreboardservice initialized!\n--- --> Game = 'Dice'");
+                var diceScore = await _context.ScoreDices.Select(x => new ScoreboardDto() 
+                { 
+                    UserName = x.UserName,
+                    Win = x.Win,
+                    Lose = x.Lose,
+                    TotalUserscore = x.TotalUserscore
+                }).ToListAsync();
+                return diceScore;
+
+            }
+            else if (game == "Blackjack")
+            {
+                Console.WriteLine("--> Scoreboardservice initialized!\n--- --> Game = 'Blackjack'");
+                var blackjackScore = await _context.ScoreBlackjacks.Select(x => new ScoreboardDto()
+                {
+                    UserName = x.UserName,
+                    Win = x.Win,
+                    Lose = x.Lose,
+                    WinRate = x.Win*x.Lose+100
+                }).ToListAsync();
+                return blackjackScore;
+
+            }
+            else if (game == "Hangman")
+            {
+                Console.WriteLine("--> Scoreboardservice initialized!\n--- --> Game = 'Hangman'");
+                var hangmanScore = await _context.ScoreHangmen.Select(x => new ScoreboardDto()
+                {
+                    UserName = x.UserName,
+                    Win = x.Win,
+                    Lose = x.Lose,
+                    WinStreak = x.WinStreak,
+                    Score = x.TotalScore
+                }).ToListAsync();
+                return hangmanScore;
+
+            }
+
+            return null;
+
+        }
+
+
+
         /// <summary>
         /// Service : nimmt zwei asp-route-[variablen] "board" und "property" entgegen. 
         /// Board ist ein string der die Score-Tabelle (ScoreDices, ScoreBlackjack,...) repräsentiert. 
@@ -86,7 +136,7 @@ namespace RoboHeuer_PRRO.Services
             }
             return scoreboard;
         }
-        public async Task<List<ScoreboardDto>> GetBoard(string board)
+        public async Task<List<ScoreboardDto>> GetBoard2(string board)
         {
             if(board == "Dice")
             {

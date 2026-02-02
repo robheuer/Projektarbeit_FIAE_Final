@@ -26,6 +26,8 @@ namespace RoboHeuer_PRRO.Services
             var userDice = await _context.ScoreDices
                .FirstOrDefaultAsync(u => u.UserName == currentUser);
 
+            Console.WriteLine($"Username isssssssssssssssssss {currentUser}");
+
             var entity = new ScoreDice
             {
                 UserName = currentUser,
@@ -61,7 +63,7 @@ namespace RoboHeuer_PRRO.Services
 
             var userBlackjack = await _context.ScoreBlackjacks
                .FirstOrDefaultAsync(u => u.UserName == currentId);
-
+            
             var entity = new ScoreBlackjack
             {
                 UserName = currentId,
@@ -143,7 +145,7 @@ namespace RoboHeuer_PRRO.Services
             }
         }
         
-        public void CheckWinnerState(int winnerState, ScoreDice x)
+        public void CheckWinnerState(int? winnerState, ScoreDice x)
         {
             switch (winnerState)
             {
@@ -157,7 +159,7 @@ namespace RoboHeuer_PRRO.Services
                     break;
             }
         }
-        public void CheckWinnerState(int winnerState, ScoreBlackjack x)
+        public void CheckWinnerState(int? winnerState, ScoreBlackjack x)
         {
             switch (winnerState)
             {
@@ -171,7 +173,7 @@ namespace RoboHeuer_PRRO.Services
                     break;
             }
         }
-        public void CheckWinnerState(int winnerState, ScoreHangman x, decimal cofizient)
+        public void CheckWinnerState(int? winnerState, ScoreHangman x, decimal cofizient)
         {
             switch (winnerState)
             {

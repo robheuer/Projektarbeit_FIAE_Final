@@ -4,9 +4,7 @@ using RoboHeuer_PRRO.Models;
 
 namespace RoboHeuer_PRRO.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class ScoreDicesController : ControllerBase
+    public class ScoreDicesController : Controller
     {
         private readonly IScore _score;
         public ScoreDicesController(IScore score )
