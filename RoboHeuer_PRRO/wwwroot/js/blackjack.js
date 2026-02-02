@@ -621,7 +621,8 @@ asse.addEventListener('click', (e) => {
     });
 });*/
 
-let activeCard = null;
+////////////////// alte für maus
+/*let activeCard = null;
 
 function resetCard(card) {
    // card.style.zIndex = "0";
@@ -687,9 +688,75 @@ grid.addEventListener('mouseleave', () => {
         resetCard(activeCard);
         activeCard = null;
     }
-});
+});*/
+/////////////////////////////////////////////////////////
+function enableTilt(grid) {
+    let activeCard = null;
+    let activeWrapper = null;
 
-grid1.addEventListener('mousemove', (e) => {
+    grid.addEventListener('pointerdown', (e) => {
+        const wrapper = e.target.closest('.wrapper');
+        if (!wrapper) return;
+
+        activeWrapper = wrapper;
+        activeCard = wrapper.firstElementChild;
+        if (!activeCard) return;
+
+        wrapper.setPointerCapture(e.pointerId);
+    });
+
+    grid.addEventListener('pointermove', (e) => {
+        if (!activeCard || !activeWrapper) return;
+
+        const rect = activeCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateY = (x / rect.width - 0.5) * 50;
+        const rotateX = -(y / rect.height - 0.5) * 50;
+
+        activeWrapper.style.zIndex = "999";
+        activeCard.style.transition = "transform 0.1s ease-out";
+        activeCard.style.transform = `
+            perspective(600px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            scale(1.2)
+        `;
+    });
+
+    grid.addEventListener('pointerup', (e) => {
+        if (activeWrapper) {
+            activeWrapper.releasePointerCapture(e.pointerId);
+        }
+        reset();
+    });
+
+    grid.addEventListener('pointercancel', reset);
+
+    function reset() {
+        if (!activeCard || !activeWrapper) return;
+
+        activeCard.style.transition = "transform 0.3s ease";
+        activeCard.style.transform = `
+            perspective(600px)
+            rotateX(0deg)
+            rotateY(0deg)
+            scale(1)
+        `;
+
+        activeWrapper.style.zIndex = "";
+        activeCard = null;
+        activeWrapper = null;
+    }
+}
+enableTilt(grid);
+enableTilt(grid1);
+
+
+
+/////////////////////// alte für maus 
+/*grid1.addEventListener('mousemove', (e) => {
     const wrapper = e.target.closest('.wrapper');
 
     // Maus ist NICHT mehr über einer Karte
@@ -739,4 +806,5 @@ grid1.addEventListener('mouseleave', () => {
         resetCard(activeCard);
         activeCard = null;
     }
-});
+});*/
+///////////////////////////////////////////////////

@@ -177,3 +177,7 @@ footer p{
     top: calc(50% - 15vh);
 }
 
+#rmModal:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}

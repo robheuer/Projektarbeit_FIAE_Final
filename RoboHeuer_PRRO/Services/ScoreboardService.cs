@@ -55,7 +55,7 @@ namespace RoboHeuer_PRRO.Services
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
-                    WinRate = (x.Win / (x.Win + x.Lose))
+                    WinRate = (x.Win / (x.Win + x.Lose)) * 100
                     
                 }).ToListAsync();
 
@@ -107,7 +107,7 @@ namespace RoboHeuer_PRRO.Services
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
-                    WinRate = (x.Win / (x.Win + x.Lose))
+                    WinRate = (x.Win / (x.Win + x.Lose)) * 100
 
                 }).ToListAsync();
             }
