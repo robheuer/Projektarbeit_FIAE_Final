@@ -107,7 +107,9 @@ class currentUser{
     }
 
     newGame() {
-            
+        
+        console.clear();
+
         Help.removeMassageBlock();
 
         this.#randomWord = words[Math.floor(Math.random() * words.length)];
@@ -124,7 +126,7 @@ class currentUser{
 
         wordBlock.innerHTML = "";
 
-        console.log(this.#randomWord);
+        // console.log(this.#randomWord);
 
         userTryOutCount.innerText = "Anzahl der Versuche: 0";
 
@@ -146,10 +148,10 @@ class currentUser{
 
         this.#existsLetterOpen();
 
-        this.#letters = wordBlock.querySelectorAll('span')
+        this.#letters = wordBlock.querySelectorAll('span');
 
         const howMany = Math.floor(Math.random() * 2);
-        console.log(howMany + 1);
+
         for(let i = 0; i < howMany + 1; i++){
             const randomLetterToOpen = Math.floor(Math.random() * this.#randomWord.length);
             this.#letters[randomLetterToOpen].firstChild.classList.remove('dn');
@@ -203,9 +205,6 @@ class currentUser{
 
         console.log("Type of winnerstate: " + typeof data.WinnerState + " - " + data.WinnerState + " Word: " + data.Word );
 
-        alert();
-
-
         fetch("/Hangman/PostScore", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -232,6 +231,8 @@ class currentUser{
             console.log("Lose. score will be sent");
 
             user.#sendScore(0);
+
+            // Help.playLoseSound();
 
             Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + this.#versuche, "Gesuchtes Wort war: " + this.#randomWord);
         }
@@ -263,9 +264,9 @@ class currentUser{
             }
         }
 
-        alert("scoresend win");
-
         user.#sendScore(1);
+
+        // Help.playWinSound();
 
         this.#isWin = true;
 
@@ -298,6 +299,11 @@ messegeWindowBtn.addEventListener('click', newGame);
 
 alphabet.addEventListener("click", (e) => {
     const letter = e.target.closest("p");
+
+    if(letter == null || e.target.closest("p").hasAttribute("not-a-letter")){
+        return;
+    }
+
 
     if (!letter || !alphabet.contains(letter)) return;
 
