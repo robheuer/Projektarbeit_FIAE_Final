@@ -18,7 +18,8 @@ main {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    align-content: center;
+    display: flex;
+    align-items: center;
 }
 
 .list-group {

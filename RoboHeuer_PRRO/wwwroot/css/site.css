@@ -87,8 +87,11 @@ nav{
 .nav_inner-right{
     gap: 20px;
 }
-.username{
+.username {
     font-size: 25px;
+
+    display: flex;
+    align-items: center;
 }
 body{
     display: grid;

@@ -256,6 +256,6 @@ button:active {
     transform: rotateY(-180deg);
 }
 
-.grid .grid1 {
+#grid, #grid1 {
     touch-action: none;
 }
