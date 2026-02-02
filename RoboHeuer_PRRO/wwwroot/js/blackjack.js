@@ -757,20 +757,40 @@ function enableTilt(grid) {
     /* ---------------- HELPERS ---------------- */
 
     function applyTilt(e, card, wrapper) {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        let clientX, clientY;
 
-        const rotateY = (x / rect.width - 0.5) * 50;
-        const rotateX = -(y / rect.height - 0.5) * 50;
+        if (e.touches) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+
+        const rect = card.getBoundingClientRect();
+
+
+        const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+        const y = Math.max(0, Math.min(clientY - rect.top, rect.height));
+
+        const percentX = x / rect.width;
+        const percentY = y / rect.height;
+
+        const MAX_ROTATION = 15;
+
+        const rotateY = (percentX - 0.5) * MAX_ROTATION * 2;
+        let rotateX = (0.5 - percentY) * MAX_ROTATION * 2;
+
+       
+        rotateX = Math.max(0, rotateX);
 
         wrapper.style.zIndex = "999";
         card.style.transition = "transform 0.1s ease-out";
         card.style.transform = `
-            perspective(600px)
-            rotateX(${rotateX}deg)
-            rotateY(${rotateY}deg)
-            scale(1.2)
+        perspective(600px)
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        scale(1.2)
         `;
     }
 

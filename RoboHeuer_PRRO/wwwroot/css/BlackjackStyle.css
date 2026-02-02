@@ -252,9 +252,9 @@ button:active {
     /* transform: rotateY(-180deg); */
 }
 
-.card-side.front {
-    transform: rotateY(-180deg);
-}
+    .card-side.front {
+        transform: rotateY(-180deg);
+    }
 
 #grid, #grid1 {
     touch-action: none;

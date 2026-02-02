@@ -1,4 +1,6 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+﻿import * as help from "./HelpFunctions.js";
+
+document.addEventListener("DOMContentLoaded", function () {
     //let button = document.getElementById('b1');
     //let div = document.getElementById('ausgabe')
 
@@ -92,12 +94,14 @@
             info = "Du hast  gewonnen ";
             info2 = "Gut Gematch!"
             punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
+            help.playWinSound();
             winnerState = 1;
         }
         else if (sumtotal < sumtotal1) {
             info = "Der Roboter hat  gewonnen";
             info2 = "erneut spielen";
             punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
+            help.playLoseSound();
             winnerState = 0;
         }
         else {
