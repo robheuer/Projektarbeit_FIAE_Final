@@ -5,13 +5,31 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    
     align-items: center;
     text-align: center;
     margin-left: 120px;
     border-radius: 15px;
     gap: 30px;
+    margin-top: 100px;
 }
+
+.info {
+    width: 450px;
+    height: 100px;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-left: 120px;
+    border-radius: 15px;
+    margin-top: 10px;
+    padding: 10px;
+    color: dimgrey;
+}
+
+
 
 main {
     background-image: url('../img/StartseiteBackground.png');
