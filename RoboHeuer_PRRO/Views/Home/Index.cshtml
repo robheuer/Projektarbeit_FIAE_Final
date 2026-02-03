@@ -23,7 +23,9 @@
 	<div class="list-group">
 		@*@Html.ValidationMessageFor(m => m.UserName)*@
 		@Html.EditorForModel()
+	
 		<button type="button" class="btn-primary" id="zufall">Name generieren</button>
+		@* changed the type from sub,it to button to allow to all the information be proceeded.  *@
 		<button type="submit" class="btn btn-primary">Auf geht's!</button>
 	</div>
 	</div>

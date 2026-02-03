@@ -1,10 +1,17 @@
-﻿using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using RoboHeuer_PRRO.Data;
 using RoboHeuer_PRRO.Interfacess;
 using RoboHeuer_PRRO.Models;
+using System.Diagnostics;
+using static Org.BouncyCastle.Math.EC.ECCurve;
+
+using System.Net;
+using System.Net.Mail;
+using System.IO;
+using Microsoft.Extensions.Configuration;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 
 namespace RoboHeuer_PRRO.Controllers
@@ -12,14 +19,17 @@ namespace RoboHeuer_PRRO.Controllers
     public class UserController : Controller
     {
         private readonly AppDbContext _context;
-        
+        private readonly IConfiguration _config;
+
+
         private IUser _user;
         private readonly IMemoryCache _myCache;
-        public UserController(AppDbContext context, IUser user, IMemoryCache myCache)
+        public UserController(IConfiguration config, AppDbContext context, IUser user, IMemoryCache myCache)
         {            
             _context = context;
             _user = user;
             _myCache = myCache;
+            _config = config; // injet the appsettings.json
         }
 
         public async Task<IActionResult> CheckUserName(string UserName)
@@ -58,6 +68,7 @@ namespace RoboHeuer_PRRO.Controllers
 
 
             _myCache.Set("CurrentUser", user.UserName);
+            _myCache.Set("CurrentUserEmail", user.Email);
             _myCache.Set("CurrentUserId", getTmpUser.UserId);
 
             Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
@@ -73,8 +84,60 @@ namespace RoboHeuer_PRRO.Controllers
             _context.ScoreHangmen.Add(emptyUser4Hangman);
             await _context.SaveChangesAsync();
             */
-            
+
+            SentEMailTest();
+
+
             return View("~/Views/Home/danke.cshtml", _myCache.Get("CurrentUser"));
+        }
+
+        public void SentEMailTest()
+        {
+            var email = _myCache.Get("CurrentUserEmail")?.ToString();
+            var username = _myCache.Get("CurrentUser")?.ToString();
+
+            if (email == null)
+                return;
+
+            Console.WriteLine("EMAILservice:-----------------------------------------" + email + " " + username);
+            
+            try
+            {
+                //path to the file
+                var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplates", "Intro.txt");
+
+                //read the file
+
+                var fileData = System.IO.File.ReadAllText(path);
+
+                fileData = fileData.Replace("{Username}", username);
+
+                // send the email :
+
+                new SmtpClient("smtp.gmail.com", 587)
+                {
+                    EnableSsl = true,
+                    UseDefaultCredentials = false,
+                    Credentials = new NetworkCredential(
+                        _config["Email:User"],
+                        _config["Email:Password"]
+                        )
+                }.Send(new MailMessage(
+                    _config["Email:User"],
+                    email,
+                    "Wilkommen!",
+                    fileData
+                    ));
+
+            }
+            catch (SmtpException ex)
+            {
+                //    System.Diagnostics.Debug.WriteLine(ex.Message);
+                //    throw;
+                Console.WriteLine("EMAIL:------------------------------------------------------- not sent.");
+            }
+            
+
         }
     }
 }

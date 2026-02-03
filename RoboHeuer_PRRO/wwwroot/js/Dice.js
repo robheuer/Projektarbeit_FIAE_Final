@@ -1,5 +1,7 @@
 ﻿import * as help from "./HelpFunctions.js";
 
+
+
 document.addEventListener("DOMContentLoaded", function () {
     //let button = document.getElementById('b1');
     //let div = document.getElementById('ausgabe')
@@ -83,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
     //});
 
     
-    
+    const draw_sound = new Audio("/mp3/kidding_me.mp3");
     function checkWinner() {
         let winnerState = 0;
         let info = "";
@@ -96,6 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
             punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
             help.playWinSound();
             winnerState = 1;
+           
         }
         else if (sumtotal < sumtotal1) {
             info = "Der Roboter hat  gewonnen";
@@ -103,10 +106,12 @@ document.addEventListener("DOMContentLoaded", function () {
             punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
             help.playLoseSound();
             winnerState = 0;
+            
         }
         else {
             info = "Es steht unentschieden.";
             punkteText = `Deine Punkten ${sumtotal}  \n\n Roboter Punkte : ${sumtotal1} `;
+            draw_sound.play();
             winnerState = 2;
         }
 
@@ -179,11 +184,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let finish = false;
     let finish1 = false;
-
-
+    //path to the music of the dice 
+    const dice_sound = new Audio("/mp3/dice_roll.mp3");
     button.addEventListener('click', () => {
         let int = Math.floor(Math.random() * 6) + 1;
         let int2 = Math.floor(Math.random() * 6) + 1;
+        //use of the music, for the dice rolling 
+        dice_sound.play();
         let diceImg1 = document.getElementById('dice1');
         let diceImg2 = document.getElementById('dice2');
         diceImg1.src = "/img/Dice/dice" + int + ".png";
@@ -194,9 +201,21 @@ document.addEventListener("DOMContentLoaded", function () {
         clicks1++
         sumtotal1 += int2;
 
+        //added tinme out to the dice show the number that gives and then go back once more to the original (roated/gif) dice 
+        //works on the dice number 1 :dice1;
+        setTimeout(() => {
+            //clicks = 0;
+            //sumtotal = 0;
+
+            diceImg1.src = initialImage;
+            finish = false;
+             /*function to see the winner */
+
+        }, 1000)
 
         let p = document.createElement('p');
         p.textContent = int;
+
         div.appendChild(p);
         /*function to Sum the value when the user roll the dice 2 times */
         if (clicks === 2) {
@@ -215,13 +234,26 @@ document.addEventListener("DOMContentLoaded", function () {
                 finish = true;
                 checkWinner(); /*function to see the winner */
 
-            }, 1000);
+            }, 2000);
 
 
         }
+       
         let p2 = document.createElement('p');
         p2.textContent = int2;
+        setTimeout(() => {
+            //clicks = 0;
+            //sumtotal = 0;
+
+            diceImg2.src = initialImage;
+            finish = false;
+            /*function to see the winner */
+
+        }, 1000)
+        
         div1.appendChild(p2);
+
+       
         /*function to Sum the value when the user roll the dice 2 times */
         if (clicks === 2)
         {
@@ -240,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 diceImg2.src = initialImage;
 
 
-            }, 1000);
+            }, 2000);
 
             
         }

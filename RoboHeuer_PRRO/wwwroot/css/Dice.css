@@ -18,15 +18,19 @@
 .geral {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 30%;
     color: rgb(128, 128, 6);
+    margin-top :2cm;
+    
 }
 
 .firstDice {
+
     text-align: center; /* centraliza o conteúdo */
     display: flex;
     flex-direction: column; /* coloca os elementos em coluna */
-    align-items: flex-start; /* centraliza horizontalmente */
+    align-items: center; /* centraliza horizontalmente */
     gap: 10px; /* espaço entre imagem e botão */
     color: black;
 }
@@ -36,7 +40,7 @@
     text-align: center; /* centraliza o conteúdo */
     display: flex;
     flex-direction: column; /* coloca os elementos em coluna */
-    align-items: flex-start; /* centraliza horizontalmente */
+    align-items: center; /* centraliza horizontalmente */
     gap: 10px; /* espaço entre imagem e botão */
     color: black;
 }
