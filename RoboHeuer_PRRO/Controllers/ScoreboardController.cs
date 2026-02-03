@@ -16,35 +16,36 @@ namespace RoboHeuer_PRRO.Controllers
 
         public async Task<IActionResult> Board()
         {
-            ViewBag.UserName = _memoryCache.Get("CurrentUser");
+            //ViewBag.UserName = _memoryCache.Get("CurrentUser");
             ViewBag.Scoreboard = "Dice";
 
-            var model = await _scoreboardService.GetBoard("Dice");
+            var model = await _scoreboardService.GetBoard("Dice","Ascent","Username");
             return View(model);
         }
 
-        public async Task<IActionResult> ShowBoard(string game)
+        public async Task<IActionResult> ShowBoard(string game, string direction, string column)
         {
-            ViewBag.UserName = _memoryCache.Get("CurrentUser");
+            Console.WriteLine($"{game},{direction},{column}");
+            //ViewBag.UserName = _memoryCache.Get("CurrentUser");
             ViewBag.Scoreboard = "Dice";
 
             if(game == "Dice")
             {
                 Console.WriteLine("--> Scoreboard Controller activated! \n--- --> Game = 'Dice'");
                 ViewBag.Scoreboard = "Dice";
-                return PartialView("_scoreboardResult", await _scoreboardService.GetBoard(game));
+                return PartialView("_scoreboardResult", await _scoreboardService.GetBoard(game, direction, column));
             }
             if (game == "Blackjack")
             {
                 Console.WriteLine("--> Scoreboard Controller activated! \n--- --> Game = 'Blackjack'");
                 ViewBag.Scoreboard = "Blackjack";
-                return PartialView("_scoreboardResult", await _scoreboardService.GetBoard(game));
+                return PartialView("_scoreboardResult", await _scoreboardService.GetBoard(game, direction, column));
             }
             if (game == "Hangman")
             {
                 Console.WriteLine("--> Scoreboard Controller activated! \n--- --> Game = 'Hangman'");
                 ViewBag.Scoreboard = "Hangman";
-                return PartialView("_scoreboardResult", await _scoreboardService.GetBoard(game));
+                return PartialView("_scoreboardResult", await _scoreboardService.GetBoard(game, direction, column));
             }
             return NoContent();
         }

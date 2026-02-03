@@ -16,51 +16,127 @@ namespace RoboHeuer_PRRO.Services
             _memory = memory;
         }
 
-        public async Task<List<ScoreboardDto>> GetBoard(string game)
+        public async Task<List<ScoreboardDto>> GetBoard(string game, string direction, string column)
         {
             if(game == "Dice")
             {
                 Console.WriteLine("--> Scoreboardservice initialized!\n--- --> Game = 'Dice'");
-                var diceScore = await _context.ScoreDices.Select(x => new ScoreboardDto() 
-                { 
-                    UserName = x.UserName,
-                    Win = x.Win,
-                    Lose = x.Lose,
-                    TotalUserscore = x.TotalUserscore
-                }).ToListAsync();
-                return diceScore;
-
-            }
-            else if (game == "Blackjack")
-            {
-                Console.WriteLine("--> Scoreboardservice initialized!\n--- --> Game = 'Blackjack'");
-                var blackjackScore = await _context.ScoreBlackjacks.Select(x => new ScoreboardDto()
+                var diceScore = _context.ScoreDices.Select(x => new ScoreboardDto()
                 {
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
-                    WinRate = x.Win /(x.Win + x.Lose) * 100
-                }).ToListAsync();
-                return blackjackScore;
+                    TotalUserscore = x.TotalUserscore
+                });
 
+                if (direction == "Ascent")
+                {
+                    Console.WriteLine("Ascent Sorting");
+                    diceScore = column switch
+                    {
+                        "Username" => diceScore.OrderBy(x => x.UserName),
+                        "Win" => diceScore.OrderBy(x => x.Win),
+                        "Lose" => diceScore.OrderBy(x => x.Lose),
+                        "Totalscore" => diceScore.OrderBy(x => x.TotalUserscore),
+                        _ => diceScore
+                    };
+
+                }else if(direction == "Descent")
+                {
+                    Console.WriteLine("Ascent Sorting");
+                    diceScore = column switch
+                    {
+                        "Username" => diceScore.OrderByDescending(x => x.UserName),
+                        "Win" => diceScore.OrderByDescending(x => x.Win),
+                        "Lose" => diceScore.OrderByDescending(x => x.Lose),
+                        "Totalscore" => diceScore.OrderByDescending(x => x.TotalUserscore),
+                        _ => diceScore
+                    };
+                }
+
+                return await diceScore.ToListAsync();
+            }
+            else if (game == "Blackjack")
+            {
+                Console.WriteLine("--> Scoreboardservice initialized!\n--- --> Game = 'Blackjack'");
+                var blackjackScore = _context.ScoreBlackjacks.Select(x => new ScoreboardDto()
+                {
+                    UserName = x.UserName,
+                    Win = x.Win,
+                    Lose = x.Lose,
+                    TotalRounds = x.Win + x.Lose,
+                    WinRate = Math.Round((double)x.Win / ((double)x.Win + (double)x.Lose) * 100,2)
+                });
+
+                if (direction == "Ascent")
+                {
+                    Console.WriteLine("Ascent Sorting");
+                    blackjackScore = column switch
+                    {
+                        "Username" => blackjackScore.OrderBy(x => x.UserName),
+                        "Win" => blackjackScore.OrderBy(x => x.Win),
+                        "Lose" => blackjackScore.OrderBy(x => x.Lose),
+                        "TotalRounds" => blackjackScore.OrderBy(x => x.TotalRounds),
+                        "WinRate" => blackjackScore.OrderBy(x => x.WinRate),
+                        _ => blackjackScore
+                    };
+                }
+                else if (direction == "Descent")
+                {
+                    Console.WriteLine("Descent Sorting");
+                    blackjackScore = column switch
+                    {
+                        "Username" => blackjackScore.OrderByDescending(x => x.UserName),
+                        "Win" => blackjackScore.OrderByDescending(x => x.Win),
+                        "Lose" => blackjackScore.OrderByDescending(x => x.Lose),
+                        "TotalRounds" => blackjackScore.OrderByDescending(x => x.TotalRounds),
+                        "WinRate" => blackjackScore.OrderByDescending(x => x.WinRate),
+                        _ => blackjackScore
+                    };
+                }
+                return await blackjackScore.ToListAsync();
             }
             else if (game == "Hangman")
             {
-                Console.WriteLine("--> Scoreboardservice initialized!\n--- --> Game = 'Hangman'");
-                var hangmanScore = await _context.ScoreHangmen.Select(x => new ScoreboardDto()
+                Console.WriteLine("--> Scoreboardservice initialized!\n--- --> Game = 'Blackjack'");
+                var hangmanScore = _context.ScoreHangmen.Select(x => new ScoreboardDto()
                 {
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
                     WinStreak = x.WinStreak,
                     Score = x.TotalScore
-                }).ToListAsync();
-                return hangmanScore;
+                });
 
+                if (direction == "Ascent")
+                {
+                    Console.WriteLine("Ascent Sorting");
+                    hangmanScore = column switch
+                    {
+                        "Username" => hangmanScore.OrderBy(x => x.UserName),
+                        "Win" => hangmanScore.OrderBy(x => x.Win),
+                        "Lose" => hangmanScore.OrderBy(x => x.Lose),
+                        "WinStreak" => hangmanScore.OrderBy(x => x.WinStreak),
+                        "Score" => hangmanScore.OrderBy(x => x.Score),
+                        _ => hangmanScore
+                    };
+                }
+                else if (direction == "Descent")
+                {
+                    Console.WriteLine("Descent Sorting");
+                    hangmanScore = column switch
+                    {
+                        "Username" => hangmanScore.OrderByDescending(x => x.UserName),
+                        "Win" => hangmanScore.OrderByDescending(x => x.Win),
+                        "Lose" => hangmanScore.OrderByDescending(x => x.Lose),
+                        "WinStreak" => hangmanScore.OrderByDescending(x => x.WinStreak),
+                        "Score" => hangmanScore.OrderByDescending(x => x.Score),
+                        _ => hangmanScore
+                    };
+                }
+                return await hangmanScore.ToListAsync();
             }
-
             return null;
-
         }
 
 

@@ -11,6 +11,16 @@ table.table {
     background-color: #BA2B2A; 
 }
 
+/* TABLE HEADER in Sorting Table*/
+th {
+    
+}
+
+th button{
+    
+    background-color: greenyellow;
+}
+
 #scoreboard {
     border: 1px solid #BA2B2A;
     max-height: 60vh; /* altura máxima */
@@ -39,6 +49,11 @@ table.table td {
     text-align: center;
     border-bottom: 1px solid #ddd;
     background-color: white;
+}
+
+/* CurrentUser */
+table.table tr.user td {
+    background-color: #ffe08a;
 }
 
 /* Lines alternating */

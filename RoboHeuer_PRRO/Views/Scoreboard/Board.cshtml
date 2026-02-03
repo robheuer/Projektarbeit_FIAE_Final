@@ -13,14 +13,15 @@
     
 }
 *@
+
 @section Styles{
     <link rel="stylesheet" href="~/css/Scoreboard.css" />
 }
 <div class="scoreboard_wrapper">
     <div class="scoreboardMenu" id="scoreboardMenu">
-        <a class="" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Dice" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
-        <a class="inactive" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Blackjack" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Blackjack</a>
-        <a class="inactive" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Hangman" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Hangman</a>
+        <a class="" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Dice" asp-route-direction="Ascent" asp-route-column="Username" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
+        <a class="inactive" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Blackjack" asp-route-direction="Ascent" asp-route-column="Username" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Blackjack</a>
+        <a class="inactive" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Hangman" asp-route-direction="Ascent" asp-route-column="Username" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Hangman</a>
     </div>
     <div class="scoreboard_inner">
         <div id="scoreboard">@await Html.PartialAsync("_scoreboardResult", Model)</div>
