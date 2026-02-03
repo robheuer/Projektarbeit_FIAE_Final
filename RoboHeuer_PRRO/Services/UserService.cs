@@ -14,7 +14,5 @@ namespace RoboHeuer_PRRO.Services
         {
             _memory = memory;
         }
-
-
     }
 }

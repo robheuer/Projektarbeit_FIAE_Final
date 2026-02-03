@@ -34,7 +34,6 @@ namespace RoboHeuer_PRRO.Services
                 Win = 0,
                 Lose = 0,
                 TotalUserscore = scoreDice.TotalUserscore
-
             };
             Console.WriteLine($"------------------------------------ current before insert to db");
 
@@ -69,8 +68,6 @@ namespace RoboHeuer_PRRO.Services
                 UserName = currentId,
                 Win = 0,
                 Lose = 0,
-
-
             };
             Console.WriteLine($"------------------------------------ current before insert to db");
 
@@ -92,10 +89,8 @@ namespace RoboHeuer_PRRO.Services
         }
         public async Task PutScore(ScoreHangmanDto scoreHangman)
         {
-
             Console.WriteLine("ScoreService - start: ------------------------------------ WinnerState: " + scoreHangman.WinnerState);
             Console.WriteLine("ScoreService - start: ------------------------------------ Word: " + scoreHangman.Word);
-
 
             string currentUser = _memory.Get("CurrentUser").ToString();
             decimal cofizient = scoreHangman.Word.Length * 0.9m;
@@ -144,7 +139,6 @@ namespace RoboHeuer_PRRO.Services
                 await _context.SaveChangesAsync();
             }
         }
-        
         public void CheckWinnerState(int? winnerState, ScoreDice x)
         {
             switch (winnerState)
@@ -190,6 +184,5 @@ namespace RoboHeuer_PRRO.Services
                     break;
             }
         }
-
     }
 }
