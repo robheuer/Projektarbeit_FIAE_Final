@@ -15,16 +15,17 @@ let button2 = document.getElementById('start');
 let button3 = document.getElementById('halten');
 let dis_buttons = document.querySelectorAll('#ziehen, #halten');
 let regeln = document.getElementById('regeln');
+let kartenstappel = document.getElementById('kartenstappel');
 let count = 0;
 let count1 = 0;
-let count2 = 0;
+let counter_kartenstappel = 0;
 let sum = 0;
 let sum1 = 0;
-let n = 0;
 let bild;
 let playerCardsCounter = 0;
 let cpuCardsCounter = 0;
 let rueckseite = "/img/playingCards/kartenruecken.png";
+let current = document.getElementById('start');
 const card_draw_sound = new Audio("/mp3/carddraw.mp3");
 
 function cardFadeInAnimation(kartenmaenge, counter) {
@@ -64,12 +65,217 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+kartenstappel.addEventListener('click', async () => {
+    current.value = "Neu starten";
+  
+    if (counter_kartenstappel <= 0) {
+        dis_buttons.forEach(n => n.disabled = false);
+        for (let i = 0; i < 2; i++) {
+            let wrapper = document.createElement('div');
+            wrapper.className = 'wrapper';
+            km.appendChild(wrapper);
+
+            await fetch("/Blackjack/GetData")
+                .then(r => r.json())
+                .then(data => {
+                    console.log(data);
+                    count = data[1];
+                    bild = data[2];
+                });
+
+            let item = document.createElement('div');
+            item.className = 'karte1';
+            let img = document.createElement('img');
+            img.src = bild;
+            img.classList.add("front", "card-side");
+            let rimg = document.createElement('img');
+            rimg.src = rueckseite;
+            rimg.classList.add("back", "card-side");
+            img.setAttribute("KValue", count);
+            wrapper.appendChild(item);
+            item.appendChild(img);
+            item.appendChild(rimg);
+            sum += count;
+
+            playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
+            card_draw_sound.play();
+
+            let front = km.lastChild.firstChild.firstChild;
+            let back = km.lastChild.firstChild.lastChild;
+            back.animate(
+                [
+                    { transform: 'rotateY(0deg) scale(1)' },
+                    { transform: 'rotateY(90deg) scale(1.2)' },
+                    { transform: 'rotateY(180deg) scale(1)' }
+                ],
+                {
+                    duration: 600,
+                    easing: 'ease-in-out',
+                    fill: 'forwards'
+                }
+            );
+            front.animate(
+                [
+                    { transform: 'rotateY(-180deg) scale(1)' },
+                    { transform: 'rotateY(-90deg) scale(1.2)' },
+                    { transform: 'rotateY(0deg) scale(1)' }
+                ],
+                {
+                    duration: 600,
+                    easing: 'ease-in-out',
+                    fill: 'forwards'
+                }
+            );
+
+
+
+            await sleep(600);
+        }
+        let pSpieler = document.getElementById('standspieler');
+        pSpieler.textContent = sum;
+
+        for (let i = 0; i < 2; i++) {
+            let wrapper = document.createElement('div');
+            wrapper.className = 'wrapper';
+            km1.appendChild(wrapper);
+
+            await fetch("/Blackjack/GetData")
+                .then(r => r.json())
+                .then(data => {
+                    count1 = data[1];
+                    bild = data[2];
+                });
+            let item1 = document.createElement('div');
+            item1.className = 'karte';
+            let img = document.createElement('img');
+            img.src = bild;
+            img.setAttribute("KValue", count1);
+            let rimg = document.createElement('img');
+            rimg.src = rueckseite;
+            rimg.classList.add("back", "card-side");
+            wrapper.appendChild(item1);
+            item1.appendChild(img);
+            item1.appendChild(rimg);
+            sum1 += count1
+            cpuCardsCounter = cardFadeInAnimation(km1, cpuCardsCounter);
+            card_draw_sound.play();
+
+            let front = km1.lastChild.firstChild.firstChild;
+            let back = km1.lastChild.firstChild.lastChild;
+            back.animate(
+                [
+                    { transform: 'rotateY(0deg) scale(1)' },
+                    { transform: 'rotateY(90deg) scale(1.2)' },
+                    { transform: 'rotateY(180deg) scale(1)' }
+                ],
+                {
+                    duration: 600,
+                    easing: 'ease-in-out',
+                    fill: 'forwards'
+                }
+            );
+            front.animate(
+                [
+                    { transform: 'rotateY(-180deg) scale(1)' },
+                    { transform: 'rotateY(-90deg) scale(1.2)' },
+                    { transform: 'rotateY(0deg) scale(1)' }
+                ],
+                {
+                    duration: 600,
+                    easing: 'ease-in-out',
+                    fill: 'forwards'
+                }
+            );
+
+
+            await sleep(600);
+        }
+        let pCpu = document.getElementById('standcpu');
+        pCpu.textContent = sum1;
+
+        let asse = document.querySelectorAll('div#grid1 img')
+        for (let ass = 0; ass < asse.length; ass++) {
+            if (asse[ass].getAttribute("kvalue") == 1 && sum1 + 10 <= 21) {
+                asse[ass].setAttribute("kvalue", "11");
+                let p = document.querySelectorAll('div#grid1 p')
+                p[0].textContent = p[0].textContent - 1 + 11
+                sum1 += 10
+            }
+        }
+        lose_win3();
+    }
+    else {
+        await fetch("/Blackjack/GetData")
+            .then(r => r.json())
+            .then(data => {
+                count = data[1]
+                bild = data[2];
+            });
+        
+        let wrapper = document.createElement('div');
+        wrapper.className = 'wrapper';
+        km.appendChild(wrapper);
+        let item = document.createElement('div');
+        item.className = 'karte1';
+        let img = document.createElement('img');
+        img.src = bild;
+        let rimg = document.createElement('img');
+        rimg.src = rueckseite;
+        rimg.classList.add("back", "card-side");
+        img.setAttribute("KValue", count);
+        wrapper.appendChild(item);
+        item.appendChild(img);
+        item.appendChild(rimg);
+        sum += count;
+        let p = document.querySelectorAll('div#grid p');
+        p[0].remove();
+        let sumdiv = document.createElement('p');
+        sumdiv.textContent = sum;
+        grid.appendChild(sumdiv);
+        playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
+        card_draw_sound.play();
+        let front = km.lastChild.firstChild.firstChild;
+        let back = km.lastChild.firstChild.lastChild;
+        back.animate(
+            [
+                { transform: 'rotateY(0deg) scale(1)' },
+                { transform: 'rotateY(90deg) scale(1.2)' },
+                { transform: 'rotateY(180deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+        front.animate(
+            [
+                { transform: 'rotateY(-180deg) scale(1)' },
+                { transform: 'rotateY(-90deg) scale(1.2)' },
+                { transform: 'rotateY(0deg) scale(1)' }
+            ],
+            {
+                duration: 600,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+
+        lose_win();
+    }
+    counter_kartenstappel++;
+});
+
+
+
 button2.addEventListener('click', async () => {
-    if (count2 != 0) {
+    counter_kartenstappel++;
+    if (current.value == "Neu starten") {
         clearList();
         location.reload();
     }
-    count2++;
+    
+    current.value = "Neu starten";
 
     dis_buttons.forEach(n => n.disabled = false);
     for (let i = 0; i < 2; i++) {
@@ -203,8 +409,7 @@ button2.addEventListener('click', async () => {
     sumdiv2.textContent = sum1;
     grid1.appendChild(sumdiv2);*/
 
-    let current = document.getElementById('start')
-    current.value = "Neu starten"
+    
    
     let asse = document.querySelectorAll('div#grid1 img')
     for (let ass = 0; ass < asse.length; ass++) {
