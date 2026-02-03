@@ -26,10 +26,7 @@ namespace RoboHeuer_PRRO.Controllers
         {
             bool isAvailable = !await _context.Usertables.AnyAsync(u => u.UserName == UserName);
             return Json(isAvailable);
-
         }
-
-        
 
         [HttpPost]
         public async Task<ActionResult<Usertable>> Add(Usertable user)
@@ -51,6 +48,8 @@ namespace RoboHeuer_PRRO.Controllers
 
             _context.Usertables.Add(user);
 
+            
+
             await _context.SaveChangesAsync();
 
             //getting user id from new user from tabel
@@ -63,6 +62,18 @@ namespace RoboHeuer_PRRO.Controllers
 
             Console.WriteLine(_myCache.Get("CurrentUser") + "------------------------ CacheUsername");
 
+            /*
+            var emptyUser4Dice = new ScoreDice() { UserName =  _myCache.Get("CurrentUser").ToString(), Win = 0, Lose = 0, TotalUserscore = 0};
+            _context.ScoreDices.Add(emptyUser4Dice);
+            await _context.SaveChangesAsync();
+            var emptyUser4Blackjack = new ScoreBlackjack() { UserName = _myCache.Get("CurrentUser").ToString(), Win = 0, Lose = 0 };
+            _context.ScoreBlackjacks.Add(emptyUser4Blackjack);
+            await _context.SaveChangesAsync();
+            var emptyUser4Hangman = new ScoreHangman() { UserName = _myCache.Get("CurrentUser").ToString(), Win = 0, Lose = 0 };
+            _context.ScoreHangmen.Add(emptyUser4Hangman);
+            await _context.SaveChangesAsync();
+            */
+            
             return View("~/Views/Home/danke.cshtml", _myCache.Get("CurrentUser"));
         }
     }

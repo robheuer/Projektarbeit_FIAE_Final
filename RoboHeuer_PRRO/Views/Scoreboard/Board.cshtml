@@ -23,7 +23,7 @@
         <a class="inactive" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Hangman" method="Post" data-ajax="true" , data-ajax-update="#scoreboard">Hangman</a>
     </div>
     <div class="scoreboard_inner">
-        <div id="scoreboard"></div>
+        <div id="scoreboard">@await Html.PartialAsync("_scoreboardResult", Model)</div>
     </div>
 </div>
 

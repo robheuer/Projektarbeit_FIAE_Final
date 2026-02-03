@@ -12,5 +12,6 @@ namespace RoboHeuer_PRRO.Models
         public int? Score { get; set; }
         public double? WinRate { get; set; }
         public int? WinStreak { get; set; }
+        public int? TotalRounds { get; set; }
     }
 }

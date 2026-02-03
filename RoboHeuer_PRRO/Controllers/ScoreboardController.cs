@@ -1,9 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
-using MySqlX.XDevAPI.Common;
-using RoboHeuer_PRRO.Models;
 using RoboHeuer_PRRO.Services;
-using System.Threading.Tasks;
 
 namespace RoboHeuer_PRRO.Controllers
 {
@@ -19,9 +16,12 @@ namespace RoboHeuer_PRRO.Controllers
 
         public async Task<IActionResult> Board()
         {
-            return View();
-        }
+            ViewBag.UserName = _memoryCache.Get("CurrentUser");
+            ViewBag.Scoreboard = "Dice";
 
+            var model = await _scoreboardService.GetBoard("Dice");
+            return View(model);
+        }
 
         public async Task<IActionResult> ShowBoard(string game)
         {
@@ -46,12 +46,7 @@ namespace RoboHeuer_PRRO.Controllers
                 ViewBag.Scoreboard = "Hangman";
                 return PartialView("_scoreboardResult", await _scoreboardService.GetBoard(game));
             }
-
-
-
-
             return NoContent();
-
         }
     }
 }
