@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
     //});
 
     
-    
+    const draw_sound = new Audio("/mp3/kidding_me.mp3");
     function checkWinner() {
         let winnerState = 0;
         let info = "";
@@ -111,6 +111,7 @@ document.addEventListener("DOMContentLoaded", function () {
         else {
             info = "Es steht unentschieden.";
             punkteText = `Deine Punkten ${sumtotal}  \n\n Roboter Punkte : ${sumtotal1} `;
+            draw_sound.play();
             winnerState = 2;
         }
 
