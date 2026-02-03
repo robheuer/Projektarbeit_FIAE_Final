@@ -576,8 +576,9 @@ button3.addEventListener('click', async () => {
 let mask = document.getElementById('mask');
 const r = document.getElementById('messegeWindowRegeln');
 const r2 = r.firstElementChild;
+let regelnwrapper = document.getElementById('text_wrapper');
 
-const maskAnimation = mask.animate(
+/*const maskAnimation = mask.animate(
     [{ display: "block", opacity: "0.7"}],
     { duration: 600, easing: "ease-in-out", fill: "forwards" }
 );
@@ -618,6 +619,70 @@ regeln.addEventListener('click', () => {
     shadow.play();
 
    
+    isOpen = !isOpen;
+});*/
+const maskAnimation = mask.animate(
+    [{ opacity: "0.7" }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+maskAnimation.pause();
+
+const modalWindowAnimation = r2.animate(
+    [{ transform: "translate(0px, 0px)"}],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+modalWindowAnimation.pause();
+
+const arrowAnimation = regeln.animate(
+    [{ transform: "translate(-1520px, 80px)" }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+arrowAnimation.pause();
+
+const shadow = r.animate(
+    [{ }],
+    { duration: 600, easing: "ease-in-out", fill: "forwards" }
+);
+shadow.pause();
+
+let isOpen = false;
+regeln.addEventListener('click', () => {
+    const direction = isOpen ? -1 : 1; // wenn offen dann true wenn zu dann false
+    regeln.classList.toggle("ex");
+  
+    if (getComputedStyle(r).display == "none") {
+        mask.style.display = "block";
+        r2.style.display = "flex";
+        r.style.display = "block";
+
+        maskAnimation.playbackRate = direction;
+        modalWindowAnimation.playbackRate = direction;
+        arrowAnimation.playbackRate = direction;
+        shadow.playbackRate = direction;
+        maskAnimation.play();
+        modalWindowAnimation.play();
+        arrowAnimation.play();
+        shadow.play();
+    }
+    else {
+        maskAnimation.playbackRate = direction;
+        modalWindowAnimation.playbackRate = direction;
+        arrowAnimation.playbackRate = direction;
+        shadow.playbackRate = direction;
+        maskAnimation.play();
+        modalWindowAnimation.play();
+        arrowAnimation.play();
+        shadow.play();
+
+        setTimeout(() => {
+            mask.style.display = "none";
+            r2.style.display = "none";
+            r.style.display = "none"; 
+        }, 3000);
+
+        
+    }
+    
     isOpen = !isOpen;
 });
 
