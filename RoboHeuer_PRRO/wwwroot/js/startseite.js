@@ -109,3 +109,30 @@ zufall_button.addEventListener('click', async () => {
     let random_name = liste[index] + "#" + random_number;
     document.getElementById('UserName').value = random_name; 
 });
+
+const form = document.querySelector('form');
+/*
+form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // impede o submit imediato
+
+    const emailInput = document.getElementById('Email').value.trim();
+    const username = document.getElementById('UserName').value;
+
+    // send email if exists
+    if (emailInput !== "") {
+        try {
+            await fetch('/Email/SentEMail', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ Email: emailInput, Username: username })
+            });
+        } catch (err) {
+            console.error("Error sending the email:", err);
+        }
+    }
+
+    // 
+    form.submit();
+}); 
+
+*/

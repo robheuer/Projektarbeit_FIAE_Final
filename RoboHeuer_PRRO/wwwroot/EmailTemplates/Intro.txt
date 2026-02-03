@@ -1,0 +1,46 @@
+Hallo {Username},
+
+vielen Dank, dass du unsere Anwendung ausprobiert hast! Wir hoffen, du hattest Spaß dabei 😊
+
+Dieses Projekt wurde im Rahmen des Fachs Programmierung, unterrichtet von Herrn Hofmann Matthias, entwickelt und von uns Pedro ,Roman, Robert ,Oleksii  Schülern der IT-DR Heuer, umgesetzt.
+
+Für die Umsetzung des Projekts haben wir verschiedene Programmiersprachen und Technologien verwendet:
+
+C#
+
+HTML
+
+CSS
+
+JavaScript
+
+Razor
+
+ASP.NET Core MVC
+
+Die Anwendung besteht aus drei Spielen:
+
+Blackjack
+
+Dice
+
+Hangman
+
+Bevor du ein Spiel auswählst, kannst du deinen Username selbst festlegen oder automatisch generieren lassen. Außerdem kannst du optional deine E-Mail-Adresse eingeben.
+
+Danach kannst du frei entscheiden, welches Spiel du spielen möchtest.
+Jedes Spiel verfügt über Interaktionsbuttons, die mit JavaScript umgesetzt wurden.
+Das Front-End wurde mit HTML, CSS und JavaScript erstellt, während das Back-End in C# entwickelt wurde.
+
+Während deiner Session kannst du jederzeit deinen Score einsehen und beliebig zwischen den Spielen wechseln.
+Benutzernamen, Scores sowie Siege und Niederlagen werden in einer Datenbank gespeichert, mit der das System kontinuierlich interagiert.
+Dies zeigt, wie die Spiellogik effektiv in ein Datenmodell integriert ist, das wiederverwendet und sogar in zukünftige Anwendungen, wie z. B. einen Roboter, eingebunden werden kann.
+
+Neugierig geworden oder Lust, mehr zu lernen?
+Dann schau auf der Website unserer Schule vorbei 👉 https://www.drheuer.de/
+
+Wir freuen uns auf dich!
+Bis bald 👋
+
+Projektteam
+IT-DR Heuer
