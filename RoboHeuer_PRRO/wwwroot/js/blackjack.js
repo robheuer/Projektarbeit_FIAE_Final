@@ -231,6 +231,7 @@ kartenstappel.addEventListener('click', async () => {
         p[0].remove();
         let sumdiv = document.createElement('p');
         sumdiv.textContent = sum;
+        sumdiv.id = "standspieler";
         grid.appendChild(sumdiv);
         playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
         card_draw_sound.play();
