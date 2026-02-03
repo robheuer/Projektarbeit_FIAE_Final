@@ -67,14 +67,28 @@ main {
     height: 300px; 
     gap: 10px;
 }
-.karten p {
-    font-size: 45px;
-    text-align: center;
-    min-width: 60px;
-    height: 40px;
-}   
+    .karten p {
+        font-size: 80px;
+        text-align: center;
+        min-width: 60px;
+        height: 40px;
+        font-family: lasVegas;
+        color: red;
+    }
+#standcpu {
+    position: relative;
+    left: 300px;
+    top: -150px;
+}
+#standspieler {
+    position: relative;
+    left: 300px;
+    top: 100px;
+}
+
 #grid {
-    flex-direction: column-reverse;
+    flex-direction: row;
+
 }
 
 

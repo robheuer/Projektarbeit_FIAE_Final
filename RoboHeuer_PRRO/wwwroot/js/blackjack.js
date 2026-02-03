@@ -453,6 +453,7 @@ button.addEventListener('click', async () => {
     p[0].remove();
     let sumdiv = document.createElement('p');
     sumdiv.textContent = sum;
+    sumdiv.id = "standspieler";
     grid.appendChild(sumdiv);
     playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
     card_draw_sound.play();
@@ -523,6 +524,7 @@ button3.addEventListener('click', async () => {
         p[0].remove();
         let sumdiv = document.createElement('p');
         sumdiv.textContent = sum1;
+        sumdiv.id = "standcpu";
         grid1.appendChild(sumdiv);
         if (sum1 > sum && sum1 < 21 && sum < 21) {
             //setTimeout(() => {
@@ -576,7 +578,6 @@ button3.addEventListener('click', async () => {
 let mask = document.getElementById('mask');
 const r = document.getElementById('messegeWindowRegeln');
 const r2 = r.firstElementChild;
-let regelnwrapper = document.getElementById('text_wrapper');
 
 /*const maskAnimation = mask.animate(
     [{ display: "block", opacity: "0.7"}],
@@ -678,7 +679,7 @@ regeln.addEventListener('click', () => {
             mask.style.display = "none";
             r2.style.display = "none";
             r.style.display = "none"; 
-        }, 3000);
+        }, 1000);
 
         
     }
