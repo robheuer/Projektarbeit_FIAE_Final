@@ -825,7 +825,7 @@ enableTilt(grid1);
     const percentX = x / rect.width - 0.5;
     const percentY = y / rect.height - 0.5;
 
-    const rotateY = percentX * 50;
+    const rotateY = percentX * 50; 
     const rotateX = -percentY * 50;
 
     //card.style.position = "relative";
