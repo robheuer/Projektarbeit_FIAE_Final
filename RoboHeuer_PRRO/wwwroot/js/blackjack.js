@@ -231,6 +231,7 @@ kartenstappel.addEventListener('click', async () => {
         p[0].remove();
         let sumdiv = document.createElement('p');
         sumdiv.textContent = sum;
+        sumdiv.id = "standspieler";
         grid.appendChild(sumdiv);
         playerCardsCounter = cardFadeInAnimation(km, playerCardsCounter);
         card_draw_sound.play();
@@ -488,6 +489,18 @@ button.addEventListener('click', async () => {
 });
 
 button3.addEventListener('click', async () => {
+    let asse = document.querySelectorAll('div#grid img');
+    if (sum > 21) {
+        for (let ass = 0; ass < asse.length; ass++) {
+            //console.log(asse[ass].textContent)
+            if (asse[ass].getAttribute("kvalue") == 11) {
+                asse[ass].setAttribute("kvalue", "1");
+                let p = document.querySelectorAll('div#grid p');
+                p[0].textContent = p[0].textContent - 11 + 1;
+                sum = sum - 11 + 1
+            }
+        }
+    }
     while (sum1 < sum && sum1 < 21 && sum <= 21) {
         let asse = document.querySelectorAll('div#grid1 img')
         let wrapper = document.createElement('div');

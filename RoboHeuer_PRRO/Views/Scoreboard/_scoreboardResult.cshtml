@@ -2,9 +2,13 @@
 @inject IUrlHelperFactory UrlHelperFactory
 @{
     string sb = ViewBag.Scoreboard;
-    string un = ViewBag.UserName;
+    //string un = ViewBag.UserName;
 }
-
+@using Microsoft.Extensions.Caching.Memory
+@inject IMemoryCache _myCache
+@{
+    object? currentUser = _myCache.Get("CurrentUser");
+}
 @using RoboHeuer_PRRO.Models;
 @using RoboHeuer_PRRO.Extensions;
 @model List<ScoreboardDto>
@@ -15,13 +19,13 @@
 
 @if(sb == "Dice")
 {
-    @Html.DiceScoreToTable(Model, un)
+    @Html.DiceScoreToTable(Model, UrlHelperFactory, currentUser)
 }else if(sb == "Blackjack")
 {
-    @Html.BlackjackScoreToTable(Model, un)
+    @Html.BlackjackScoreToTable(Model, UrlHelperFactory, currentUser)
 }
 else if (sb == "Hangman")
 {
-    @Html.HangmanScoreToTable(Model, un)
+    @Html.HangmanScoreToTable(Model, UrlHelperFactory, currentUser)
 }
 
