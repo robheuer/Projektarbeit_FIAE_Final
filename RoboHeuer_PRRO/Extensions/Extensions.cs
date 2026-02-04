@@ -27,7 +27,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellUsername = new TagBuilder("th");
             var tableHeadCellUsernameDiv = new TagBuilder("div");
             tableHeadCellUsernameDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellUsernameDiv.InnerHtml.Append("Username");
+            tableHeadCellUsernameDiv.InnerHtml.AppendHtml(Span4Head("Username"));
             tableHeadCellUsernameDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper,"Ascent", "Username"));
             tableHeadCellUsernameDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper,"Descent", "Username"));
             tableHeadCellUsername.InnerHtml.AppendHtml(tableHeadCellUsernameDiv);
@@ -37,7 +37,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellWin = new TagBuilder("th");
             var tableHeadCellWinDiv = new TagBuilder("div");
             tableHeadCellWinDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellWinDiv.InnerHtml.Append("Win");
+            tableHeadCellWinDiv.InnerHtml.AppendHtml(Span4Head("Win"));
             tableHeadCellWinDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper, "Ascent", "Win"));
             tableHeadCellWinDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper, "Descent", "Win"));
             tableHeadCellWin.InnerHtml.AppendHtml(tableHeadCellWinDiv);
@@ -47,17 +47,27 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellLose = new TagBuilder("th");
             var tableHeadCellLoseDiv = new TagBuilder("div");
             tableHeadCellLoseDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellLoseDiv.InnerHtml.Append("Lose");
+            tableHeadCellLoseDiv.InnerHtml.AppendHtml(Span4Head("Lose"));
             tableHeadCellLoseDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper, "Ascent", "Lose"));
             tableHeadCellLoseDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper, "Descent", "Lose"));
             tableHeadCellLose.InnerHtml.AppendHtml(tableHeadCellLoseDiv);
             tableHeadRow.InnerHtml.AppendHtml(tableHeadCellLose);
-            
+
+            // Tabellen-Header 5. Spalte für Draw
+            var tableDraw = new TagBuilder("th");
+            var tableDrawDiv = new TagBuilder("div");
+            tableDrawDiv.AddCssClass("scoreboardTableHeader");
+            tableDrawDiv.InnerHtml.AppendHtml(Span4Head("Draw"));
+            tableDrawDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper, "Ascent", "Draw"));
+            tableDrawDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper, "Descent", "Draw"));
+            tableDraw.InnerHtml.AppendHtml(tableDrawDiv);
+            tableHeadRow.InnerHtml.AppendHtml(tableDraw);
+
             // Tabellen-Header 4. Spalte für Totalscore
             var tableHeadCellScore = new TagBuilder("th");
             var tableHeadCellScoreDiv = new TagBuilder("div");
             tableHeadCellScoreDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellScoreDiv.InnerHtml.Append("Total Score");
+            tableHeadCellScoreDiv.InnerHtml.AppendHtml(Span4Head("Total Score"));
             tableHeadCellScoreDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper, "Ascent", "Totalscore"));
             tableHeadCellScoreDiv.InnerHtml.AppendHtml(SortingButton("Dice", urlHelper, "Descent", "Totalscore"));
             tableHeadCellScore.InnerHtml.AppendHtml(tableHeadCellScoreDiv);
@@ -77,7 +87,22 @@ namespace RoboHeuer_PRRO.Extensions
                 }
 
                 var tdName = new TagBuilder("td");
-                tdName.InnerHtml.Append(scoreboardDto.UserName);
+                var spanName = new TagBuilder("span");
+                spanName.AddCssClass("username");
+                if (scoreboardDto.UserName == username)
+                {
+                    spanName.InnerHtml.Append(username);
+                    tdName.InnerHtml.AppendHtml(spanName);
+                    var span = new TagBuilder("span");
+                    span.AddCssClass("du");
+                    span.InnerHtml.Append(" (Du)");
+                    tdName.InnerHtml.AppendHtml(span);
+                }
+                else
+                {
+                    spanName.InnerHtml.Append(scoreboardDto.UserName);
+                    tdName.InnerHtml.AppendHtml(spanName);
+                }
                 row.InnerHtml.AppendHtml(tdName);
 
                 if (list != null)
@@ -89,6 +114,10 @@ namespace RoboHeuer_PRRO.Extensions
                     var tdLose = new TagBuilder("td");
                     tdLose.InnerHtml.Append(scoreboardDto.Lose.ToString());
                     row.InnerHtml.AppendHtml(tdLose);
+
+                    var tdDraw = new TagBuilder("td");
+                    tdDraw.InnerHtml.Append(scoreboardDto.Draw.ToString());
+                    row.InnerHtml.AppendHtml(tdDraw);
 
                     var tdUserScore = new TagBuilder("td");
                     tdUserScore.InnerHtml.Append(scoreboardDto.TotalUserscore.ToString());
@@ -117,7 +146,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellUsername = new TagBuilder("th");
             var tableHeadCellUsernameDiv = new TagBuilder("div");
             tableHeadCellUsernameDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellUsernameDiv.InnerHtml.Append("Username");
+            tableHeadCellUsernameDiv.InnerHtml.AppendHtml(Span4Head("Username"));
             tableHeadCellUsernameDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Ascent", "Username"));
             tableHeadCellUsernameDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Descent", "Username"));
             tableHeadCellUsername.InnerHtml.AppendHtml(tableHeadCellUsernameDiv);
@@ -127,7 +156,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellWin = new TagBuilder("th");
             var tableHeadCellWinDiv = new TagBuilder("div");
             tableHeadCellWinDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellWinDiv.InnerHtml.Append("Win");
+            tableHeadCellWinDiv.InnerHtml.AppendHtml(Span4Head("Win"));
             tableHeadCellWinDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Ascent", "Win"));
             tableHeadCellWinDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Descent", "Win"));
             tableHeadCellWin.InnerHtml.AppendHtml(tableHeadCellWinDiv);
@@ -137,7 +166,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellLose = new TagBuilder("th");
             var tableHeadCellLoseDiv = new TagBuilder("div");
             tableHeadCellLoseDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellLoseDiv.InnerHtml.Append("Win");
+            tableHeadCellLoseDiv.InnerHtml.AppendHtml(Span4Head("Lose"));
             tableHeadCellLoseDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Ascent", "Lose"));
             tableHeadCellLoseDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Descent", "Lose"));
             tableHeadCellLose.InnerHtml.AppendHtml(tableHeadCellLoseDiv);
@@ -147,7 +176,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellTotalRounds = new TagBuilder("th");
             var tableHeadCellTotalRoundsDiv = new TagBuilder("div");
             tableHeadCellTotalRoundsDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellTotalRoundsDiv.InnerHtml.Append("Total Rounds");
+            tableHeadCellTotalRoundsDiv.InnerHtml.AppendHtml(Span4Head("Total Rounds"));
             tableHeadCellTotalRoundsDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Ascent", "TotalRounds"));
             tableHeadCellTotalRoundsDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Descent", "TotalRounds"));
             tableHeadCellTotalRounds.InnerHtml.AppendHtml(tableHeadCellTotalRoundsDiv);
@@ -157,7 +186,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellWinRate = new TagBuilder("th");
             var tableHeadCellWinRateDiv = new TagBuilder("div");
             tableHeadCellWinRateDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellWinRateDiv.InnerHtml.Append("Win Rate");
+            tableHeadCellWinRateDiv.InnerHtml.AppendHtml(Span4Head("Win Rate"));
             tableHeadCellWinRateDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Ascent", "WinRate"));
             tableHeadCellWinRateDiv.InnerHtml.AppendHtml(SortingButton("Blackjack", urlHelper, "Descent", "WinRate"));
             tableHeadCellWinRate.InnerHtml.AppendHtml(tableHeadCellWinRateDiv);
@@ -175,7 +204,7 @@ namespace RoboHeuer_PRRO.Extensions
                 }
 
                 var tdName = new TagBuilder("td");
-                tdName.InnerHtml.Append(scoreboardDto.UserName);
+                tdName.InnerHtml.Append($"{scoreboardDto.UserName} (Du)");
                 row.InnerHtml.AppendHtml(tdName);
 
                 if (list != null)
@@ -193,7 +222,7 @@ namespace RoboHeuer_PRRO.Extensions
                     row.InnerHtml.AppendHtml(tdTotalRounds);
 
                     var tdWinRate = new TagBuilder("td");
-                    tdWinRate.InnerHtml.Append(scoreboardDto.WinRate.ToString());
+                    tdWinRate.InnerHtml.Append($"{scoreboardDto.WinRate.ToString()} %");
                     row.InnerHtml.AppendHtml(tdWinRate);
                 }
                 table.InnerHtml.AppendHtml(row);
@@ -220,7 +249,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellUsername = new TagBuilder("th");
             var tableHeadCellUsernameDiv = new TagBuilder("div");
             tableHeadCellUsernameDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellUsernameDiv.InnerHtml.Append("Username");
+            tableHeadCellUsernameDiv.InnerHtml.AppendHtml(Span4Head("Username"));
             tableHeadCellUsernameDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Ascent", "Username"));
             tableHeadCellUsernameDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Descent", "Username"));
             tableHeadCellUsername.InnerHtml.AppendHtml(tableHeadCellUsernameDiv);
@@ -230,7 +259,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellWin = new TagBuilder("th");
             var tableHeadCellWinDiv = new TagBuilder("div");
             tableHeadCellWinDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellWinDiv.InnerHtml.Append("Win");
+            tableHeadCellWinDiv.InnerHtml.AppendHtml(Span4Head("Win"));
             tableHeadCellWinDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Ascent", "Win"));
             tableHeadCellWinDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Descent", "Win"));
             tableHeadCellWin.InnerHtml.AppendHtml(tableHeadCellWinDiv);
@@ -240,7 +269,7 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellLose = new TagBuilder("th");
             var tableHeadCellLoseDiv = new TagBuilder("div");
             tableHeadCellLoseDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellLoseDiv.InnerHtml.Append("Win");
+            tableHeadCellLoseDiv.InnerHtml.AppendHtml(Span4Head("Lose"));
             tableHeadCellLoseDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Ascent", "Lose"));
             tableHeadCellLoseDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Descent", "Lose"));
             tableHeadCellLose.InnerHtml.AppendHtml(tableHeadCellLoseDiv);
@@ -250,17 +279,37 @@ namespace RoboHeuer_PRRO.Extensions
             var tableHeadCellWinStreak = new TagBuilder("th");
             var tableHeadCellWinStreakDiv = new TagBuilder("div");
             tableHeadCellWinStreakDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellWinStreakDiv.InnerHtml.Append("Win Streak");
+            tableHeadCellWinStreakDiv.InnerHtml.AppendHtml(Span4Head("WinStreak"));
             tableHeadCellWinStreakDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Ascent", "WinStreak"));
             tableHeadCellWinStreakDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Descent", "WinStreak"));
             tableHeadCellWinStreak.InnerHtml.AppendHtml(tableHeadCellWinStreakDiv);
             tableHeadRow.InnerHtml.AppendHtml(tableHeadCellWinStreak);
 
-            // Tabellen-Header 5. Spalte für WinRate
+            // Tabellen-Header 5. Spalte für LongestWord
+            var tableHeadCellLongestWord = new TagBuilder("th");
+            var tableHeadCellLongestWordDiv = new TagBuilder("div");
+            tableHeadCellLongestWordDiv.AddCssClass("scoreboardTableHeader");
+            tableHeadCellLongestWordDiv.InnerHtml.AppendHtml(Span4Head("Longest Word"));
+            tableHeadCellLongestWordDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Ascent", "LongestWord"));
+            tableHeadCellLongestWordDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Descent", "LongestWord"));
+            tableHeadCellLongestWord.InnerHtml.AppendHtml(tableHeadCellLongestWordDiv);
+            tableHeadRow.InnerHtml.AppendHtml(tableHeadCellLongestWord);
+
+            // Tabellen-Header 6. Spalte für WinRate
+            var tableHeadCellWinRate = new TagBuilder("th");
+            var tableHeadCellWinRateDiv = new TagBuilder("div");
+            tableHeadCellWinRateDiv.AddCssClass("scoreboardTableHeader");
+            tableHeadCellWinRateDiv.InnerHtml.AppendHtml(Span4Head("Win Rate"));
+            tableHeadCellWinRateDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Ascent", "WinRate"));
+            tableHeadCellWinRateDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Descent", "WinRate"));
+            tableHeadCellWinRate.InnerHtml.AppendHtml(tableHeadCellWinRateDiv);
+            tableHeadRow.InnerHtml.AppendHtml(tableHeadCellWinRate);
+
+            // Tabellen-Header 7. Spalte für Score
             var tableHeadCellTotalScore = new TagBuilder("th");
             var tableHeadCellTotalScoreDiv = new TagBuilder("div");
             tableHeadCellTotalScoreDiv.AddCssClass("scoreboardTableHeader");
-            tableHeadCellTotalScoreDiv.InnerHtml.Append("Score");
+            tableHeadCellTotalScoreDiv.InnerHtml.AppendHtml(Span4Head("Score"));
             tableHeadCellTotalScoreDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Ascent", "Score"));
             tableHeadCellTotalScoreDiv.InnerHtml.AppendHtml(SortingButton("Hangman", urlHelper, "Descent", "Score"));
             tableHeadCellTotalScore.InnerHtml.AppendHtml(tableHeadCellTotalScoreDiv);
@@ -272,8 +321,13 @@ namespace RoboHeuer_PRRO.Extensions
                 var scoreboardDto = list[i];
                 string username = (string)uname;
 
+                if (scoreboardDto.UserName == (string)uname)
+                {
+                    row.AddCssClass("user");
+                }
+
                 var tdName = new TagBuilder("td");
-                tdName.InnerHtml.Append(scoreboardDto.UserName);
+                tdName.InnerHtml.Append($"{scoreboardDto.UserName} (Du)");
                 row.InnerHtml.AppendHtml(tdName);
 
                 if (list != null)
@@ -289,6 +343,14 @@ namespace RoboHeuer_PRRO.Extensions
                     var tdWinStreak = new TagBuilder("td");
                     tdWinStreak.InnerHtml.Append(scoreboardDto.WinStreak.ToString());
                     row.InnerHtml.AppendHtml(tdWinStreak);
+
+                    var tdLongestWord = new TagBuilder("td");
+                    tdLongestWord.InnerHtml.Append(scoreboardDto.LongestWord.ToString());
+                    row.InnerHtml.AppendHtml(tdLongestWord);
+
+                    var tdWinRate = new TagBuilder("td");
+                    tdWinRate.InnerHtml.Append($"{scoreboardDto.WinRate.ToString()} %");
+                    row.InnerHtml.AppendHtml(tdWinRate);
 
                     var tdScore = new TagBuilder("td");
                     tdScore.InnerHtml.Append(scoreboardDto.Score.ToString());
@@ -317,6 +379,16 @@ namespace RoboHeuer_PRRO.Extensions
 
             return new TagBuilder(form);
         }
+    
+        public static TagBuilder Span4Head(string head)
+        {
+            var spann = new TagBuilder("span");
+            spann.AddCssClass("username");
+            spann.InnerHtml.Append(head);
+
+            return spann;
+        }
+        
     }
 }
 

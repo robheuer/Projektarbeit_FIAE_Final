@@ -33,6 +33,7 @@ namespace RoboHeuer_PRRO.Services
                 UserName = currentUser,
                 Win = 0,
                 Lose = 0,
+                Draw = 0,
                 TotalUserscore = scoreDice.TotalUserscore
             };
             Console.WriteLine($"------------------------------------ current before insert to db");
@@ -150,6 +151,7 @@ namespace RoboHeuer_PRRO.Services
                     x.Win++;
                     break;
                 case 2:
+                    x.Draw++;
                     break;
             }
         }

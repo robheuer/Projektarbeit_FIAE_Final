@@ -26,4 +26,7 @@ public partial class ScoreDice
 
     [Column("total_user_score")]
     public int? TotalUserscore { get; set; }
+
+    [Column("draw")]
+    public int? Draw {  get; set; }
 }
