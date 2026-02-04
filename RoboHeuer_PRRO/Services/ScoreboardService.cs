@@ -36,9 +36,9 @@ namespace RoboHeuer_PRRO.Services
                     diceScore = column switch
                     {
                         "Username" => diceScore.OrderBy(x => x.UserName),
-                        "Win" => diceScore.OrderBy(x => x.Win),
-                        "Lose" => diceScore.OrderBy(x => x.Lose),
-                        "Draw" => diceScore.OrderBy(x => x.Draw),
+                        "Win" => diceScore.OrderBy(x => x.Win).ThenBy(x => x.TotalUserscore),
+                        "Lose" => diceScore.OrderBy(x => x.Lose).ThenBy(x => x.TotalUserscore),
+                        "Draw" => diceScore.OrderBy(x => x.Draw).ThenBy(x => x.TotalUserscore),
                         "Totalscore" => diceScore.OrderBy(x => x.TotalUserscore),
                         _ => diceScore
                     };
@@ -49,9 +49,9 @@ namespace RoboHeuer_PRRO.Services
                     diceScore = column switch
                     {
                         "Username" => diceScore.OrderByDescending(x => x.UserName),
-                        "Win" => diceScore.OrderByDescending(x => x.Win),
-                        "Lose" => diceScore.OrderByDescending(x => x.Lose),
-                        "Draw" => diceScore.OrderByDescending(x => x.Draw),
+                        "Win" => diceScore.OrderByDescending(x => x.Win).ThenByDescending(x => x.TotalUserscore),
+                        "Lose" => diceScore.OrderByDescending(x => x.Lose).ThenByDescending(x => x.TotalUserscore),
+                        "Draw" => diceScore.OrderByDescending(x => x.Draw).ThenByDescending(x => x.TotalUserscore),
                         "Totalscore" => diceScore.OrderByDescending(x => x.TotalUserscore),
                         _ => diceScore
                     };
@@ -77,10 +77,10 @@ namespace RoboHeuer_PRRO.Services
                     blackjackScore = column switch
                     {
                         "Username" => blackjackScore.OrderBy(x => x.UserName),
-                        "Win" => blackjackScore.OrderBy(x => x.Win),
-                        "Lose" => blackjackScore.OrderBy(x => x.Lose),
-                        "TotalRounds" => blackjackScore.OrderBy(x => x.TotalRounds),
-                        "WinRate" => blackjackScore.OrderBy(x => x.WinRate),
+                        "Win" => blackjackScore.OrderBy(x => x.Win).ThenBy(x => x.WinRate),
+                        "Lose" => blackjackScore.OrderBy(x => x.Lose).ThenBy(x => x.WinRate),
+                        "TotalRounds" => blackjackScore.OrderBy(x => x.TotalRounds).ThenBy(x => x.WinRate),
+                        "WinRate" => blackjackScore.OrderBy(x => x.WinRate).ThenBy(x => x.Win),
                         _ => blackjackScore
                     };
                 }
@@ -90,10 +90,10 @@ namespace RoboHeuer_PRRO.Services
                     blackjackScore = column switch
                     {
                         "Username" => blackjackScore.OrderByDescending(x => x.UserName),
-                        "Win" => blackjackScore.OrderByDescending(x => x.Win),
-                        "Lose" => blackjackScore.OrderByDescending(x => x.Lose),
-                        "TotalRounds" => blackjackScore.OrderByDescending(x => x.TotalRounds),
-                        "WinRate" => blackjackScore.OrderByDescending(x => x.WinRate),
+                        "Win" => blackjackScore.OrderByDescending(x => x.Win).ThenByDescending(x => x.WinRate),
+                        "Lose" => blackjackScore.OrderByDescending(x => x.Lose).ThenByDescending(x => x.WinRate),
+                        "TotalRounds" => blackjackScore.OrderByDescending(x => x.TotalRounds).ThenByDescending(x => x.WinRate),
+                        "WinRate" => blackjackScore.OrderByDescending(x => x.WinRate).ThenByDescending(x => x.Win),
                         _ => blackjackScore
                     };
                 }
@@ -119,12 +119,12 @@ namespace RoboHeuer_PRRO.Services
                     hangmanScore = column switch
                     {
                         "Username" => hangmanScore.OrderBy(x => x.UserName),
-                        "Win" => hangmanScore.OrderBy(x => x.Win),
-                        "Lose" => hangmanScore.OrderBy(x => x.Lose),
-                        "WinStreak" => hangmanScore.OrderBy(x => x.WinStreak),
+                        "Win" => hangmanScore.OrderBy(x => x.Win).ThenBy(x => x.Score),
+                        "Lose" => hangmanScore.OrderBy(x => x.Lose).ThenBy(x => x.Score),
+                        "WinStreak" => hangmanScore.OrderBy(x => x.WinStreak).ThenBy(x => x.Score),
                         "LongestWord" => hangmanScore.OrderBy(x => x.LongestWord),
-                        "WinRate" => hangmanScore.OrderBy (x => x.WinRate),
-                        "Score" => hangmanScore.OrderBy(x => x.Score),
+                        "WinRate" => hangmanScore.OrderBy(x => x.WinRate).ThenBy(y => y.Score),
+                        "Score" => hangmanScore.OrderBy(x => x.Score).ThenBy(x => x.Win),
                         _ => hangmanScore
                     };
                 }
@@ -134,12 +134,12 @@ namespace RoboHeuer_PRRO.Services
                     hangmanScore = column switch
                     {
                         "Username" => hangmanScore.OrderByDescending(x => x.UserName),
-                        "Win" => hangmanScore.OrderByDescending(x => x.Win),
-                        "Lose" => hangmanScore.OrderByDescending(x => x.Lose),
-                        "WinStreak" => hangmanScore.OrderByDescending(x => x.WinStreak),
-                        "LongestWord" => hangmanScore.OrderByDescending(x => x.LongestWord),
-                        "WinRate" => hangmanScore.OrderByDescending(x => x.WinRate),
-                        "Score" => hangmanScore.OrderByDescending(x => x.Score),
+                        "Win" => hangmanScore.OrderByDescending(x => x.Win).ThenByDescending(x => x.Score),
+                        "Lose" => hangmanScore.OrderByDescending(x => x.Lose).ThenByDescending(x => x.Score),
+                        "WinStreak" => hangmanScore.OrderByDescending(x => x.WinStreak).ThenByDescending(x => x.Score),
+                        "LongestWord" => hangmanScore.OrderByDescending(x => x.LongestWord).ThenByDescending(x => x.Score),
+                        "WinRate" => hangmanScore.OrderByDescending(x => x.WinRate).ThenByDescending(y => y.Score),
+                        "Score" => hangmanScore.OrderByDescending(x => x.Score).ThenByDescending(x => x.Win),
                         _ => hangmanScore
                     };
                 }
