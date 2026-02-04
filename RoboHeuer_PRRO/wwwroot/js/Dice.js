@@ -234,7 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 finish = true;
                 checkWinner(); /*function to see the winner */
 
-            }, 2000);
+            }, 1000);
 
 
         }
@@ -272,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 diceImg2.src = initialImage;
 
 
-            }, 2000);
+            }, 1000);
 
             
         }
