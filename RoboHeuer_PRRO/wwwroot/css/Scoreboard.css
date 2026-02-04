@@ -21,6 +21,11 @@ th button{
 
 }
 
+span.du {
+    display: flex;
+    flex-direction: column;
+}
+
 span.username{
     padding-right: 10px;
 }
