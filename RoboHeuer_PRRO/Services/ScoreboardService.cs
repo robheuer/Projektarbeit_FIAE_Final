@@ -26,6 +26,7 @@ namespace RoboHeuer_PRRO.Services
                     UserName = x.UserName,
                     Win = x.Win,
                     Lose = x.Lose,
+                    Draw = x.Draw,
                     TotalUserscore = x.TotalUserscore
                 });
 
@@ -37,6 +38,7 @@ namespace RoboHeuer_PRRO.Services
                         "Username" => diceScore.OrderBy(x => x.UserName),
                         "Win" => diceScore.OrderBy(x => x.Win),
                         "Lose" => diceScore.OrderBy(x => x.Lose),
+                        "Draw" => diceScore.OrderBy(x => x.Draw),
                         "Totalscore" => diceScore.OrderBy(x => x.TotalUserscore),
                         _ => diceScore
                     };
@@ -49,6 +51,7 @@ namespace RoboHeuer_PRRO.Services
                         "Username" => diceScore.OrderByDescending(x => x.UserName),
                         "Win" => diceScore.OrderByDescending(x => x.Win),
                         "Lose" => diceScore.OrderByDescending(x => x.Lose),
+                        "Draw" => diceScore.OrderByDescending(x => x.Draw),
                         "Totalscore" => diceScore.OrderByDescending(x => x.TotalUserscore),
                         _ => diceScore
                     };
@@ -105,6 +108,8 @@ namespace RoboHeuer_PRRO.Services
                     Win = x.Win,
                     Lose = x.Lose,
                     WinStreak = x.WinStreak,
+                    LongestWord = x.LongestWord,
+                    WinRate = Math.Round((double)x.Win / ((double)x.Win + (double)x.Lose) * 100, 2),
                     Score = x.TotalScore
                 });
 
@@ -117,6 +122,8 @@ namespace RoboHeuer_PRRO.Services
                         "Win" => hangmanScore.OrderBy(x => x.Win),
                         "Lose" => hangmanScore.OrderBy(x => x.Lose),
                         "WinStreak" => hangmanScore.OrderBy(x => x.WinStreak),
+                        "LongestWord" => hangmanScore.OrderBy(x => x.LongestWord),
+                        "WinRate" => hangmanScore.OrderBy (x => x.WinRate),
                         "Score" => hangmanScore.OrderBy(x => x.Score),
                         _ => hangmanScore
                     };
@@ -130,6 +137,8 @@ namespace RoboHeuer_PRRO.Services
                         "Win" => hangmanScore.OrderByDescending(x => x.Win),
                         "Lose" => hangmanScore.OrderByDescending(x => x.Lose),
                         "WinStreak" => hangmanScore.OrderByDescending(x => x.WinStreak),
+                        "LongestWord" => hangmanScore.OrderByDescending(x => x.LongestWord),
+                        "WinRate" => hangmanScore.OrderByDescending(x => x.WinRate),
                         "Score" => hangmanScore.OrderByDescending(x => x.Score),
                         _ => hangmanScore
                     };
