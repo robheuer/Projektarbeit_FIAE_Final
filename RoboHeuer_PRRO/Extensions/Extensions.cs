@@ -87,8 +87,9 @@ namespace RoboHeuer_PRRO.Extensions
                 }
 
                 var tdName = new TagBuilder("td");
+                tdName.AddCssClass("username");
                 var spanName = new TagBuilder("span");
-                spanName.AddCssClass("username");
+                //spanName.AddCssClass("username");
                 if (scoreboardDto.UserName == username)
                 {
                     spanName.InnerHtml.Append(username);
@@ -204,7 +205,23 @@ namespace RoboHeuer_PRRO.Extensions
                 }
 
                 var tdName = new TagBuilder("td");
-                tdName.InnerHtml.Append($"{scoreboardDto.UserName} (Du)");
+                tdName.AddCssClass("username");
+                var spanName = new TagBuilder("span");
+                //spanName.AddCssClass("username");
+                if (scoreboardDto.UserName == username)
+                {
+                    spanName.InnerHtml.Append(username);
+                    tdName.InnerHtml.AppendHtml(spanName);
+                    var span = new TagBuilder("span");
+                    span.AddCssClass("du");
+                    span.InnerHtml.Append(" (Du)");
+                    tdName.InnerHtml.AppendHtml(span);
+                }
+                else
+                {
+                    spanName.InnerHtml.Append(scoreboardDto.UserName);
+                    tdName.InnerHtml.AppendHtml(spanName);
+                }
                 row.InnerHtml.AppendHtml(tdName);
 
                 if (list != null)
@@ -327,7 +344,23 @@ namespace RoboHeuer_PRRO.Extensions
                 }
 
                 var tdName = new TagBuilder("td");
-                tdName.InnerHtml.Append($"{scoreboardDto.UserName} (Du)");
+                tdName.AddCssClass("username");
+                var spanName = new TagBuilder("span");
+                //spanName.AddCssClass("username");
+                if (scoreboardDto.UserName == username)
+                {
+                    spanName.InnerHtml.Append(username);
+                    tdName.InnerHtml.AppendHtml(spanName);
+                    var span = new TagBuilder("span");
+                    span.AddCssClass("du");
+                    span.InnerHtml.Append(" (Du)");
+                    tdName.InnerHtml.AppendHtml(span);
+                }
+                else
+                {
+                    spanName.InnerHtml.Append(scoreboardDto.UserName);
+                    tdName.InnerHtml.AppendHtml(spanName);
+                }
                 row.InnerHtml.AppendHtml(tdName);
 
                 if (list != null)

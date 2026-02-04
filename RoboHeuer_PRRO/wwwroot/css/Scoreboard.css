@@ -22,11 +22,12 @@ th button{
 }
 
 span.du {
-    display: flex;
-    flex-direction: column;
+    padding-left: 5px;
 }
 
-span.username{
+span.username {
+    display: flex;
+    flex-direction: row;
     padding-right: 10px;
 }
 
