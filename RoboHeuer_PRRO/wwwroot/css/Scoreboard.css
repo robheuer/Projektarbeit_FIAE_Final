@@ -9,6 +9,7 @@
 table.table {
     width: 100%;
     background-color: #BA2B2A; 
+    font-size: 25px;
 }
 
 /* TABLE HEADER in Sorting Table*/
@@ -17,8 +18,36 @@ th {
 }
 
 th button{
-    
-    background-color: greenyellow;
+
+}
+
+span.du {
+    padding-left: 5px;
+}
+
+span.username {
+    display: flex;
+    flex-direction: row;
+    padding-right: 10px;
+}
+
+.sortingButton {
+    padding: 15px 18px;
+    font-size: 22px;
+}
+/* Du Username (Du) */
+table.table td span.du {
+    color: #BA2B2A;
+    font-weight: 700;
+}
+
+th .scoreboardTableHeader {
+    display: flex;
+    flex-direction: row; 
+    align-items:center;
+    gap: 8px;
+    justify-content: center;
+    resize: 10px;
 }
 
 #scoreboard {

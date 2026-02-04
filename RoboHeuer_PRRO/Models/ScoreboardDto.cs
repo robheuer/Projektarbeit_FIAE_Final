@@ -13,5 +13,7 @@ namespace RoboHeuer_PRRO.Models
         public double? WinRate { get; set; }
         public int? WinStreak { get; set; }
         public int? TotalRounds { get; set; }
+        public string? LongestWord { get; set; }
+        public int? Draw {  get; set; }
     }
 }
