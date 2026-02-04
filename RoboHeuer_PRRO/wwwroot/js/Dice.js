@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (sumtotal > sumtotal1) {
             info = "Du hast  gewonnen ";
             info2 = "Gut Gematch!"
-            punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
+            punkteText = `Deine Punkte ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
             help.playWinSound();
             winnerState = 1;
            
@@ -103,14 +103,14 @@ document.addEventListener("DOMContentLoaded", function () {
         else if (sumtotal < sumtotal1) {
             info = "Der Roboter hat  gewonnen";
             info2 = "erneut spielen";
-            punkteText = `Deine Punkten ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
+            punkteText = `Deine Punkte ${sumtotal} \n\n Roboter Punkte : ${sumtotal1} `;
             help.playLoseSound();
             winnerState = 0;
             
         }
         else {
             info = "Es steht unentschieden.";
-            punkteText = `Deine Punkten ${sumtotal}  \n\n Roboter Punkte : ${sumtotal1} `;
+            punkteText = `Deine Punkte ${sumtotal}  \n\n Roboter Punkte : ${sumtotal1} `;
             draw_sound.play();
             winnerState = 2;
         }
