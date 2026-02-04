@@ -232,7 +232,7 @@ class currentUser{
 
             user.#sendScore(0);
 
-            // Help.playLoseSound();
+            Help.playLoseSound();
 
             Help.drawMsg(main, "New game", "GameOver", "Anzahl der Versuche: " + this.#versuche, "Gesuchtes Wort war: " + this.#randomWord);
         }
@@ -266,7 +266,7 @@ class currentUser{
 
         user.#sendScore(1);
 
-        // Help.playWinSound();
+        Help.playWinSound();
 
         this.#isWin = true;
 
@@ -304,6 +304,9 @@ alphabet.addEventListener("click", (e) => {
         return;
     }
 
+    const clickSound = new Audio("/mp3/ButtonClick.mp3");
+    clickSound.play();
+    console.log("clickSound");
 
     if (!letter || !alphabet.contains(letter)) return;
 

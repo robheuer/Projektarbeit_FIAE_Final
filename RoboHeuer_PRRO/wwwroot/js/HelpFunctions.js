@@ -59,11 +59,13 @@ function done(){
 
 function playWinSound() {
     const win_sound = new Audio("/mp3/win_sound.mp3");
+    win_sound.volume = 0.2;
     win_sound.play();
 }
 
 function playLoseSound() {
     const lose_sound = new Audio("/mp3/lose_sound.mp3");
+    lose_sound.volume = 0.2;
     lose_sound.play();
 }
 //////robo
