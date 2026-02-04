@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS Score_dice(
 	user_name VARCHAR(50) UNIQUE NOT NULL,
 	win INT,
 	lose INT,
+	draw INT,
 	total_user_score INT,
 	PRIMARY KEY (id),
 	FOREIGN KEY (user_name)

@@ -1,11 +1,11 @@
 ﻿@model string
 @*<p>@Model Hallo!</p>*@
 
-@section Scripts {
-	@{
-		<link rel="stylesheet" href="~/css/danke.css" />
-	}
+@section Styles {
+	<link rel="stylesheet" href="~/css/danke.css" />
 }
+
+<partial name="_TimeOutWindowPartial" />
 
 <div class="spiele">
 	<p>Hi, @Model!</p>
@@ -19,3 +19,10 @@
 		<button type="button" onclick="location.href='/Dice/DiceRol'" class="gamebutton">Dice <img src="~/img/Icons_Spieleauswahl/Dice_icon.png" /></button>
 	</div>
 </div>
+
+
+@section Scripts {
+
+	<script src="~/js/Timeout.js"></script>
+
+}

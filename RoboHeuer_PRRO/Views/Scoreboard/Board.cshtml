@@ -17,6 +17,8 @@
 @section Styles{
     <link rel="stylesheet" href="~/css/Scoreboard.css" />
 }
+<partial name="_TimeOutWindowPartial" />
+
 <div class="scoreboard_wrapper">
     <div class="scoreboardMenu" id="scoreboardMenu">
         <a class="" asp-controller="Scoreboard" asp-action="ShowBoard" asp-route-game="Dice" asp-route-direction="Ascent" asp-route-column="Username" method="Post" data-ajax="true", data-ajax-update="#scoreboard">Dice</a>
@@ -32,4 +34,7 @@
 <script src="/lib/jquery-ajax-unobtrusive/jquery.unobtrusive-ajax.js"></script>
 @section Scripts{
     <script src="~/js/scoreboard.js"></script>
+    
+    <script src="~/js/Timeout.js"></script>
+
 }

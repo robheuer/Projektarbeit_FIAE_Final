@@ -81,6 +81,8 @@ h1 {
 #ausgabe p,
 #ausgabe2 p{
     font-size: 30px;
+    font-family: lasVegas;
+    color: rot;
     /*font-weight: bold;*/
 }
 

@@ -13,6 +13,7 @@
     <title>@ViewData["Title"] - RoboHeuer_PRRO</title>
 
     <link rel="stylesheet" href="~/css/site.css"/>
+
     @* <link rel="stylesheet" href="~/RoboHeuer_PRRO.styles.css" asp-append-version="true" /> *@
     
     @RenderSection("Styles", required: false) 
@@ -50,7 +51,15 @@
                     </li>
                 </ul>
             </div>
+            <div class=" navbar navbarDatenschutz">
+                <ul class="nav_inner-left">
+                    <li>
+                        <a asp-area="" asp-controller="Home" asp-action="index">Zurück zur Startseite</a>
+                    </li>
+                </ul>
+            </div>
         </nav>
+
     </header>
     <main id="main">
         @RenderBody()

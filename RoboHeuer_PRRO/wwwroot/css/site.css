@@ -192,3 +192,10 @@ footer p{
     background-color: #ccc;
     cursor: not-allowed;
 }
+
+.dn {
+    display: none;
+}
+.navbarDatenschutz{
+    display: none;
+}

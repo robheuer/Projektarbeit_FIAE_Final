@@ -7,11 +7,10 @@
     <link rel="stylesheet" href="~/css/Dice.css">
 }
 
-@section Scripts {
-    <script src="~/js/Dice.js" type="module"></script>
-}
 
 
+
+<partial name="_TimeOutWindowPartial" />
     
     <div class="geral">
 
@@ -67,3 +66,7 @@
     </div>
  
 
+@section Scripts {
+    <script src="~/js/Dice.js" type="module"></script>
+    <script src="~/js/Timeout.js"></script>
+}
